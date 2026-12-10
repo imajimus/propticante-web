@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propticante</title>
+<meta name="description" content="Propticante, de Citigram S.A.C. — herramientas para el agente inmobiliario, por WhatsApp. Precio de barrio, videos de propiedad, contratos y fichas, sin cambiar de aplicación.">
+<meta name="theme-color" content="#1b2019">
+<meta property="og:title" content="Propticante — las herramientas del agente inmobiliario">
+<meta property="og:description" content="El agente manda su propiedad por WhatsApp y le vuelve el trabajo hecho. Un producto de Citigram S.A.C., Lima.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231b2019'/%3E%3Cpath d='M5 25V11l8-5 8 5v14z' fill='none' stroke='%23b4b85c' stroke-width='2.4'/%3E%3Crect x='17' y='17' width='9' height='9' fill='%23c79a73'/%3E%3C/svg%3E">
+<style>
+/* ──────────────────────────────────────────────────────────────────
+   PALETA DERIVADA, no elegida: sale de las fotos reales de una casa
+   de La Molina (cartera C005). El oliva es el verde seco del jardín
+   limeño, la arcilla el piso de madera, el agua la piscina, la tinta
+   la sombra del jardín. Cero violeta, cero default de framework.
+   ────────────────────────────────────────────────────────────────── */
+:root{
+  --tinta:#1b2019;        /* sombra del jardín, el fondo */
+  --tinta-2:#232a20;      /* un paso arriba, para bloques */
+  --oliva:#b4b85c;        /* el verde seco del jardín de Lima */
+  --oliva-hondo:#6e7336;
+  --arcilla:#c79a73;      /* la madera de los interiores */
+  --agua:#4fb6d4;         /* la piscina y el cielo */
+  --hueso:#ece9df;        /* el texto */
+  --piedra:#9aa093;       /* el texto secundario */
+  --linea:#3a4234;
+
+  --display:'Fraunces',Georgia,serif;
+  --texto:'Space Grotesk',system-ui,sans-serif;
+  --dato:'Space Mono',ui-monospace,monospace;
+
+  --gutter:clamp(1rem,4vw,5rem);
+  --borde:clamp(1rem,3vw,3.5rem);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--tinta);color:var(--hueso);
+  font-family:var(--texto);font-size:clamp(1rem,.95rem+.25vw,1.12rem);
+  line-height:1.6;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+/* El grano: lo que saca el fondo del "negro plano". Encima de todo, sin tocar clics. */
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:99;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* El fondo vivo: dos manchas de luz que respiran, derivadas de la paleta. */
+.aura{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.aura i{position:absolute;display:block;border-radius:50%;filter:blur(90px);opacity:.3}
+.aura i:nth-child(1){width:62vmax;height:62vmax;left:-20vmax;top:-26vmax;
+  background:radial-gradient(circle,#6e733660 0%,transparent 68%);animation:deriva 34s ease-in-out infinite alternate}
+.aura i:nth-child(2){width:48vmax;height:48vmax;right:-18vmax;bottom:-20vmax;
+  background:radial-gradient(circle,#2d6e8260 0%,transparent 68%);animation:deriva 44s ease-in-out infinite alternate-reverse}
+@keyframes deriva{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(5vmax,4vmax,0) scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.aura i{animation:none}}
+
+a{color:inherit}
+.env{width:min(1240px,100% - var(--gutter)*2);margin-inline:auto}
+
+/* ── metadata en las esquinas: lenguaje de documento, no de tienda ── */
+.marco{position:fixed;inset:0;pointer-events:none;z-index:40;
+  font-family:var(--dato);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--piedra)}
+.marco span{position:absolute}
+.marco .tl{top:var(--borde);left:var(--borde)}
+.marco .tr{top:var(--borde);right:var(--borde);text-align:right}
+.marco .br{bottom:var(--borde);right:var(--borde);text-align:right}
+@media (max-width:900px){.marco{display:none}}
+
+/* ── PANTALLAZO: cabe entero, calculado, en cualquier altura ── */
+.fold{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.fold .cuerpo{flex:1 1 auto;min-height:0;display:flex;align-items:center;
+  padding-block:clamp(4.5rem,9vh,7rem) clamp(1rem,2vh,2rem)}
+.parrilla{display:grid;gap:clamp(1.6rem,4vw,4rem);grid-template-columns:1.05fr .95fr;align-items:center}
+@media (max-width:920px){.parrilla{grid-template-columns:1fr}}
+
+.marca{display:flex;align-items:center;gap:.65rem;margin-bottom:clamp(1rem,2.4vh,2rem)}
+.marca svg{width:clamp(26px,2.4vh,34px);height:auto;flex:none}
+.marca b{font-family:var(--display);font-variation-settings:'wght' 700,'SOFT' 20,'WONK' 1;
+  font-size:clamp(1.15rem,.9rem+.5vh,1.5rem);letter-spacing:-.015em}
+.marca em{font-family:var(--dato);font-style:normal;font-size:.6rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--piedra);border-left:1px solid var(--linea);padding-left:.65rem}
+
+h1{font-family:var(--display);font-weight:400;
+  font-variation-settings:'opsz' 144,'wght' 420,'SOFT' 30,'WONK' 1;
+  /* responde al ANCHO y a la ALTURA: en una laptop de 720px no se come la pantalla */
+  font-size:clamp(2.05rem,1rem + 2.6vw + 2.3vh,4.3rem);
+  line-height:1.03;letter-spacing:-.025em;max-width:16ch}
+h1 i{font-style:normal;color:var(--oliva);font-variation-settings:'opsz' 144,'wght' 620,'SOFT' 0,'WONK' 1}
+.bajada{margin-top:clamp(.9rem,2vh,1.5rem);max-width:46ch;color:var(--piedra);
+  font-size:clamp(.95rem,.86rem+.4vh,1.14rem)}
+.bajada b{color:var(--hueso);font-weight:500}
+
+.acciones{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:clamp(1.1rem,2.6vh,2rem)}
+.btn{font-family:var(--dato);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+  text-decoration:none;padding:.78em 1.5em;border:1px solid var(--linea);color:var(--hueso);
+  transition:background .22s cubic-bezier(.23,1,.32,1),border-color .22s cubic-bezier(.23,1,.32,1),color .22s}
+.btn.lleno{background:var(--oliva);border-color:var(--oliva);color:#1b2019;font-weight:700}
+.btn.lleno:hover{background:var(--hueso);border-color:var(--hueso)}
+.btn:hover{border-color:var(--oliva);color:var(--oliva)}
+
+/* ── el chat: lo que el visitante NECESITA ver, porque el producto ES esto ── */
+.tel{background:var(--tinta-2);border:1px solid var(--linea);border-radius:18px;
+  padding:clamp(.85rem,1.6vh,1.3rem);box-shadow:0 30px 70px -40px #000;max-width:430px;margin-inline:auto;width:100%}
+.tel header{display:flex;align-items:center;gap:.6rem;padding-bottom:.8rem;border-bottom:1px solid var(--linea);margin-bottom:.9rem}
+.tel header .av{width:30px;height:30px;border-radius:50%;background:var(--oliva-hondo);
+  display:grid;place-items:center;flex:none}
+.tel header .av svg{width:16px;height:16px}
+.tel header b{font-size:.86rem;font-weight:500}
+.tel header small{display:block;font-family:var(--dato);font-size:.56rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--piedra)}
+.burbuja{max-width:85%;padding:.6rem .8rem;border-radius:12px;font-size:.86rem;line-height:1.45;margin-bottom:.5rem}
+.yo{margin-left:auto;background:var(--oliva-hondo);border-bottom-right-radius:3px}
+.el{background:#2c3328;border-bottom-left-radius:3px}
+.el .dato{font-family:var(--dato);font-size:.78rem;color:var(--oliva);display:block;margin-top:.3rem}
+.adj{display:flex;gap:.5rem;align-items:center;margin-top:.5rem;padding:.45rem;background:#00000030;border-radius:8px}
+.adj img{width:44px;height:68px;object-fit:cover;border-radius:4px;flex:none}
+.adj p{font-family:var(--dato);font-size:.62rem;line-height:1.5;color:var(--piedra)}
+.adj p b{display:block;color:var(--hueso);font-size:.72rem;letter-spacing:.04em}
+.sello{font-family:var(--dato);font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--piedra);text-align:right;margin-top:.55rem}
+
+/* la cinta cierra el pantallazo: es la que fija el alto */
+.cinta{border-top:1px solid var(--linea);padding:.75rem 0;overflow:hidden;flex:none}
+.cinta div{display:flex;gap:2.5rem;white-space:nowrap;animation:corre 46s linear infinite;
+  font-family:var(--dato);font-size:.62rem;letter-spacing:.17em;text-transform:uppercase;color:var(--piedra)}
+.cinta:hover div{animation-play-state:paused}
+.cinta b{color:var(--oliva);font-weight:400}
+@keyframes corre{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── secciones ── */
+section{padding-block:clamp(3.5rem,9vw,8rem)}
+.rotulo{font-family:var(--dato);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--oliva);margin-bottom:1rem;display:flex;align-items:center;gap:.7rem}
+.rotulo::after{content:"";height:1px;background:var(--linea);flex:1}
+h2{font-family:var(--display);font-weight:400;
+  font-variation-settings:'opsz' 100,'wght' 440,'SOFT' 30,'WONK' 1;
+  font-size:clamp(1.6rem,1.1rem+1.9vw,2.9rem);line-height:1.12;letter-spacing:-.02em;max-width:20ch}
+.intro{margin-top:.9rem;max-width:56ch;color:var(--piedra)}
+
+.tabla{margin-top:clamp(1.8rem,4vw,3rem);border-top:1px solid var(--linea)}
+.fila{display:grid;grid-template-columns:auto 1fr auto;gap:1rem clamp(1rem,3vw,2.5rem);
+  align-items:baseline;padding:1.1rem 0;border-bottom:1px solid var(--linea)}
+.fila .num{font-family:var(--dato);font-size:.68rem;color:var(--piedra);font-variant-numeric:tabular-nums}
+.fila h3{font-family:var(--display);font-variation-settings:'wght' 520,'SOFT' 20,'WONK' 1;
+  font-size:clamp(1.05rem,.95rem+.5vw,1.4rem);font-weight:400;letter-spacing:-.01em}
+.fila p{color:var(--piedra);font-size:.92rem;margin-top:.2rem;max-width:52ch}
+.estado{font-family:var(--dato);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;
+  padding:.3em .7em;border:1px solid var(--linea);white-space:nowrap}
+.estado.si{color:var(--oliva);border-color:var(--oliva-hondo)}
+.estado.no{color:var(--piedra)}
+@media (max-width:620px){.fila{grid-template-columns:auto 1fr}.fila .estado{grid-column:2}}
+
+.pasos{display:grid;gap:clamp(1rem,2.5vw,2rem);grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  margin-top:clamp(1.8rem,4vw,3rem)}
+.paso{border-top:2px solid var(--oliva-hondo);padding-top:1.1rem}
+.paso span{font-family:var(--dato);font-size:.68rem;color:var(--oliva);letter-spacing:.14em}
+.paso h3{font-family:var(--display);font-variation-settings:'wght' 500,'SOFT' 20;font-weight:400;
+  font-size:1.18rem;margin:.5rem 0 .4rem}
+.paso p{color:var(--piedra);font-size:.92rem}
+
+/* ── el bloque legal: esto es lo que lee quien verifica el negocio ── */
+.casa{background:var(--tinta-2);border:1px solid var(--linea)}
+.casa .env{padding-block:clamp(2.2rem,5vw,3.6rem)}
+.datos{display:grid;gap:1.4rem clamp(1.5rem,4vw,3rem);grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  margin-top:clamp(1.5rem,3vw,2.4rem)}
+.datos div{border-left:2px solid var(--oliva-hondo);padding-left:.9rem}
+.datos dt{font-family:var(--dato);font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--piedra);margin-bottom:.3rem}
+.datos dd{font-size:.95rem;font-variant-numeric:tabular-nums}
+.datos dd a{color:var(--agua);text-decoration:none;border-bottom:1px solid #4fb6d440}
+.datos dd a:hover{border-bottom-color:var(--agua)}
+
+footer{border-top:1px solid var(--linea);padding-block:2.2rem;
+  font-family:var(--dato);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--piedra)}
+footer .env{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
+
+/* ── En vertical el pantallazo apila texto + chat: se compacta para que la
+   cinta siga cerrando DENTRO de la pantalla (medido en 390x844). ── */
+@media (max-width:920px){
+  .fold .cuerpo{padding-block:clamp(3.4rem,7vh,5rem) .6rem}
+  .parrilla{gap:1.1rem}
+  h1{font-size:clamp(1.85rem,1rem + 4.4vw + 1.2vh,2.9rem);max-width:14ch}
+  .bajada{margin-top:.6rem;font-size:.92rem;max-width:40ch}
+  .acciones{margin-top:.9rem;gap:.5rem}
+  .btn{padding:.66em 1.15em;font-size:.66rem}
+  .marca{margin-bottom:.8rem}
+  .tel{padding:.7rem;border-radius:14px;max-width:none}
+  .tel header{padding-bottom:.55rem;margin-bottom:.6rem}
+  .burbuja{font-size:.78rem;padding:.48rem .66rem;margin-bottom:.34rem;max-width:90%}
+  .el .dato{font-size:.7rem;margin-top:.2rem}
+  .adj{margin-top:.35rem;padding:.35rem;gap:.42rem}
+  .adj img{width:36px;height:56px}
+  .adj p{font-size:.58rem;line-height:1.45}
+  .adj p b{font-size:.66rem}
+  .sello{margin-top:.4rem;font-size:.52rem}
+  .cinta{padding:.55rem 0}
+}
+@media (max-width:420px){
+  .fold .cuerpo{padding-block:3rem .4rem}
+  h1{font-size:clamp(1.7rem,1rem + 5.2vw,2.3rem)}
+  .bajada{font-size:.86rem}
+  .burbuja{font-size:.74rem}
+}
+/* Por debajo de 600px de alto (un iPhone SE de 2016) no entra nada util en una
+   pantalla: el pantallazo deja de forzarse y se comporta como bloque normal.
+   Es una decision declarada, no un desborde. */
+@media (max-height:600px){ .fold{min-height:auto} }
+/* Androids chicos y cortos (360x740 y abajo): el ultimo ajuste para que cierre. */
+@media (max-width:430px) and (max-height:800px){
+  .fold .cuerpo{padding-block:2.4rem .2rem}
+  .sello{margin-top:.28rem}
+  .marca{margin-bottom:.55rem}
+  h1{font-size:clamp(1.55rem,1rem + 4.6vw,2.1rem);line-height:1.06}
+  .bajada{margin-top:.45rem;font-size:.82rem;max-width:34ch}
+  .acciones{margin-top:.7rem}
+  .parrilla{gap:.85rem}
+  .tel header{padding-bottom:.45rem;margin-bottom:.5rem}
+  .tel header .av{width:26px;height:26px}
+  .burbuja{padding:.42rem .6rem;margin-bottom:.28rem}
+  .adj img{width:32px;height:50px}
+  .cinta{padding:.45rem 0}
+}
+
+</style>
+</head>
+<body>
+
+<div class="aura"><i></i><i></i></div>
+
+<div class="marco">
+  <span class="tl">Lima · Perú</span>
+  <span class="tr">Un producto de<br>Citigram S.A.C.</span>
+  <span class="br">RUC 20609088495</span>
+</div>
+
+<!-- ── PANTALLAZO ─────────────────────────────────────────────── -->
+<header class="fold">
+  <div class="cuerpo">
+    <div class="env parrilla">
+
+      <div>
+        <div class="marca">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <!-- el terreno y lo construido: los dos datos con los que trabaja el producto -->
+            <path d="M4.5 27V11.5L14 5.5l9.5 6V27z" fill="none" stroke="#b4b85c" stroke-width="2.2" stroke-linejoin="round"/>
+            <rect x="18" y="18" width="9.5" height="9.5" fill="#c79a73"/>
+          </svg>
+          <b>Propticante</b>
+          <em>por Citigram</em>
+        </div>
+
+        <h1>Mándale la propiedad. Te vuelve <i>el trabajo hecho</i>.</h1>
+
+        <p class="bajada">Las herramientas que un agente inmobiliario necesita todos los días,
+          <b>dentro del WhatsApp que ya usa</b>. Cuánto vale según su barrio, el video para publicarla,
+          el contrato listo. Sin instalar nada y sin aprender otro programa.</p>
+
+        <div class="acciones">
+          <a class="btn lleno" href="#herramientas">Ver qué hace</a>
+          <a class="btn" href="#empresa">Quién está detrás</a>
+        </div>
+      </div>
+
+      <div class="tel">
+        <header>
+          <span class="av">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4.5 27V11.5L14 5.5l9.5 6V27z" fill="none" stroke="#ece9df" stroke-width="2.6" stroke-linejoin="round"/></svg>
+          </span>
+          <span><b>Propticante</b><small>en línea</small></span>
+        </header>
+
+        <div class="burbuja yo">quiero algo para publicar en instagram de la casa de la pradera</div>
+        <div class="burbuja el">
+          Va. Tomo las 6 fotos que tienes cargadas de esa casa.
+          <span class="dato">La Pradera · La Molina · 1 630 m² de terreno</span>
+        </div>
+        <div class="burbuja el">
+          Listo, en vertical y en cuadrado.
+          <div class="adj">
+            <img src="video.jpg" alt="Cuadro del video generado para una casa en La Pradera, La Molina" loading="lazy" width="44" height="68">
+            <p><b>lapradera_vertical.mp4</b>27 segundos · 1080×1920<br>listo en 90 segundos</p>
+          </div>
+        </div>
+        <p class="sello">Conversación real · 10 dic 2026</p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="cinta" aria-hidden="true">
+    <div>
+      <span>Precio según su barrio</span><b>·</b><span>Video de la propiedad</span><b>·</b>
+      <span>¿Está cara o barata?</span><b>·</b><span>Contrato de intermediación</span><b>·</b>
+      <span>Mejora de fotos</span><b>·</b><span>Ficha en PDF</span><b>·</b>
+      <span>Precio según su barrio</span><b>·</b><span>Video de la propiedad</span><b>·</b>
+      <span>¿Está cara o barata?</span><b>·</b><span>Contrato de intermediación</span><b>·</b>
+      <span>Mejora de fotos</span><b>·</b><span>Ficha en PDF</span><b>·</b>
+    </div>
+  </div>
+</header>
+
+<!-- ── HERRAMIENTAS ───────────────────────────────────────────── -->
+<section id="herramientas">
+  <div class="env">
+    <p class="rotulo">Qué hace hoy</p>
+    <h2>Cada herramienta dice si está lista o no. No prometemos lo que todavía no corre.</h2>
+    <p class="intro">Propticante está en construcción y se abre por partes. Esto es lo que hay a la fecha,
+      sin maquillaje.</p>
+
+    <div class="tabla">
+      <div class="fila"><span class="num">01</span>
+        <div><h3>Cuánto vale</h3><p>El rango de precio de la propiedad según lo que pide <em>su mismo tipo</em> en su barrio:
+          una casa contra casas, un terreno contra terrenos. Sale del estudio de precios de Citigram.</p></div>
+        <span class="estado si">Corriendo</span></div>
+
+      <div class="fila"><span class="num">02</span>
+        <div><h3>¿Está cara o barata?</h3><p>Compara lo que pide contra lo que pide su barrio y dice de qué lado cae,
+          incluso si está por debajo del 25 % más barato de su tipo.</p></div>
+        <span class="estado si">Corriendo</span></div>
+
+      <div class="fila"><span class="num">03</span>
+        <div><h3>Video de la propiedad</h3><p>De sus fotos a un video cuadrado y uno vertical, con los datos sobre la toma
+          que les corresponde. Noventa segundos.</p></div>
+        <span class="estado si">Corriendo</span></div>
+
+      <div class="fila"><span class="num">04</span>
+        <div><h3>Contrato de intermediación</h3><p>Venta, alquiler, separación y minuta, con el texto legal real de la agencia.
+          Sin firma digital todavía.</p></div>
+        <span class="estado no">En conexión</span></div>
+
+      <div class="fila"><span class="num">05</span>
+        <div><h3>Mejora de fotos</h3><p>Empareja luz, cielo y color de toda la serie. <em>No cambia la propiedad ni tapa
+          imperfecciones</em>: se muestra como es, con la mejor luz posible.</p></div>
+        <span class="estado no">En conexión</span></div>
+
+      <div class="fila"><span class="num">06</span>
+        <div><h3>Qué hay cerca</h3><p>Colegios, parques, mercados y vías alrededor de la propiedad, para la conversación
+          con el comprador.</p></div>
+        <span class="estado no">En camino</span></div>
+
+      <div class="fila"><span class="num">07</span>
+        <div><h3>Ficha en PDF y placa para redes</h3><p>La propiedad lista para compartir, con la marca del agente.</p></div>
+        <span class="estado no">En camino</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CÓMO ───────────────────────────────────────────────────── -->
+<section>
+  <div class="env">
+    <p class="rotulo">Cómo se usa</p>
+    <h2>Tres pasos, y ninguno es aprender un programa nuevo.</h2>
+    <div class="pasos">
+      <div class="paso"><span>01</span><h3>Escribes</h3>
+        <p>Por WhatsApp, con tus palabras o eligiendo del menú. Lo que te salga más rápido.</p></div>
+      <div class="paso"><span>02</span><h3>Elige la propiedad</h3>
+        <p>De tu propia cartera. Propticante ya sabe cuál es cuál, sus metros y sus fotos.</p></div>
+      <div class="paso"><span>03</span><h3>Te llega hecho</h3>
+        <p>El video, el rango de precio o el documento. El resultado, nunca la maquinaria.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EMPRESA · lo que lee quien verifica el negocio ─────────── -->
+<section id="empresa" class="casa">
+  <div class="env">
+    <p class="rotulo">Quién está detrás</p>
+    <h2>Propticante es un producto de Citigram S.A.C.</h2>
+    <p class="intro">Citigram es una agencia inmobiliaria peruana constituida en 2022 y con registro vigente de
+      agente inmobiliario ante el Ministerio de Vivienda. Propticante nace de sus propias herramientas de trabajo
+      y se abre al resto de los agentes del país.</p>
+
+    <dl class="datos">
+      <div><dt>Razón social</dt><dd>Citigram S.A.C.</dd></div>
+      <div><dt>RUC</dt><dd>20609088495</dd></div>
+      <div><dt>Partida electrónica</dt><dd>14898091 · Registro de Personas Jurídicas de Lima</dd></div>
+      <div><dt>Registro de agente inmobiliario</dt><dd>02086-PJ-MVCS</dd></div>
+      <div><dt>Domicilio</dt><dd>Av. Arequipa 1860, Lince<br>Lima, Perú</dd></div>
+      <div><dt>Contacto</dt><dd><a href="mailto:hola@citigram.pe">hola@citigram.pe</a></dd></div>
+      <div><dt>Sitio de la agencia</dt><dd><a href="https://citigram.pe" rel="noopener">citigram.pe</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+<footer>
+  <div class="env">
+    <span>Propticante · Citigram S.A.C.</span>
+    <span>Lima, Perú · 2026</span>
+  </div>
+</footer>
+
+</body>
+</html>
