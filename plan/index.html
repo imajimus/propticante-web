@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Propticante · Plan de ataque</title>
+<meta name="description" content="Qué tenemos, qué falta y cómo lanzamos Propticante. Reunión de socios, 10 de diciembre de 2026.">
+<meta name="theme-color" content="#161b14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23161b14'/%3E%3Cpath d='M5 26V11l9-6 9 6v15z' fill='none' stroke='%23b4b85c' stroke-width='2.4' stroke-linejoin='round'/%3E%3Crect x='18' y='18' width='8' height='8' fill='%23c79a73'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Gloock;src:url(fuentes/gloock-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Outfit;src:url(fuentes/outfit-300.woff2) format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:Outfit;src:url(fuentes/outfit-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Outfit;src:url(fuentes/outfit-500.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Outfit;src:url(fuentes/outfit-600.woff2) format('woff2');font-weight:600;font-display:swap}
+
+/* La paleta sale de las fotos reales de una casa de La Molina: el verde seco
+   del jardín limeño, la madera de los interiores, el azul de la piscina y la
+   sombra del jardín como fondo. Nada elegido de una guía. */
+:root{
+  --tinta:#161b14; --tinta-2:#1e251b; --panel:#232b20;
+  --hueso:#edeae0; --piedra:#9aa093; --linea:#38412f;
+  --oliva:#b4b85c; --arcilla:#c79a73; --agua:#4fb6d4;
+  --curva:cubic-bezier(.23,1,.32,1);
+  --t-display:clamp(2.1rem,.6rem + 3.5vw + 1.9vh,5.2rem);
+  --t-titulo: clamp(1.3rem,.85rem + 1.3vw + .6vh,2.3rem);
+  --t-cuerpo: clamp(.95rem,.86rem + .42vw + .2vh,1.3rem);
+  --t-micro:  clamp(.66rem,.63rem + .17vw,.82rem);
+  --t-cifra:  clamp(2.4rem,1rem + 5.4vw + 1.6vh,7rem);
+  --ancho:1480px; --borde:clamp(1.1rem,3.2vw,4rem);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--tinta);color:var(--hueso);font-family:Outfit,'Helvetica Neue',Arial,sans-serif;
+  font-weight:300;font-size:var(--t-cuerpo);line-height:1.5;-webkit-font-smoothing:antialiased;
+  overflow:hidden;overscroll-behavior:none}
+h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.04;letter-spacing:-.015em;text-wrap:balance}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+b,strong{font-weight:500;color:var(--hueso)}
+
+.grano{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.055;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+.halo{position:fixed;z-index:0;pointer-events:none;filter:blur(110px);opacity:.34;
+  width:min(74vw,900px);aspect-ratio:1;border-radius:50%;
+  background:linear-gradient(118deg,#6e7336,#b4b85c 46%,#4fb6d4);
+  top:-18vh;right:-12vw;transition:transform 1.3s var(--curva)}
+/* El degradado se mueve DENTRO de las letras, como lámpara de lava. */
+.degrade{background:linear-gradient(118deg,#b4b85c 0%,#d4c77a 18%,#c79a73 40%,#4fb6d4 60%,#8fbf7a 80%,#b4b85c 100%);
+  background-size:300% 300%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:lava 16s ease-in-out infinite}
+@keyframes lava{0%{background-position:0% 50%}22%{background-position:58% 14%}48%{background-position:100% 52%}74%{background-position:42% 88%}100%{background-position:0% 50%}}
+@media (prefers-reduced-motion:reduce){.degrade{animation:none}}
+
+#deck{position:relative;z-index:1;height:100svh;height:100vh}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
+  padding:calc(var(--borde) + 2.2rem) var(--borde) calc(var(--borde) + 2.4rem);
+  opacity:0;visibility:hidden;transform:translateY(14px);
+  transition:opacity .5s var(--curva),transform .5s var(--curva),visibility .5s;
+  overflow-y:auto;overscroll-behavior:contain}
+.slide.viva{opacity:1;visibility:visible;transform:none}
+.env{width:100%;max-width:var(--ancho);margin-inline:auto}
+
+.ojo{font-size:var(--t-micro);letter-spacing:.2em;text-transform:uppercase;color:var(--oliva);
+  display:flex;align-items:center;gap:.7rem;margin-bottom:.7rem}
+.ojo::after{content:"";height:1px;background:var(--linea);flex:1}
+h2{font-size:var(--t-titulo);max-width:22ch}
+.sub{color:var(--piedra);margin-top:.6rem;max-width:62ch;font-size:clamp(.82rem,.78rem + .34vw,1.08rem)}
+
+/* ── tarjetas ── */
+.rejilla{display:grid;gap:clamp(.5rem,1.1vw,.9rem);margin-top:clamp(.7rem,1.8vh,1.3rem)}
+.c3{grid-template-columns:repeat(3,1fr)} .c4{grid-template-columns:repeat(4,1fr)}
+.c2{grid-template-columns:repeat(2,1fr)}
+@media (max-width:900px){.c3,.c4{grid-template-columns:repeat(2,1fr)}.c2{grid-template-columns:1fr}}
+@media (max-width:560px){.c3,.c4{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--linea);border-radius:13px;
+  padding:clamp(.62rem,1.2vw,.95rem);display:flex;flex-direction:column;gap:.28rem}
+.card h3{font-size:clamp(.95rem,.88rem+.4vw,1.2rem)}
+.card p{font-size:clamp(.78rem,.74rem+.24vw,.95rem);color:var(--piedra)}
+.card .etq{font-size:var(--t-micro);letter-spacing:.14em;text-transform:uppercase;color:var(--piedra)}
+.card.si{border-color:#5f6a3c} .card.si .etq{color:var(--oliva)}
+.card.no{opacity:.72}
+.pild{display:inline-block;font-size:var(--t-micro);letter-spacing:.12em;text-transform:uppercase;
+  padding:.28em .66em;border:1px solid var(--linea);border-radius:99px;white-space:nowrap}
+.pild.si{color:var(--oliva);border-color:#5f6a3c}
+.pild.casi{color:var(--arcilla);border-color:#7a5f46}
+.pild.no{color:var(--piedra)}
+
+/* ── cifras ── */
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:clamp(.6rem,1.6vw,1.3rem);margin-top:1.1rem}
+.cifra b{display:block;font-family:Gloock,serif;font-weight:400;font-size:clamp(1.9rem,1rem+2.6vw,3.4rem);
+  line-height:1;letter-spacing:-.02em}
+.cifra span{display:block;font-size:var(--t-micro);letter-spacing:.14em;text-transform:uppercase;color:var(--piedra);margin-top:.4rem}
+
+/* ── el chat ── */
+.chat{background:var(--tinta-2);border:1px solid var(--linea);border-radius:16px;padding:clamp(.6rem,1.2vw,.95rem);
+  display:flex;flex-direction:column;gap:.32rem}
+.chat header{display:flex;align-items:center;gap:.55rem;padding-bottom:.6rem;border-bottom:1px solid var(--linea);margin-bottom:.3rem}
+.chat header .av{width:28px;height:28px;border-radius:50%;background:#5f6a3c;display:grid;place-items:center;flex:none}
+.chat header b{font-size:.85rem} .chat header small{display:block;font-size:var(--t-micro);letter-spacing:.1em;text-transform:uppercase;color:var(--piedra)}
+.b{max-width:86%;padding:.5rem .72rem;border-radius:12px;font-size:clamp(.76rem,.72rem+.26vw,.92rem);line-height:1.45}
+.b.yo{margin-left:auto;background:#5f6a3c;border-bottom-right-radius:3px}
+.b.el{background:#2b3326;border-bottom-left-radius:3px}
+.b .dato{display:block;font-family:ui-monospace,monospace;font-size:.82em;color:var(--oliva);margin-top:.25rem}
+.b ol{margin:.35rem 0 0 1.1rem;padding:0} .b li{margin:.08rem 0}
+.adj{display:flex;gap:.5rem;align-items:center;margin-top:.4rem;padding:.4rem;background:#00000038;border-radius:8px}
+.adj img{width:38px;height:58px;object-fit:cover;border-radius:4px;flex:none}
+.adj p{font-family:ui-monospace,monospace;font-size:.62rem;line-height:1.5;color:var(--piedra)}
+.adj p b{display:block;color:var(--hueso);font-size:.72rem}
+
+/* ── tabla ── */
+table{width:100%;border-collapse:collapse;margin-top:.8rem;font-size:clamp(.7rem,.66rem+.3vw,.92rem)}
+th,td{text-align:left;padding:.4rem .5rem;border-bottom:1px solid var(--linea);vertical-align:top}
+th{font-size:var(--t-micro);letter-spacing:.13em;text-transform:uppercase;color:var(--piedra);font-weight:400}
+td b{color:var(--hueso)}
+.num{font-family:ui-monospace,monospace;color:var(--arcilla);white-space:nowrap}
+
+/* ── linea de tiempo ── */
+.ruta{display:grid;gap:.3rem;margin-top:.7rem}
+.hito{display:grid;grid-template-columns:auto auto 1fr auto;gap:.75rem;align-items:baseline;
+  padding:.38rem .7rem;background:var(--panel);border:1px solid var(--linea);border-left:3px solid var(--oliva);border-radius:0 10px 10px 0}
+.hito .dia{font-family:ui-monospace,monospace;font-size:var(--t-micro);letter-spacing:.08em;text-transform:uppercase;color:var(--oliva);white-space:nowrap}
+.hito .pc{font-family:Gloock,serif;font-size:clamp(1rem,.9rem+.5vw,1.3rem);color:var(--arcilla);white-space:nowrap}
+.hito b{font-size:clamp(.82rem,.78rem+.3vw,1rem)}
+.hito p{font-size:clamp(.68rem,.66rem+.2vw,.8rem);color:var(--piedra);line-height:1.35}
+.hito.bloq{border-left-color:var(--piedra);opacity:.82}
+@media (max-width:700px){.hito{grid-template-columns:auto 1fr;gap:.4rem .7rem}.hito p{grid-column:1/-1}}
+
+/* ── navegación ── */
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;align-items:center;gap:1rem;
+  padding:.7rem var(--borde);background:linear-gradient(to top,#161b14 55%,transparent)}
+#puntos{display:flex;gap:.34rem;flex:1}
+#puntos button{width:7px;height:7px;border-radius:50%;background:var(--linea);transition:background .25s,transform .25s}
+#puntos button[aria-current=true]{background:var(--oliva);transform:scale(1.5)}
+.cuenta{font-family:ui-monospace,monospace;font-size:var(--t-micro);color:var(--piedra);letter-spacing:.1em}
+.flecha{width:34px;height:34px;border:1px solid var(--linea);border-radius:50%;display:grid;place-items:center;
+  transition:border-color .25s,color .25s}
+.flecha:hover:not(:disabled){border-color:var(--oliva);color:var(--oliva)}
+.flecha:disabled{opacity:.28;cursor:default}
+.marca{position:fixed;top:var(--borde);left:var(--borde);z-index:50;display:flex;align-items:center;gap:.5rem;
+  font-size:var(--t-micro);letter-spacing:.16em;text-transform:uppercase;color:var(--piedra)}
+.marca svg{width:19px;height:19px}
+
+/* Laptops de 720-760px de alto (las mas comunes en una sala de reunion):
+   se aprieta lo justo para que las 11 pantallas cierren sin scroll. */
+@media (max-height:780px){
+  .slide{padding:calc(var(--borde) + 1.9rem) var(--borde) calc(var(--borde) + 2.1rem)}
+  .sub{margin-top:.45rem;font-size:.84rem;line-height:1.42}
+  .rejilla{margin-top:.6rem;gap:.5rem}
+  .card{padding:.6rem .7rem;gap:.22rem}
+  .card p{font-size:.76rem;line-height:1.4}
+  .ruta{gap:.26rem;margin-top:.55rem}
+  .hito{padding:.32rem .65rem;gap:.6rem}
+  .hito p{font-size:.66rem}
+  th,td{padding:.3rem .45rem}
+  .cifras{margin-top:.8rem}
+  .ojo{margin-bottom:.55rem}
+  .b{padding:.42rem .62rem} .chat{gap:.26rem}
+  .adj img{width:34px;height:52px}
+}
+/* En un celular una pantalla de deck no entra: se deja desplazar a proposito,
+   con el contenido arriba en vez de centrado. */
+@media (max-width:760px){
+  .slide{justify-content:flex-start;padding-top:calc(var(--borde) + 3.2rem)}
+  h2{max-width:none} .sub{max-width:none}
+}
+.fecha{position:fixed;top:var(--borde);right:var(--borde);z-index:50;font-family:ui-monospace,monospace;
+  font-size:var(--t-micro);letter-spacing:.1em;color:var(--piedra);text-align:right}
+</style>
+</head>
+<body>
+<div class="grano"></div><div class="halo" id="halo"></div>
+
+<div class="marca">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4.5 27V11.5L14 5.5l9.5 6V27z" fill="none" stroke="#b4b85c" stroke-width="2.2" stroke-linejoin="round"/><rect x="18" y="18" width="9.5" height="9.5" fill="#c79a73"/></svg>
+  <span>Propticante</span>
+</div>
+<div class="fecha">10 · 12 · 2026<br>Reunión de socios</div>
+
+<main id="deck">
+
+<!-- 1 ─────────────────────────────────────────────── -->
+<section class="slide viva" data-slide>
+  <div class="env">
+    <p class="ojo">Plan de ataque</p>
+    <h1 style="font-size:var(--t-display);max-width:17ch">Ya tenemos <span class="degrade">la cancha</span>. Esto es lo que hay, lo que falta y cómo salimos.</h1>
+    <p class="sub" style="font-size:clamp(1rem,.9rem+.5vw,1.4rem)">Llegó el código de Luis, está auditado pieza por pieza, el benchmark está hecho
+      y el motor ya corre. <b>Faltan cosas concretas y están nombradas.</b></p>
+    <div class="cifras" style="margin-top:clamp(1.6rem,4vh,3rem)">
+      <div class="cifra"><b class="degrade">4</b><span>herramientas corriendo</span></div>
+      <div class="cifra"><b class="degrade">11</b><span>competidores estudiados</span></div>
+      <div class="cifra"><b class="degrade">90s</b><span>del pedido al video</span></div>
+      <div class="cifra"><b class="degrade">22·dic</b><span>beta con agentes</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 ─────────────────────────────────────────────── -->
+<section class="slide" data-slide>
+  <div class="env">
+    <p class="ojo">Qué es, en una frase</p>
+    <h2 style="font-size:var(--t-display);max-width:19ch">El agente le manda su propiedad por WhatsApp y <span class="degrade">le vuelve el trabajo hecho</span>.</h2>
+    <div class="rejilla c3">
+      <div class="card"><span class="etq">La idea vieja</span><h3>Una plataforma web enorme</h3>
+        <p>Donde el agente entra, aprende a usarla y hace todo a mano. Hay decenas en el mercado y todas se parecen.</p></div>
+      <div class="card si"><span class="etq">La idea de hoy</span><h3>Él maneja el motor desde el chat</h3>
+        <p>No instala nada, no aprende nada. Escribe como habla y el sistema hace el trabajo pesado por detrás.</p></div>
+      <div class="card"><span class="etq">Y si quiere</span><h3>Entra a «Mi Oficina»</h3>
+        <p>Un panel para ver todo junto: su cartera, lo que pidió, lo que recibió. Opcional, no obligatorio.</p></div>
+    </div>
+    <p class="sub"><b>Por qué no es «un chatbot»:</b> un chatbot contesta preguntas. Este está conectado a un sistema que
+      <b>hace cosas</b> — calcula precios, arma videos, llena contratos — y por eso no se equivoca: no inventa, ejecuta.</p>
+  </div>
+</section>
+
+<!-- 3 ─────────────────────────────────────────────── -->
+<section class="slide" data-slide>
+  <div class="env">
+    <p class="ojo">Así se ve · conversación real del 10 de diciembre</p>
+    <div class="rejilla c2" style="align-items:start">
+      <div class="chat">
+        <header><span class="av"><svg viewBox="0 0 32 32" width="15" height="15"><path d="M4.5 27V11.5L14 5.5l9.5 6V27z" fill="none" stroke="#edeae0" stroke-width="2.6" stroke-linejoin="round"/></svg></span>
+          <span><b>Propticante</b><small>en línea</small></span></header>
+        <div class="b el">Hola Luis. Tienes 10 propiedades cargadas. Dime el número o escríbelo con tus palabras:
+          <span class="dato">1. Cuánto vale · 2. ¿Está cara o barata?<br>3. Video de la propiedad · 4. Contrato<br>5. Mejorar las fotos</span></div>
+        <div class="b yo">quiero algo para publicar en instagram de la casa de la pradera</div>
+        <div class="b el">Va. Tomo las 6 fotos que tienes cargadas de esa casa.
+          <span class="dato">La Pradera · La Molina · 1 630 m² de terreno</span></div>
+        <div class="b el">Listo, en vertical y en cuadrado.
+          <div class="adj"><img src="img/video.jpg" alt="Cuadro del video" loading="lazy" width="38" height="58">
+            <p><b>lapradera_vertical.mp4</b>27 segundos · 1080×1920<br>listo en 90 segundos</p></div></div>
+      </div>
+      <div>
+        <h2>Las dos puertas, en el mismo chat.</h2>
+        <div class="rejilla" style="margin-top:1rem">
+          <div class="card si"><span class="etq">Puerta 1 · el menú</span><h3>Escribe «3» y listo</h3>
+            <p>Para el que tiene apuro o no quiere pensar. <b>No gasta ni un centavo:</b> el menú no usa inteligencia artificial.</p></div>
+          <div class="card si"><span class="etq">Puerta 2 · sus palabras</span><h3>«algo para instagram de la casa de la pradera»</h3>
+            <p>El sistema entendió qué herramienta y cuál de sus 10 propiedades. <b>Costó menos de un centavo de dólar.</b></p></div>
+        </div>
+        <p class="sub"><b>La diferencia con la competencia:</b> el asistente argentino que probamos contesta
+          «no te entendí 😅» si te sales del menú de letras. El nuestro entiende, y además ejecuta.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 ─────────────────────────────────────────────── -->
+<section class="slide" data-slide>
+  <div class="env">
+    <p class="ojo">Lo que ya funciona · probado, no prometido</p>
+    <h2>Cuatro herramientas corriendo de punta a punta.</h2>
+    <div class="rejilla c4">
+      <div class="card si"><span class="etq">Corriendo</span><h3>Cuánto vale</h3>
+        <p>Rango de precio según lo que pide <b>su mismo tipo</b> en su barrio: una casa contra casas, un terreno contra terrenos.</p></div>
+      <div class="card si"><span class="etq">Corriendo</span><h3>¿Está cara o barata?</h3>
+        <p>Dice de qué lado del barrio cae, y si está por debajo del 25% más barato de su tipo.</p></div>
+      <div class="card si"><span class="etq">Corriendo</span><h3>Video de la propiedad</h3>
+        <p>De sus fotos a un video vertical y uno cuadrado, con los datos sobre la toma correcta. <b>90 segundos, sin costo por video.</b></p></div>
+      <div class="card si"><span class="etq">Corriendo</span><h3>Contrato</h3>
+        <p>Intermediación, separación y minuta, con el texto legal real de la agencia. Cinco plantillas.</p></div>
+    </div>
+    <div class="rejilla c2" style="margin-top:.8rem;align-items:center">
+      <div style="display:flex;gap:.5rem;height:clamp(110px,15vh,190px)">
+        <img src="img/f240.jpg" alt="Cuadro del video generado" style="border-radius:10px;border:1px solid var(--linea);height:100%;width:auto;object-fit:cover">
+        <img src="img/f420.jpg" alt="Otro cuadro del video" style="border-radius:10px;border:1px solid var(--linea);height:100%;width:auto;object-fit:cover">
+      </div>
+      <p class="sub" style="margin:0"><b>Esto no es una maqueta.</b> El video de arriba salió de seis fotos reales de una casa de La Molina,
+        lo armó la máquina sola en 90 segundos y clasificó cada ambiente por su cuenta: fachada, sala, terraza.
+        <b>Y el pedido vino escrito en lenguaje normal</b>, no de un formulario.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 ─────────────────────────────────────────────── -->
+<section class="slide" data-slide>
+  <div class="env">
+    <p class="ojo">Lo que llegó de Luis · auditado archivo por archivo</p>
+    <h2>Llegó mucho, y está medido. Nada se dio por sentado.</h2>
+    <div class="cifras">
+      <div class="cifra"><b class="degrade">300</b><span>archivos revisados</span></div>
+      <div class="cifra"><b class="degrade">94 373</b><span>líneas de código</span></div>
+      <div class="cifra"><b class="degrade">72 219</b><span>del sistema de diseño</span></div>
+      <div class="cifra"><b class="degrade">0</b><span>claves o datos de personas</span></div>
+    </div>
+    <div class="rejilla c2" style="margin-top:1.3rem">
+      <div class="card si"><span class="etq">Vino y funciona</span><h3>Lo que más vale</h3>
+        <p><b>El sistema de diseño completo</b> de la agencia (202 archivos) · el motor de contratos con las 5 plantillas legales ·
+          el motor de video con retoque de fotos · el estudio de precios por barrio · 500 avisos de ejemplo · 261 propiedades de la cartera.</p></div>
+      <div class="card no"><span class="etq">Vino a medias</span><h3>Lo que hay que completar</h3>
+        <p>El motor de valuación con comparables <b>no sale del sistema de Luis</b>: le pedimos la puerta, no la copia.
+          Cuatro piezas con inteligencia artificial llegaron con su código pero sin su base de datos.</p></div>
+    </div>
+    <p class="sub"><b>Y apareció un detalle que hay que arreglar:</b> las fotos de la cartera traen una marca de agua de la agencia
+      en medio de la imagen, y el video la conserva. Ya sabemos exactamente por qué pasa y cómo se corrige.</p>
+  </div>
+</section>
+
+<!-- 6 ─────────────────────────────────────────────── -->
+<section class="slide" data-slide>
+  <div class="env">
+    <p class="ojo">La competencia · once productos leídos en su propia web</p>
+    <h2>Qué cobran y qué ofrecen los que ya están en la cancha.</h2>
+    <table>
+      <tr><th>Producto</th><th>País</th><th>Precio publicado</th><th>Dónde vive</th></tr>
+      <tr><td><b>Propio</b><br><span style="color:var(--piedra);font-size:.9em">el más parecido a nosotros</span></td><td>Argentina</td>
+        <td class="num">ARS 11 000 – 45 000 / mes<br><span style="color:var(--piedra)">por cantidad de usos</span></td><td>100% WhatsApp</td></tr>
+      <tr><td><b>Pazos</b></td><td>Perú</td><td class="num">no lo publica</td><td>WhatsApp + panel web</td></tr>
+      <tr><td><b>Kenlo</b></td><td>Brasil</td><td class="num">R$ 247 – 1 197 / mes</td><td>Panel + WhatsApp</td></tr>
+      <tr><td><b>Tokko Broker</b></td><td>Perú</td><td class="num">S/ 291 – 622 / trimestre</td><td>Panel + app</td></tr>
+      <tr><td><b>Wasi</b></td><td>19 países</td><td class="num">S/ 102 – 190 / mes</td><td>Panel + app</td></tr>
+      <tr><td><b>Inmobalia</b></td><td>España</td><td class="num">€ 135 – 270 / mes</td><td>Panel</td></tr>
+      <tr><td><b>Biky</b> (ex Keybe)</td><td>LatAm</td><td class="num">USD 790 – 2 280 / mes</td><td>Todos los canales</td></tr>
+    </table>
+    <p class="sub"><b>Lo que esto nos dice:</b> el mercado cobra entre <b>USD 16 y 50 por agente al mes</b>, y el que más se nos parece
+      <b>cobra por cantidad de usos</b>, no por usuario. Eso confirma el modelo que elegimos: gratis hasta cierto punto, y de ahí se paga.</p>
+  </div>
+</section>
+
+<!-- 7 ─────────────────────────────────────────────── -->
+<section class="slide" data-slide>
+  <div class="env">
+    <p class="ojo">Nuestra ventaja</p>
+    <h2>Tres cosas que no tiene <span class="degrade">ninguno de los once</span>.</h2>
+    <div class="rejilla c3">
+      <div class="card si"><span class="pild si">nadie lo tiene</span><h3>Precio por tipo, no por barrio</h3>
+        <p>Todos comparan contra el promedio de la zona. Nosotros comparamos una casa contra casas y un terreno contra terrenos.
+          <b>Esa diferencia cambiaba el 15% de los veredictos</b> en la prueba que hicimos.</p></div>
+      <div class="card si"><span class="pild si">casi nadie</span><h3>El video sale de sus fotos</h3>
+        <p>El argentino hace video, pero a partir del link de un aviso y un audio. Nosotros desde las fotos que el agente ya tiene,
+          sin costo por video.</p></div>
+      <div class="card si"><span class="pild casi">la apuesta</span><h3>A qué precio se vende y en cuántos días</h3>
+        <p>Luis tiene <b>310 mil cambios de precio</b> guardados en el tiempo. Con eso se responde lo que nadie responde:
+          <b>«a 195 mil se vende en 40 días; a 210 mil, en 180»</b>. Es el argumento que cierra una captación.</p></div>
+    </div>
+    <p class="sub"><b>Y una cosa de forma que importa:</b> ninguno de los once se vende como «asistente de inteligencia artificial» —
+      se venden como herramientas. Nosotros haremos lo mismo, y no es cosmética: <b>las reglas de WhatsApp castigan al que se presenta como IA.</b></p>
+  </div>
+</section>
+
+<!-- 8 ─────────────────────────────────────────────── -->
+<section class="slide" data-slide>
+  <div class="env">
+    <p class="ojo">Lo que falta · sin maquillaje</p>
+    <h2>Cuatro cosas, y cada una tiene dueño y fecha.</h2>
+    <div class="rejilla c4">
+      <div class="card"><span class="pild no">de Luis</span><h3>Los comparables</h3>
+        <p>Para el informe de tasación que el agente le entrega a su cliente. Ya se lo pedimos; responde mañana.</p></div>
+      <div class="card"><span class="pild no">de Ysabel</span><h3>Los papeles</h3>
+        <p>Cambiar la dirección fiscal a Arequipa 1860 y juntar tres documentos. Sin eso WhatsApp no aprueba el número.</p></div>
+      <div class="card"><span class="pild no">de Jim</span><h3>La base propia</h3>
+        <p>Un correo y una cuenta para que Propticante tenga lo suyo y no cuelgue de nada personal.</p></div>
+      <div class="card si"><span class="pild si">de Claudia</span><h3>Todo lo demás</h3>
+        <p>La marca del agente en cada entrega, el panel, el número de WhatsApp y conectar las piezas. No espera a nadie.</p></div>
+    </div>
+    <div class="rejilla c3" style="margin-top:1.1rem">
+      <div class="card"><span class="etq">Ya resuelto</span><h3>La página pública</h3><p><b>BrokerBook</b> ya existe y es nuestra.</p></div>
+      <div class="card"><span class="etq">Ya resuelto</span><h3>El sitio de la empresa</h3><p>Publicado y con los datos legales, que es lo que WhatsApp revisa.</p></div>
+      <div class="card"><span class="etq">Etapa 2</span><h3>Publicar en los portales</h3><p>Depende de un acuerdo con el dueño de Urbania. No bloquea el lanzamiento.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 ─────────────────────────────────────────────── -->
+<section class="slide" data-slide>
+  <div class="env">
+    <p class="ojo">El plan de ataque · del 11 al 22 de diciembre</p>
+    <h2>Doce días. Cada hito con su fecha y su porcentaje.</h2>
+    <div class="ruta">
+      <div class="hito"><span class="dia">Vie 11</span><span class="pc">35%</span>
+        <b>La marca del agente en todo lo que sale</b><p>Su logo, su foto y su celular en el video, la ficha y el informe. Un día de trabajo.</p></div>
+      <div class="hito"><span class="dia">Sáb 12</span><span class="pc">45%</span>
+        <b>El número de prueba de WhatsApp, hablando</b><p>Meta regala un número de pruebas: el chat sale de la computadora y entra a WhatsApp de verdad.</p></div>
+      <div class="hito bloq"><span class="dia">Lun 14</span><span class="pc">60%</span>
+        <b>El informe de tasación con comparables</b><p>Depende de la respuesta de Luis. Es el documento estrella del rubro.</p></div>
+      <div class="hito"><span class="dia">Mar 15</span><span class="pc">70%</span>
+        <b>«Mi Oficina» a la vista</b><p>El panel donde el agente ve su cartera y todo lo que pidió. Y empieza el trámite de WhatsApp.</p></div>
+      <div class="hito"><span class="dia">Mié 16</span><span class="pc">80%</span>
+        <b>Primer agente real usándolo</b><p>Un agente de la casa, de verdad, con sus propiedades. Ahí salen los errores que no se ven en pruebas.</p></div>
+      <div class="hito"><span class="dia">Vie 18</span><span class="pc">90%</span>
+        <b>Beta cerrada: 5 agentes</b><p>La semana de corregir lo que el uso real rompa.</p></div>
+      <div class="hito"><span class="dia">Lun 22</span><span class="pc">100%</span>
+        <b>Beta abierta</b><p>Invitación a agentes de fuera de la casa. Primer número real de cuántos lo usan dos veces.</p></div>
+    </div>
+    <p class="sub"><b>El único que puede mover estas fechas</b> es el trámite de WhatsApp con Meta, porque la revisión la hacen ellos.
+      Por eso el demo corre sobre el número de pruebas: <b>no esperamos a nadie para mostrar que funciona.</b></p>
+  </div>
+</section>
+
+<!-- 10 ────────────────────────────────────────────── -->
+<section class="slide" data-slide>
+  <div class="env">
+    <p class="ojo">Qué necesito de cada uno</p>
+    <h2>Tres pedidos, y los tres son de esta semana.</h2>
+    <div class="rejilla c3">
+      <div class="card"><span class="etq">Luis</span><h3>Los comparables</h3>
+        <p>Que su sistema nos diga cómo pedir las propiedades parecidas a una: precio, metros, antigüedad, distancia, foto y enlace.
+          <b>Ya está el pedido escrito, él solo lo pasa.</b></p></div>
+      <div class="card"><span class="etq">Ysabel</span><h3>Los papeles</h3>
+        <p>Dirección fiscal a Arequipa 1860, declarar el nombre «Propticante» y mandar tres documentos: ficha RUC,
+          escritura de constitución y un recibo de servicios. <b>Sin esto no hay número de WhatsApp.</b></p></div>
+      <div class="card"><span class="etq">Jim</span><h3>La casa propia</h3>
+        <p>Un correo de Propticante y su propia cuenta de base de datos, para que el proyecto no cuelgue de nada personal.
+          <b>Tres clics.</b></p></div>
+    </div>
+    <p class="sub" style="margin-top:1.4rem"><b>Lo que yo hago mientras tanto, sin esperar a nadie:</b> la marca del agente en cada entrega,
+      el panel, el número de pruebas de WhatsApp, y conectar el contrato a la base nueva.</p>
+  </div>
+</section>
+
+<!-- 11 ────────────────────────────────────────────── -->
+<section class="slide" data-slide>
+  <div class="env" style="text-align:center">
+    <p class="ojo" style="justify-content:center"><span style="flex:0">En resumen</span></p>
+    <h2 style="font-size:var(--t-display);max-width:20ch;margin-inline:auto">El motor ya corre. <span class="degrade">Lo que falta tiene nombre, dueño y fecha.</span></h2>
+    <div class="cifras" style="margin-top:clamp(1.6rem,4vh,3rem);max-width:980px;margin-inline:auto">
+      <div class="cifra"><b class="degrade">4</b><span>herramientas listas</span></div>
+      <div class="cifra"><b class="degrade">3</b><span>cosas que pido</span></div>
+      <div class="cifra"><b class="degrade">12</b><span>días al lanzamiento</span></div>
+      <div class="cifra"><b class="degrade">22·dic</b><span>beta con agentes</span></div>
+    </div>
+    <p class="sub" style="margin-inline:auto;margin-top:2rem">Propticante · un producto de Citigram S.A.C.<br>
+      <a href="https://imajimus.github.io/propticante-web/" style="color:var(--agua)">imajimus.github.io/propticante-web</a></p>
+  </div>
+</section>
+
+</main>
+
+<div class="barra">
+  <div id="puntos"></div>
+  <span class="cuenta"><span id="nActual">1</span> / <span id="nTotal">11</span></span>
+  <button class="flecha" id="ant" aria-label="Anterior"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <button class="flecha" id="sig" aria-label="Siguiente"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
+</div>
+
+<script>
+(() => {
+  const slides = [...document.querySelectorAll('[data-slide]')];
+  const puntos = document.getElementById('puntos'), halo = document.getElementById('halo');
+  const nActual = document.getElementById('nActual');
+  const ant = document.getElementById('ant'), sig = document.getElementById('sig');
+  let i = 0;
+  document.getElementById('nTotal').textContent = slides.length;
+
+  slides.forEach((_, n) => {
+    const b = document.createElement('button');
+    b.setAttribute('aria-label', 'Pantalla ' + (n + 1));
+    b.addEventListener('click', () => ir(n));
+    puntos.appendChild(b);
+  });
+  const bolitas = [...puntos.children];
+  // El halo se mueve con cada pantalla: el fondo nunca se ve dos veces igual.
+  const poses = [[-18,-12],[26,-20],[-10,34],[42,4],[-22,40],[14,-24],[-6,26],[34,-14],[-16,36],[20,-8],[0,0]];
+
+  function ir(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('viva', k === i));
+    bolitas.forEach((b, k) => b.setAttribute('aria-current', k === i ? 'true' : 'false'));
+    nActual.textContent = i + 1;
+    ant.disabled = i === 0; sig.disabled = i === slides.length - 1;
+    const [y, x] = poses[i % poses.length];
+    halo.style.transform = `translate(${x}vw, ${y}vh)`;
+    slides[i].scrollTop = 0;
+    history.replaceState(null, '', '#' + (i + 1));
+  }
+  ant.addEventListener('click', () => ir(i - 1));
+  sig.addEventListener('click', () => ir(i + 1));
+  addEventListener('keydown', e => {
+    if (['ArrowRight','ArrowDown',' ','PageDown','Enter'].includes(e.key)) { e.preventDefault(); ir(i + 1); }
+    if (['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)) { e.preventDefault(); ir(i - 1); }
+    if (e.key === 'Home') ir(0);
+    if (e.key === 'End') ir(slides.length - 1);
+  });
+  // Deslizar con el dedo, para presentar desde el celular.
+  let x0 = null, y0 = null;
+  addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive:true});
+  addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy)) ir(i + (dx < 0 ? 1 : -1));
+    x0 = y0 = null;
+  }, {passive:true});
+
+  const h = parseInt(location.hash.slice(1), 10);
+  ir(Number.isFinite(h) && h > 0 ? h - 1 : 0);
+})();
+</script>
+</body>
+</html>
