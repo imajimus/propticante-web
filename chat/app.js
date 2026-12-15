@@ -637,11 +637,16 @@ function arranca(){
   limpiaChat();
   vista('panel');
 
+  // engancha solo si el elemento existe. Cloudflare inyecta un script propio
+  // en isdo.pe y el momento de ejecución no es el mismo que en GitHub Pages:
+  // un enganche a ciegas tumbaba el arranque entero y la página quedaba muda.
+  const al = (sel, ev, fn, raiz) => { const e = $(sel, raiz); if (e) e.addEventListener(ev, fn); };
+
   $$('#pestanas button').forEach(b => b.addEventListener('click', () => vista(b.dataset.vista)));
-  $('#enviar', conversa).addEventListener('click', manda);
-  entrada.addEventListener('keydown', e => { if (e.key === 'Enter') manda(); });
-  $('#bt-repetir').addEventListener('click', () => { const g = guionActivo || ultimo; if (g) toca(g.id); });
-  $('#bt-reiniciar').addEventListener('click', () => {
+  al('#enviar', 'click', manda, conversa);
+  al('#entrada', 'keydown', e => { if (e.key === 'Enter') manda(); }, conversa);
+  al('#bt-repetir', 'click', () => { const g = guionActivo || ultimo; if (g) toca(g.id); });
+  al('#bt-reiniciar', 'click', () => {
     ESTADO.cuenta = ESTADO.whatsapp = ESTADO.pagina = false; ESTADO.propiedades = 0;
     entregas.length = 0; pedidos.length = 0;
     limpiaChat(); pintaLista(); marcaLista(null);
@@ -659,7 +664,8 @@ function arranca(){
   setTimeout(() => toca('cuenta'), 350);
 }
 
-document.readyState === 'loading'
-  ? document.addEventListener('DOMContentLoaded', arranca)
-  : arranca();
+/* Se arranca con la página entera cargada. En isdo.pe, con el script que
+   mete Cloudflare, «interactive» llegaba antes de tiempo. */
+if (document.readyState === 'complete') arranca();
+else window.addEventListener('load', arranca, { once:true });
 })();
