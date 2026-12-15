@@ -5,14 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Propticante · El producto</title>
 <meta name="description" content="El menú de herramientas de Propticante, una por una, con su estado de desarrollo real. 10 de diciembre de 2026.">
-<meta name="theme-color" content="#0A0C11">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A0C11'/%3E%3Cpath d='M6 25V12l10-6 10 6v13z' fill='none' stroke='%235B8CFF' stroke-width='2.6' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='17' r='3.2' fill='%23FFA24B'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#071133">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232A7BFF'/%3E%3Cpath d='M50 22 82 50H70v28H30V50H18Z' fill='%23FFC24D'/%3E%3Ccircle cx='41' cy='58' r='5' fill='%230B1F45'/%3E%3Ccircle cx='59' cy='58' r='5' fill='%230B1F45'/%3E%3C/svg%3E">
 <style>
-@font-face{font-family:Unbounded;src:url(fuentes/unbounded-600.woff2) format('woff2');font-weight:600;font-display:swap}
-@font-face{font-family:'Space Grotesk';src:url(fuentes/sg-300.woff2) format('woff2');font-weight:300;font-display:swap}
-@font-face{font-family:'Space Grotesk';src:url(fuentes/sg-400.woff2) format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:'Space Grotesk';src:url(fuentes/sg-500.woff2) format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:'Space Grotesk';src:url(fuentes/sg-700.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Fredoka;src:url(fuentes/fredoka.woff2) format('woff2-variations');font-weight:300 700;font-display:swap}
+@font-face{font-family:Jakarta;src:url(fuentes/jakarta.woff2) format('woff2-variations');font-weight:200 800;font-display:swap}
+
 @font-face{font-family:'Space Mono';src:url(fuentes/sm-400.woff2) format('woff2');font-weight:400;font-display:swap}
 
 /* Paleta derivada de las fotos reales de la casa de La Molina: la madera del
@@ -21,10 +19,10 @@
    jardín y queda fuera por decisión de Jim. El verde de WhatsApp aparece
    solo dentro del teléfono, porque ahí es la marca de Meta, no la nuestra. */
 :root{
-  --noche:#0A0C11; --noche2:#0F1319; --panel:#141922; --panel2:#1A212C;
-  --linea:#232B38; --linea2:#2E3847;
-  --hueso:#F2F5FA; --humo:#959FAF;
-  --azul:#5B8CFF; --hielo:#3FE0FF; --ambar:#FFA24B; --coral:#FF6A5B;
+  --noche:#071133; --noche2:#0C1A44; --panel:#122050; --panel2:#17295F;
+  --linea:#2B3E78; --linea2:#354C8C;
+  --hueso:#E8F2FF; --humo:#9FB6E2;
+  --azul:#2A7BFF; --hielo:#6FC4FF; --ambar:#FFC24D; --coral:#FF6F61;
   --curva:cubic-bezier(.23,1,.32,1);
   --t-display:clamp(1.95rem,.55rem + 3.3vw + 1.8vh,4.6rem);
   --t-titulo: clamp(1.22rem,.8rem + 1.2vw + .55vh,2.1rem);
@@ -34,11 +32,11 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{background:var(--noche);color:var(--hueso);font-family:'Space Grotesk','Helvetica Neue',Arial,sans-serif;
+body{background:var(--noche);color:var(--hueso);font-family:Jakarta,'Helvetica Neue',Arial,sans-serif;
   font-weight:300;font-size:var(--t-cuerpo);line-height:1.5;-webkit-font-smoothing:antialiased;
   overflow:hidden;overscroll-behavior:none;font-variant-numeric:tabular-nums}
-h1,h2{font-family:Unbounded,'Space Grotesk',sans-serif;font-weight:600;line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
-h3{font-family:'Space Grotesk',sans-serif;font-weight:500;line-height:1.2;letter-spacing:-.01em}
+h1,h2{font-family:Fredoka,Jakarta,sans-serif;font-weight:600;line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
+h3{font-family:Jakarta,sans-serif;font-weight:500;line-height:1.2;letter-spacing:-.01em}
 img{display:block;max-width:100%}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 b,strong{font-weight:500;color:var(--hueso)}
@@ -48,10 +46,10 @@ b,strong{font-weight:500;color:var(--hueso)}
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
 .halo{position:fixed;z-index:0;pointer-events:none;filter:blur(120px);opacity:.3;
   width:min(72vw,860px);aspect-ratio:1;border-radius:50%;
-  background:conic-gradient(from 210deg,#FFA24B,#FF6A5B 25%,#5B8CFF 58%,#3FE0FF 78%,#FFA24B);
+  background:conic-gradient(from 210deg,#FFC24D,#FF6F61 25%,#2A7BFF 58%,#6FC4FF 78%,#FFC24D);
   top:-20vh;right:-14vw;transition:transform 1.2s var(--curva)}
 /* El degradado corre DENTRO de las letras. Cálido a frío, nunca violeta. */
-.luz{background:linear-gradient(104deg,#FFA24B 0%,#FF8A5B 16%,#FF6A5B 30%,#8E8CFF 52%,#5B8CFF 68%,#3FE0FF 86%,#FFA24B 100%);
+.luz{background:linear-gradient(104deg,#FFC24D 0%,#FF8A5B 16%,#FF6F61 30%,#8E8CFF 52%,#2A7BFF 68%,#6FC4FF 86%,#FFC24D 100%);
   background-size:300% 300%;-webkit-background-clip:text;background-clip:text;color:transparent;
   animation:corre 18s ease-in-out infinite}
 @keyframes corre{0%{background-position:0% 50%}24%{background-position:62% 12%}52%{background-position:100% 54%}78%{background-position:38% 90%}100%{background-position:0% 50%}}
@@ -74,29 +72,29 @@ h2{font-size:var(--t-titulo);max-width:26ch}
 
 /* ── cifras ── */
 .cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:clamp(.6rem,1.6vw,1.4rem);margin-top:1.1rem}
-.cifra b{display:block;font-family:Unbounded,sans-serif;font-weight:600;font-size:clamp(1.8rem,.9rem + 2.5vw,3.1rem);
+.cifra b{display:block;font-family:Fredoka,sans-serif;font-weight:600;font-size:clamp(1.8rem,.9rem + 2.5vw,3.1rem);
   line-height:1;letter-spacing:-.05em}
 .cifra span{display:block;font-size:var(--t-micro);letter-spacing:.14em;text-transform:uppercase;color:var(--humo);margin-top:.45rem;line-height:1.35}
 
 /* ── el teléfono ── */
-.fono{width:min(100%,340px);border-radius:30px;background:#0B141A;border:1px solid #223039;
+.fono{width:min(100%,340px);border-radius:30px;background:#EFE7DE;border:1px solid #223039;
   box-shadow:0 30px 70px -20px #000,0 0 0 7px #10161d,0 0 0 8px #2b3540;overflow:hidden;flex:none}
-.fono .top{display:flex;align-items:center;gap:.6rem;padding:.75rem .8rem;background:#1F2C34;border-bottom:1px solid #0b141a}
-.fono .top .av{width:30px;height:30px;border-radius:50%;background:linear-gradient(145deg,#5B8CFF,#3FE0FF);display:grid;place-items:center;flex:none}
+.fono .top{display:flex;align-items:center;gap:.6rem;padding:.75rem .8rem;background:#FFFFFF;color:#111B21;border-bottom:1px solid #E9EDEF}
+.fono .top .av{width:30px;height:30px;border-radius:50%;background:linear-gradient(145deg,#2A7BFF,#6FC4FF);display:grid;place-items:center;flex:none}
 .fono .top b{font-size:.84rem;font-weight:500;letter-spacing:-.01em}
-.fono .top small{display:block;font-size:.6rem;color:#8696a0;letter-spacing:.04em}
+.fono .top small{display:block;font-size:.6rem;color:#1FA855;letter-spacing:.04em}
 .fono .hilo{padding:.7rem .62rem .55rem;display:flex;flex-direction:column;gap:.3rem;
-  background:#0B141A;max-height:min(66vh,560px);overflow:hidden}
+  background:#EFE7DE;max-height:min(66vh,560px);overflow:hidden}
 .g{max-width:92%;padding:.42rem .58rem .3rem;border-radius:9px;font-size:.735rem;line-height:1.42;position:relative}
-.g.el{background:#1F2C34;border-top-left-radius:2px;align-self:flex-start}
-.g.yo{background:#005C4B;border-top-right-radius:2px;align-self:flex-end}
-.g .ho{display:block;font-size:.55rem;color:#8696a0;text-align:right;margin-top:.1rem;letter-spacing:.03em}
+.g.el{background:#FFFFFF;color:#111B21;border-top-left-radius:2px;align-self:flex-start}
+.g.yo{background:#D9FDD3;color:#111B21;border-top-right-radius:2px;align-self:flex-end}
+.g .ho{display:block;font-size:.55rem;color:#667781;text-align:right;margin-top:.1rem;letter-spacing:.03em}
 .menu{display:grid;gap:.06rem;margin:.3rem 0 .15rem}
 .menu i{display:grid;grid-template-columns:1.15rem 1.1rem 1fr;gap:.3rem;align-items:baseline;font-style:normal;font-size:.715rem}
-.menu i em{font-style:normal;color:#8696a0;font-family:'Space Mono',monospace;font-size:.66rem}
+.menu i em{font-style:normal;color:#667781;font-family:'Space Mono',monospace;font-size:.66rem}
 .menu i s{text-decoration:none;filter:saturate(1.2);font-size:1.06em}
-.fono .pie{display:flex;align-items:center;gap:.45rem;padding:.5rem .6rem;background:#1F2C34}
-.fono .pie span{flex:1;background:#2A3942;border-radius:99px;padding:.36rem .66rem;font-size:.7rem;color:#8696a0}
+.fono .pie{display:flex;align-items:center;gap:.45rem;padding:.5rem .6rem;background:#F0F2F5}
+.fono .pie span{flex:1;background:#FFFFFF;border-radius:99px;padding:.36rem .66rem;font-size:.7rem;color:#8696A0}
 .fono .pie b{width:28px;height:28px;border-radius:50%;background:#00A884;display:grid;place-items:center;flex:none}
 
 /* ── el catálogo ── */
@@ -115,15 +113,15 @@ h2{font-size:var(--t-titulo);max-width:26ch}
   position:relative;overflow:hidden}
 .ficha::after{content:"";position:absolute;inset:0;border-radius:12px;
   background:radial-gradient(120% 70% at 28% 0%,#ffffff40,transparent 60%)}
-.ficha svg{width:52%;height:52%;position:relative;z-index:1;stroke:#0A0C11;stroke-width:2.1;fill:none;
+.ficha svg{width:52%;height:52%;position:relative;z-index:1;stroke:#071133;stroke-width:2.1;fill:none;
   stroke-linecap:round;stroke-linejoin:round}
 .hcard .n{font-family:'Space Mono',monospace;font-size:.62rem;color:var(--humo);letter-spacing:.1em}
 .hcard h3{font-size:clamp(.84rem,.78rem + .34vw,1.04rem)}
 .hcard p{font-size:clamp(.7rem,.68rem + .22vw,.84rem);color:var(--humo);line-height:1.38;grid-column:2}
 .e{grid-column:2;justify-self:start;font-size:.58rem;letter-spacing:.13em;text-transform:uppercase;
   padding:.2em .52em;border-radius:5px;margin-top:.26rem;font-weight:400}
-.e.corre{color:#0A0C11;background:var(--hielo);font-weight:500}
-.e.obra{color:var(--ambar);background:#FFA24B1f;box-shadow:inset 0 0 0 1px #FFA24B55}
+.e.corre{color:#071133;background:var(--hielo);font-weight:500}
+.e.obra{color:var(--ambar);background:#FFC24D1f;box-shadow:inset 0 0 0 1px #FFC24D55}
 .e.falta{color:var(--humo);background:#ffffff0d;box-shadow:inset 0 0 0 1px var(--linea2)}
 
 /* ── barras de avance ── */
@@ -151,7 +149,7 @@ tr:hover td{background:#ffffff06}
 .hito{display:grid;grid-template-columns:auto auto 1fr auto;gap:.8rem;align-items:baseline;
   padding:.4rem .75rem;background:var(--panel);border:1px solid var(--linea);border-left:2px solid var(--azul);border-radius:0 10px 10px 0}
 .hito .dia{font-family:'Space Mono',monospace;font-size:var(--t-micro);text-transform:uppercase;color:var(--azul);white-space:nowrap}
-.hito .pc{font-family:Unbounded,sans-serif;font-weight:600;font-size:clamp(.9rem,.82rem + .4vw,1.15rem);color:var(--ambar);white-space:nowrap;letter-spacing:-.04em}
+.hito .pc{font-family:Fredoka,sans-serif;font-weight:600;font-size:clamp(.9rem,.82rem + .4vw,1.15rem);color:var(--ambar);white-space:nowrap;letter-spacing:-.04em}
 .hito b{font-size:clamp(.8rem,.76rem + .3vw,.98rem)}
 .hito p{font-size:clamp(.68rem,.66rem + .2vw,.8rem);color:var(--humo);line-height:1.34}
 .hito.bloq{border-left-color:var(--coral)}
@@ -165,19 +163,19 @@ tr:hover td{background:#ffffff06}
 .card h3{font-size:clamp(.88rem,.82rem + .36vw,1.1rem)}
 .card p{font-size:clamp(.74rem,.71rem + .24vw,.9rem);color:var(--humo);line-height:1.42;margin-top:.22rem}
 .card .etq{font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--azul);display:block;margin-bottom:.3rem}
-.card.ok{border-color:#3FE0FF40} .card.ok .etq{color:var(--hielo)}
+.card.ok{border-color:#6FC4FF40} .card.ok .etq{color:var(--hielo)}
 .card.ped{border-left:2px solid var(--coral)} .card.ped .etq{color:var(--coral)}
 
 /* ── navegación ── */
 .barra{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;align-items:center;gap:1rem;
-  padding:.7rem var(--borde);background:linear-gradient(to top,#0A0C11 58%,transparent)}
+  padding:.7rem var(--borde);background:linear-gradient(to top,#071133 58%,transparent)}
 #puntos{display:flex;gap:.3rem;flex:1}
 #puntos button{width:20px;height:3px;border-radius:99px;background:var(--linea2);transition:background .25s,width .3s var(--curva)}
 #puntos button[aria-current=true]{background:var(--azul);width:34px}
 .cuenta{font-family:'Space Mono',monospace;font-size:var(--t-micro);color:var(--humo)}
 .flecha{width:33px;height:33px;border:1px solid var(--linea2);border-radius:9px;display:grid;place-items:center;
   transition:border-color .25s,color .25s,background .25s}
-.flecha:hover:not(:disabled){border-color:var(--azul);color:var(--azul);background:#5B8CFF14}
+.flecha:hover:not(:disabled){border-color:var(--azul);color:var(--azul);background:#2A7BFF14}
 .flecha:disabled{opacity:.25;cursor:default}
 .marca{position:fixed;top:var(--borde);left:var(--borde);z-index:50;display:flex;align-items:center;gap:.5rem;
   font-size:var(--t-micro);letter-spacing:.2em;text-transform:uppercase;color:var(--humo)}
@@ -214,7 +212,7 @@ tr:hover td{background:#ffffff06}
 <div class="grano"></div><div class="halo" id="halo"></div>
 
 <div class="marca">
-  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 26V12l11-6.5L27 12v14z" fill="none" stroke="#5B8CFF" stroke-width="2.3" stroke-linejoin="round"/><circle cx="16" cy="17.5" r="3.4" fill="#FFA24B"/></svg>
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4.5 27V11.5L14 5.5l9.5 6V27z" fill="none" stroke="#6FC4FF" stroke-width="2.2" stroke-linejoin="round"/><rect x="18" y="18" width="9.5" height="9.5" fill="#FFC24D"/></svg>
   <span>Propticante</span>
 </div>
 <div class="fecha">10 · 12 · 2026<br>Estado del producto</div>
@@ -244,7 +242,7 @@ tr:hover td{background:#ffffff06}
     <div style="display:flex;gap:clamp(1rem,3vw,3rem);align-items:flex-start;flex-wrap:wrap">
       <div class="fono">
         <div class="top">
-          <span class="av"><svg viewBox="0 0 32 32" width="16" height="16"><path d="M5 26V12l11-6.5L27 12v14z" fill="none" stroke="#0A0C11" stroke-width="2.8" stroke-linejoin="round"/></svg></span>
+          <span class="av"><svg viewBox="0 0 32 32" width="16" height="16"><path d="M5 26V12l11-6.5L27 12v14z" fill="none" stroke="#071133" stroke-width="2.8" stroke-linejoin="round"/></svg></span>
           <span><b>Propticante</b><small>Citigram S.A.C. · en línea</small></span>
         </div>
         <div class="hilo">
@@ -267,7 +265,7 @@ tr:hover td{background:#ffffff06}
           <div class="g yo">quiero algo para publicar en instagram de la casa de la pradera<span class="ho">9:42</span></div>
           <div class="g el">Va. Tomo las 6 fotos de <b>La Pradera, La Molina</b>. Te aviso en un minuto.<span class="ho">9:42</span></div>
         </div>
-        <div class="pie"><span>Escribe un mensaje</span><b><svg width="14" height="14" viewBox="0 0 24 24" fill="#0A0C11"><path d="M3 20l18-8L3 4v5l13 3-13 3z"/></svg></b></div>
+        <div class="pie"><span>Escribe un mensaje</span><b><svg width="14" height="14" viewBox="0 0 24 24" fill="#071133"><path d="M3 20l18-8L3 4v5l13 3-13 3z"/></svg></b></div>
       </div>
       <div style="flex:1 1 380px;min-width:300px">
         <h2>El menú es gratis. El modelo entra solo cuando hace falta.</h2>
@@ -300,29 +298,29 @@ tr:hover td{background:#ffffff06}
     <p class="ojo">El catálogo · las doce, una por una</p>
     <h2 style="max-width:40ch">Cada herramienta con su número, su estado y de qué depende.</h2>
     <div class="cat">
-      <div class="hcard"><span class="ficha" style="--c1:#5B8CFF;--c2:#3FE0FF"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.4"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/></svg></span>
+      <div class="hcard"><span class="ficha" style="--c1:#2A7BFF;--c2:#6FC4FF"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.4"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/></svg></span>
         <span class="n">01</span><h3>Cuánto vale</h3><p>Rango de precio comparando su mismo tipo en su barrio: casa contra casas, terreno contra terrenos.</p><span class="e corre">corre</span></div>
-      <div class="hcard"><span class="ficha" style="--c1:#5B8CFF;--c2:#3FE0FF"><svg viewBox="0 0 24 24"><path d="M4 19h16M6 15l4-5 3 3 5-7"/></svg></span>
+      <div class="hcard"><span class="ficha" style="--c1:#2A7BFF;--c2:#6FC4FF"><svg viewBox="0 0 24 24"><path d="M4 19h16M6 15l4-5 3 3 5-7"/></svg></span>
         <span class="n">02</span><h3>¿Está cara o barata?</h3><p>De qué lado del barrio cae el precio. Probado sobre 482 ventas reales.</p><span class="e corre">corre</span></div>
-      <div class="hcard"><span class="ficha" style="--c1:#5B8CFF;--c2:#3FE0FF"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9.5l5 2.5-5 2.5z"/></svg></span>
+      <div class="hcard"><span class="ficha" style="--c1:#2A7BFF;--c2:#6FC4FF"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9.5l5 2.5-5 2.5z"/></svg></span>
         <span class="n">03</span><h3>Video de la propiedad</h3><p>De sus fotos a un video vertical y uno cuadrado. 90 segundos y sin costo por video.</p><span class="e corre">corre</span></div>
-      <div class="hcard"><span class="ficha" style="--c1:#5B8CFF;--c2:#3FE0FF"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg></span>
+      <div class="hcard"><span class="ficha" style="--c1:#2A7BFF;--c2:#6FC4FF"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg></span>
         <span class="n">04</span><h3>Contratos y documentos</h3><p>Intermediación, separación y minuta con el texto legal de la agencia. Cinco plantillas.</p><span class="e corre">corre</span></div>
-      <div class="hcard"><span class="ficha" style="--c1:#FFA24B;--c2:#FF6A5B"><svg viewBox="0 0 24 24"><path d="M5 19L17 7M14 4l1.5 1.5M19 9l1.5 1.5M8 4l.8 2 2 .8-2 .8L8 10l-.8-2-2-.8 2-.8z"/></svg></span>
+      <div class="hcard"><span class="ficha" style="--c1:#FFC24D;--c2:#FF6F61"><svg viewBox="0 0 24 24"><path d="M5 19L17 7M14 4l1.5 1.5M19 9l1.5 1.5M8 4l.8 2 2 .8-2 .8L8 10l-.8-2-2-.8 2-.8z"/></svg></span>
         <span class="n">05</span><h3>Mejorar las fotos</h3><p>Luz, nitidez y cielo. Nunca cambia la propiedad ni tapa una grieta.</p><span class="e obra">en obra</span></div>
-      <div class="hcard"><span class="ficha" style="--c1:#FFA24B;--c2:#FF6A5B"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.2"/><path d="M8 9h8M8 13h8M8 17h4"/></svg></span>
+      <div class="hcard"><span class="ficha" style="--c1:#FFC24D;--c2:#FF6F61"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.2"/><path d="M8 9h8M8 13h8M8 17h4"/></svg></span>
         <span class="n">06</span><h3>Informe de tasación</h3><p>El documento que el agente entrega a su cliente, con las propiedades comparadas una por una.</p><span class="e obra">en obra</span></div>
-      <div class="hcard"><span class="ficha ap" style="--c1:#3A4454;--c2:#242C38"><svg viewBox="0 0 24 24" style="stroke:#959FAF"><path d="M7 4h10v16l-5-3-5 3z"/><path d="M10 9h4"/></svg></span>
+      <div class="hcard"><span class="ficha ap" style="--c1:#2B3E78;--c2:#17295F"><svg viewBox="0 0 24 24" style="stroke:#9FB6E2"><path d="M7 4h10v16l-5-3-5 3z"/><path d="M10 9h4"/></svg></span>
         <span class="n">07</span><h3>Ficha desde un link</h3><p>Pegar el aviso y recibir el PDF con su marca. Aprobada con el riesgo legal declarado.</p><span class="e falta">por hacer</span></div>
-      <div class="hcard"><span class="ficha" style="--c1:#FFA24B;--c2:#FF6A5B"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="7"/><path d="M12 10v-4M12 10l3 2M9 20h6"/></svg></span>
+      <div class="hcard"><span class="ficha" style="--c1:#FFC24D;--c2:#FF6F61"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="7"/><path d="M12 10v-4M12 10l3 2M9 20h6"/></svg></span>
         <span class="n">08</span><h3>Qué hay cerca</h3><p>Parques, colegios, mercados y obras nuevas alrededor de la propiedad.</p><span class="e obra">en obra</span></div>
-      <div class="hcard"><span class="ficha ap" style="--c1:#3A4454;--c2:#242C38"><svg viewBox="0 0 24 24" style="stroke:#959FAF"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+      <div class="hcard"><span class="ficha ap" style="--c1:#2B3E78;--c2:#17295F"><svg viewBox="0 0 24 24" style="stroke:#9FB6E2"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
         <span class="n">09</span><h3>Precio contra días de venta</h3><p>«A 195 mil se vende en 40 días; a 210 mil, en 180». Es el argumento que cierra una captación.</p><span class="e falta">por hacer</span></div>
-      <div class="hcard"><span class="ficha ap" style="--c1:#3A4454;--c2:#242C38"><svg viewBox="0 0 24 24" style="stroke:#959FAF"><path d="M6 9a6 6 0 1112 0c0 5 2 6 2 6H4s2-1 2-6M10 19a2 2 0 004 0"/></svg></span>
+      <div class="hcard"><span class="ficha ap" style="--c1:#2B3E78;--c2:#17295F"><svg viewBox="0 0 24 24" style="stroke:#9FB6E2"><path d="M6 9a6 6 0 1112 0c0 5 2 6 2 6H4s2-1 2-6M10 19a2 2 0 004 0"/></svg></span>
         <span class="n">10</span><h3>Rebajas en mi zona</h3><p>Aviso diario de las propiedades que bajaron de precio. Es la única que le trae un negocio nuevo.</p><span class="e falta">por hacer</span></div>
-      <div class="hcard"><span class="ficha ap" style="--c1:#3A4454;--c2:#242C38"><svg viewBox="0 0 24 24" style="stroke:#959FAF"><path d="M5 4h11l3 3v13H5z"/><circle cx="12" cy="12" r="2.6"/><path d="M12 14.6V18"/></svg></span>
+      <div class="hcard"><span class="ficha ap" style="--c1:#2B3E78;--c2:#17295F"><svg viewBox="0 0 24 24" style="stroke:#9FB6E2"><path d="M5 4h11l3 3v13H5z"/><circle cx="12" cy="12" r="2.6"/><path d="M12 14.6V18"/></svg></span>
         <span class="n">11</span><h3>Estudio de títulos</h3><p>«Documentación en orden», contrastada contra la ley vigente. La de más valor y más riesgo: exige abogado que firme.</p><span class="e falta">por hacer</span></div>
-      <div class="hcard"><span class="ficha" style="--c1:#5B8CFF;--c2:#3FE0FF"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.5 9.5h17M3.5 14.5h17M12 3c-3 4-3 14 0 18M12 3c3 4 3 14 0 18"/></svg></span>
+      <div class="hcard"><span class="ficha" style="--c1:#2A7BFF;--c2:#6FC4FF"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.5 9.5h17M3.5 14.5h17M12 3c-3 4-3 14 0 18M12 3c3 4 3 14 0 18"/></svg></span>
         <span class="n">12</span><h3>Mi página pública</h3><p>BrokerBook: el perfil verificable que el agente comparte con clientes y colegas. Ya existe y es nuestra.</p><span class="e corre">corre</span></div>
     </div>
     <p class="sub" style="margin-top:.8rem"><b>Fuera del chat, el número 0:</b> «Mi Oficina», el panel donde el agente ve su cartera y todo lo que pidió.
@@ -443,7 +441,7 @@ tr:hover td{background:#ffffff06}
       <div class="cifra"><b class="luz">0</b><span>claves o datos<br>de personas expuestos</span></div>
     </div>
     <p class="sub" style="margin-inline:auto;margin-top:clamp(1.2rem,3vh,2.2rem)">Propticante · un producto de Citigram S.A.C.<br>
-      <a href="https://imajimus.github.io/propticante-web/" style="color:var(--azul);text-decoration:none;border-bottom:1px solid #5B8CFF40">imajimus.github.io/propticante-web</a></p>
+      <a href="https://imajimus.github.io/propticante-web/" style="color:var(--azul);text-decoration:none;border-bottom:1px solid #2A7BFF40">imajimus.github.io/propticante-web</a></p>
   </div>
 </section>
 

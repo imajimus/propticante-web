@@ -5,22 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Propticante · Plan de ataque</title>
 <meta name="description" content="Qué tenemos, qué falta y cómo lanzamos Propticante. Reunión de socios, 10 de diciembre de 2026.">
-<meta name="theme-color" content="#161b14">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23161b14'/%3E%3Cpath d='M5 26V11l9-6 9 6v15z' fill='none' stroke='%23b4b85c' stroke-width='2.4' stroke-linejoin='round'/%3E%3Crect x='18' y='18' width='8' height='8' fill='%23c79a73'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#071133">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232A7BFF'/%3E%3Cpath d='M50 22 82 50H70v28H30V50H18Z' fill='%23FFC24D'/%3E%3Ccircle cx='41' cy='58' r='5' fill='%230B1F45'/%3E%3Ccircle cx='59' cy='58' r='5' fill='%230B1F45'/%3E%3C/svg%3E">
 <style>
-@font-face{font-family:Gloock;src:url(fuentes/gloock-400.woff2) format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:Outfit;src:url(fuentes/outfit-300.woff2) format('woff2');font-weight:300;font-display:swap}
-@font-face{font-family:Outfit;src:url(fuentes/outfit-400.woff2) format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:Outfit;src:url(fuentes/outfit-500.woff2) format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:Outfit;src:url(fuentes/outfit-600.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Fredoka;src:url(fuentes/fredoka.woff2) format('woff2-variations');font-weight:300 700;font-display:swap}
+@font-face{font-family:Jakarta;src:url(fuentes/jakarta.woff2) format('woff2-variations');font-weight:200 800;font-display:swap}
+
 
 /* La paleta sale de las fotos reales de una casa de La Molina: el verde seco
    del jardín limeño, la madera de los interiores, el azul de la piscina y la
    sombra del jardín como fondo. Nada elegido de una guía. */
 :root{
-  --tinta:#161b14; --tinta-2:#1e251b; --panel:#232b20;
-  --hueso:#edeae0; --piedra:#9aa093; --linea:#38412f;
-  --oliva:#b4b85c; --arcilla:#c79a73; --agua:#4fb6d4;
+  --tinta:#071133; --tinta-2:#0C1A44; --panel:#142457;
+  --hueso:#E8F2FF; --piedra:#9FB6E2; --linea:#2B3E78;
+  --oliva:#6FC4FF; --arcilla:#FFC24D; --agua:#2A7BFF;
   --curva:cubic-bezier(.23,1,.32,1);
   --t-display:clamp(2.1rem,.6rem + 3.5vw + 1.9vh,5.2rem);
   --t-titulo: clamp(1.3rem,.85rem + 1.3vw + .6vh,2.3rem);
@@ -31,10 +29,10 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{background:var(--tinta);color:var(--hueso);font-family:Outfit,'Helvetica Neue',Arial,sans-serif;
+body{background:var(--tinta);color:var(--hueso);font-family:Jakarta,'Helvetica Neue',Arial,sans-serif;
   font-weight:300;font-size:var(--t-cuerpo);line-height:1.5;-webkit-font-smoothing:antialiased;
   overflow:hidden;overscroll-behavior:none}
-h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.04;letter-spacing:-.015em;text-wrap:balance}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;font-weight:400;line-height:1.04;letter-spacing:-.015em;text-wrap:balance}
 img{display:block;max-width:100%}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 b,strong{font-weight:500;color:var(--hueso)}
@@ -43,10 +41,10 @@ b,strong{font-weight:500;color:var(--hueso)}
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
 .halo{position:fixed;z-index:0;pointer-events:none;filter:blur(110px);opacity:.34;
   width:min(74vw,900px);aspect-ratio:1;border-radius:50%;
-  background:linear-gradient(118deg,#6e7336,#b4b85c 46%,#4fb6d4);
+  background:linear-gradient(118deg,#1E62D8,#6FC4FF 46%,#2A7BFF);
   top:-18vh;right:-12vw;transition:transform 1.3s var(--curva)}
 /* El degradado se mueve DENTRO de las letras, como lámpara de lava. */
-.degrade{background:linear-gradient(118deg,#b4b85c 0%,#d4c77a 18%,#c79a73 40%,#4fb6d4 60%,#8fbf7a 80%,#b4b85c 100%);
+.degrade{background:linear-gradient(118deg,#A9DEFF 0%,#6FC4FF 22%,#2A7BFF 48%,#5BA8FF 70%,#A9DEFF 100%);
   background-size:300% 300%;-webkit-background-clip:text;background-clip:text;color:transparent;
   animation:lava 16s ease-in-out infinite}
 @keyframes lava{0%{background-position:0% 50%}22%{background-position:58% 14%}48%{background-position:100% 52%}74%{background-position:42% 88%}100%{background-position:0% 50%}}
@@ -78,17 +76,17 @@ h2{font-size:var(--t-titulo);max-width:22ch}
 .card h3{font-size:clamp(.95rem,.88rem+.4vw,1.2rem)}
 .card p{font-size:clamp(.78rem,.74rem+.24vw,.95rem);color:var(--piedra)}
 .card .etq{font-size:var(--t-micro);letter-spacing:.14em;text-transform:uppercase;color:var(--piedra)}
-.card.si{border-color:#5f6a3c} .card.si .etq{color:var(--oliva)}
+.card.si{border-color:#1B4FB5} .card.si .etq{color:var(--oliva)}
 .card.no{opacity:.72}
 .pild{display:inline-block;font-size:var(--t-micro);letter-spacing:.12em;text-transform:uppercase;
   padding:.28em .66em;border:1px solid var(--linea);border-radius:99px;white-space:nowrap}
-.pild.si{color:var(--oliva);border-color:#5f6a3c}
-.pild.casi{color:var(--arcilla);border-color:#7a5f46}
+.pild.si{color:var(--oliva);border-color:#1B4FB5}
+.pild.casi{color:var(--arcilla);border-color:#B07A14}
 .pild.no{color:var(--piedra)}
 
 /* ── cifras ── */
 .cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:clamp(.6rem,1.6vw,1.3rem);margin-top:1.1rem}
-.cifra b{display:block;font-family:Gloock,serif;font-weight:400;font-size:clamp(1.9rem,1rem+2.6vw,3.4rem);
+.cifra b{display:block;font-family:Fredoka,system-ui,sans-serif;font-weight:400;font-size:clamp(1.9rem,1rem+2.6vw,3.4rem);
   line-height:1;letter-spacing:-.02em}
 .cifra span{display:block;font-size:var(--t-micro);letter-spacing:.14em;text-transform:uppercase;color:var(--piedra);margin-top:.4rem}
 
@@ -96,11 +94,11 @@ h2{font-size:var(--t-titulo);max-width:22ch}
 .chat{background:var(--tinta-2);border:1px solid var(--linea);border-radius:16px;padding:clamp(.6rem,1.2vw,.95rem);
   display:flex;flex-direction:column;gap:.32rem}
 .chat header{display:flex;align-items:center;gap:.55rem;padding-bottom:.6rem;border-bottom:1px solid var(--linea);margin-bottom:.3rem}
-.chat header .av{width:28px;height:28px;border-radius:50%;background:#5f6a3c;display:grid;place-items:center;flex:none}
+.chat header .av{width:28px;height:28px;border-radius:50%;background:#1B4FB5;display:grid;place-items:center;flex:none}
 .chat header b{font-size:.85rem} .chat header small{display:block;font-size:var(--t-micro);letter-spacing:.1em;text-transform:uppercase;color:var(--piedra)}
 .b{max-width:86%;padding:.5rem .72rem;border-radius:12px;font-size:clamp(.76rem,.72rem+.26vw,.92rem);line-height:1.45}
-.b.yo{margin-left:auto;background:#5f6a3c;border-bottom-right-radius:3px}
-.b.el{background:#2b3326;border-bottom-left-radius:3px}
+.b.yo{margin-left:auto;background:#1B4FB5;border-bottom-right-radius:3px}
+.b.el{background:#16265C;border-bottom-left-radius:3px}
 .b .dato{display:block;font-family:ui-monospace,monospace;font-size:.82em;color:var(--oliva);margin-top:.25rem}
 .b ol{margin:.35rem 0 0 1.1rem;padding:0} .b li{margin:.08rem 0}
 .adj{display:flex;gap:.5rem;align-items:center;margin-top:.4rem;padding:.4rem;background:#00000038;border-radius:8px}
@@ -120,15 +118,21 @@ td b{color:var(--hueso)}
 .hito{display:grid;grid-template-columns:auto auto 1fr auto;gap:.75rem;align-items:baseline;
   padding:.38rem .7rem;background:var(--panel);border:1px solid var(--linea);border-left:3px solid var(--oliva);border-radius:0 10px 10px 0}
 .hito .dia{font-family:ui-monospace,monospace;font-size:var(--t-micro);letter-spacing:.08em;text-transform:uppercase;color:var(--oliva);white-space:nowrap}
-.hito .pc{font-family:Gloock,serif;font-size:clamp(1rem,.9rem+.5vw,1.3rem);color:var(--arcilla);white-space:nowrap}
+.hito .pc{font-family:Fredoka,system-ui,sans-serif;font-size:clamp(1rem,.9rem+.5vw,1.3rem);color:var(--arcilla);white-space:nowrap}
 .hito b{font-size:clamp(.82rem,.78rem+.3vw,1rem)}
 .hito p{font-size:clamp(.68rem,.66rem+.2vw,.8rem);color:var(--piedra);line-height:1.35}
 .hito.bloq{border-left-color:var(--piedra);opacity:.82}
+.hito.ok{border-left-color:var(--oliva)}
+.hito.duda{border-left-color:var(--arcilla)}
+.sello{font-family:ui-monospace,monospace;font-size:.58rem;letter-spacing:.09em;text-transform:uppercase;
+  padding:.12rem .45rem;border-radius:99px;white-space:nowrap;margin-left:.4rem;vertical-align:.1em}
+.sello.ok{background:#6FC4FF22;color:var(--oliva)}
+.sello.duda{background:#FFC24D22;color:var(--arcilla)}
 @media (max-width:700px){.hito{grid-template-columns:auto 1fr;gap:.4rem .7rem}.hito p{grid-column:1/-1}}
 
 /* ── navegación ── */
 .barra{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;align-items:center;gap:1rem;
-  padding:.7rem var(--borde);background:linear-gradient(to top,#161b14 55%,transparent)}
+  padding:.7rem var(--borde);background:linear-gradient(to top,#071133 55%,transparent)}
 #puntos{display:flex;gap:.34rem;flex:1}
 #puntos button{width:7px;height:7px;border-radius:50%;background:var(--linea);transition:background .25s,transform .25s}
 #puntos button[aria-current=true]{background:var(--oliva);transform:scale(1.5)}
@@ -172,10 +176,10 @@ td b{color:var(--hueso)}
 <div class="grano"></div><div class="halo" id="halo"></div>
 
 <div class="marca">
-  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4.5 27V11.5L14 5.5l9.5 6V27z" fill="none" stroke="#b4b85c" stroke-width="2.2" stroke-linejoin="round"/><rect x="18" y="18" width="9.5" height="9.5" fill="#c79a73"/></svg>
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4.5 27V11.5L14 5.5l9.5 6V27z" fill="none" stroke="#6FC4FF" stroke-width="2.2" stroke-linejoin="round"/><rect x="18" y="18" width="9.5" height="9.5" fill="#FFC24D"/></svg>
   <span>Propticante</span>
 </div>
-<div class="fecha">10 · 12 · 2026<br>Reunión de socios</div>
+<div class="fecha">15 · 12 · 2026<br>Reunión de socios</div>
 
 <main id="deck">
 
@@ -184,7 +188,7 @@ td b{color:var(--hueso)}
   <div class="env">
     <p class="ojo">Plan de ataque</p>
     <h1 style="font-size:var(--t-display);max-width:17ch">Ya tenemos <span class="degrade">la cancha</span>. Esto es lo que hay, lo que falta y cómo salimos.</h1>
-    <p class="sub" style="font-size:clamp(1rem,.9rem+.5vw,1.4rem)">Llegó el código de Luis, está auditado pieza por pieza, el benchmark está hecho
+    <p class="sub" style="font-size:clamp(1rem,.9rem+.5vw,1.4rem)">Llegó el código de Luis, está auditado pieza por pieza, la comparación con la competencia está hecha
       y el motor ya corre. <b>Faltan cosas concretas y están nombradas.</b></p>
     <div class="cifras" style="margin-top:clamp(1.6rem,4vh,3rem)">
       <div class="cifra"><b class="degrade">4</b><span>herramientas corriendo</span></div>
@@ -219,16 +223,16 @@ td b{color:var(--hueso)}
     <p class="ojo">Así se ve · conversación real del 10 de diciembre</p>
     <div class="rejilla c2" style="align-items:start">
       <div class="chat">
-        <header><span class="av"><svg viewBox="0 0 32 32" width="15" height="15"><path d="M4.5 27V11.5L14 5.5l9.5 6V27z" fill="none" stroke="#edeae0" stroke-width="2.6" stroke-linejoin="round"/></svg></span>
+        <header><span class="av"><svg viewBox="0 0 32 32" width="15" height="15"><path d="M4.5 27V11.5L14 5.5l9.5 6V27z" fill="none" stroke="#E8F2FF" stroke-width="2.6" stroke-linejoin="round"/></svg></span>
           <span><b>Propticante</b><small>en línea</small></span></header>
-        <div class="b el">Hola Luis. Tienes 10 propiedades cargadas. Dime el número o escríbelo con tus palabras:
+        <div class="b el">Hola, Luis. Tienes 10 propiedades cargadas. Dime el número o escríbelo con tus palabras:
           <span class="dato">1. Cuánto vale · 2. ¿Está cara o barata?<br>3. Video de la propiedad · 4. Contrato<br>5. Mejorar las fotos</span></div>
         <div class="b yo">quiero algo para publicar en instagram de la casa de la pradera</div>
         <div class="b el">Va. Tomo las 6 fotos que tienes cargadas de esa casa.
           <span class="dato">La Pradera · La Molina · 1 630 m² de terreno</span></div>
         <div class="b el">Listo, en vertical y en cuadrado.
           <div class="adj"><img src="img/video.jpg" alt="Cuadro del video" loading="lazy" width="38" height="58">
-            <p><b>lapradera_vertical.mp4</b>27 segundos · 1080×1920<br>listo en 90 segundos</p></div></div>
+            <p><b>lapradera_vertical.mp4</b> · 27 segundos · 1080×1920<br>listo en 90 segundos</p></div></div>
       </div>
       <div>
         <h2>Las dos puertas, en el mismo chat.</h2>
@@ -252,9 +256,9 @@ td b{color:var(--hueso)}
     <h2>Cuatro herramientas corriendo de punta a punta.</h2>
     <div class="rejilla c4">
       <div class="card si"><span class="etq">Corriendo</span><h3>Cuánto vale</h3>
-        <p>Rango de precio según lo que pide <b>su mismo tipo</b> en su barrio: una casa contra casas, un terreno contra terrenos.</p></div>
+        <p>Rango de precio según lo que piden <b>las de su mismo tipo</b> en su barrio: una casa contra casas, un terreno contra terrenos.</p></div>
       <div class="card si"><span class="etq">Corriendo</span><h3>¿Está cara o barata?</h3>
-        <p>Dice de qué lado del barrio cae, y si está por debajo del 25% más barato de su tipo.</p></div>
+        <p>Dice de qué lado del barrio cae, y si entra en el 25% más barato de su tipo.</p></div>
       <div class="card si"><span class="etq">Corriendo</span><h3>Video de la propiedad</h3>
         <p>De sus fotos a un video vertical y uno cuadrado, con los datos sobre la toma correcta. <b>90 segundos, sin costo por video.</b></p></div>
       <div class="card si"><span class="etq">Corriendo</span><h3>Contrato</h3>
@@ -288,7 +292,7 @@ td b{color:var(--hueso)}
         <p><b>El sistema de diseño completo</b> de la agencia (202 archivos) · el motor de contratos con las 5 plantillas legales ·
           el motor de video con retoque de fotos · el estudio de precios por barrio · 500 avisos de ejemplo · 261 propiedades de la cartera.</p></div>
       <div class="card no"><span class="etq">Vino a medias</span><h3>Lo que hay que completar</h3>
-        <p>El motor de valuación con comparables <b>no sale del sistema de Luis</b>: le pedimos la puerta, no la copia.
+        <p>El motor de valuación con comparables <b>no sale del sistema de Luis</b>: le pedimos acceso a su sistema, no una copia de su base.
           Cuatro piezas con inteligencia artificial llegaron con su código pero sin su base de datos.</p></div>
     </div>
     <p class="sub"><b>Y apareció un detalle que hay que arreglar:</b> las fotos de la cartera traen una marca de agua de la agencia
@@ -299,7 +303,7 @@ td b{color:var(--hueso)}
 <!-- 6 ─────────────────────────────────────────────── -->
 <section class="slide" data-slide>
   <div class="env">
-    <p class="ojo">La competencia · once productos leídos en su propia web</p>
+    <p class="ojo">La competencia · 11 productos leídos en su propia web, estos 7 son los que compiten</p>
     <h2>Qué cobran y qué ofrecen los que ya están en la cancha.</h2>
     <table>
       <tr><th>Producto</th><th>País</th><th>Precio publicado</th><th>Dónde vive</th></tr>
@@ -321,20 +325,20 @@ td b{color:var(--hueso)}
 <section class="slide" data-slide>
   <div class="env">
     <p class="ojo">Nuestra ventaja</p>
-    <h2>Tres cosas que no tiene <span class="degrade">ninguno de los once</span>.</h2>
+    <h2>Tres cosas que no tiene <span class="degrade">ninguno de ellos</span>.</h2>
     <div class="rejilla c3">
       <div class="card si"><span class="pild si">nadie lo tiene</span><h3>Precio por tipo, no por barrio</h3>
         <p>Todos comparan contra el promedio de la zona. Nosotros comparamos una casa contra casas y un terreno contra terrenos.
           <b>Esa diferencia cambiaba el 15% de los veredictos</b> en la prueba que hicimos.</p></div>
       <div class="card si"><span class="pild si">casi nadie</span><h3>El video sale de sus fotos</h3>
-        <p>El argentino hace video, pero a partir del link de un aviso y un audio. Nosotros desde las fotos que el agente ya tiene,
+        <p>El argentino hace video, pero a partir del enlace de un aviso y un audio. Nosotros desde las fotos que el agente ya tiene,
           sin costo por video.</p></div>
       <div class="card si"><span class="pild casi">la apuesta</span><h3>A qué precio se vende y en cuántos días</h3>
         <p>Luis tiene <b>310 mil cambios de precio</b> guardados en el tiempo. Con eso se responde lo que nadie responde:
           <b>«a 195 mil se vende en 40 días; a 210 mil, en 180»</b>. Es el argumento que cierra una captación.</p></div>
     </div>
-    <p class="sub"><b>Y una cosa de forma que importa:</b> ninguno de los once se vende como «asistente de inteligencia artificial» —
-      se venden como herramientas. Nosotros haremos lo mismo, y no es cosmética: <b>las reglas de WhatsApp castigan al que se presenta como IA.</b></p>
+    <p class="sub"><b>Y una cosa de forma que importa:</b> ninguno se vende como «asistente de inteligencia artificial»:
+      todos se venden como herramientas. Nosotros haremos lo mismo, y no es cosmética: <b>las reglas de WhatsApp castigan al que se presenta como IA.</b></p>
   </div>
 </section>
 
@@ -345,7 +349,7 @@ td b{color:var(--hueso)}
     <h2>Cuatro cosas, y cada una tiene dueño y fecha.</h2>
     <div class="rejilla c4">
       <div class="card"><span class="pild no">de Luis</span><h3>Los comparables</h3>
-        <p>Para el informe de tasación que el agente le entrega a su cliente. Ya se lo pedimos; responde mañana.</p></div>
+        <p>Para el informe de tasación que el agente le entrega a su cliente. Ya se lo pedimos y seguimos esperando la respuesta.</p></div>
       <div class="card"><span class="pild no">de Ysabel</span><h3>Los papeles</h3>
         <p>Cambiar la dirección fiscal a Arequipa 1860 y juntar tres documentos. Sin eso WhatsApp no aprueba el número.</p></div>
       <div class="card"><span class="pild no">de Jim</span><h3>La base propia</h3>
@@ -365,21 +369,21 @@ td b{color:var(--hueso)}
 <section class="slide" data-slide>
   <div class="env">
     <p class="ojo">El plan de ataque · del 11 al 22 de diciembre</p>
-    <h2>Doce días. Cada hito con su fecha y su porcentaje.</h2>
+    <h2>Una semana. Cada hito con su fecha, su porcentaje y en qué quedó.</h2>
     <div class="ruta">
-      <div class="hito"><span class="dia">Vie 11</span><span class="pc">35%</span>
-        <b>La marca del agente en todo lo que sale</b><p>Su logo, su foto y su celular en el video, la ficha y el informe. Un día de trabajo.</p></div>
-      <div class="hito"><span class="dia">Sáb 12</span><span class="pc">45%</span>
-        <b>El número de prueba de WhatsApp, hablando</b><p>Meta regala un número de pruebas: el chat sale de la computadora y entra a WhatsApp de verdad.</p></div>
+      <div class="hito duda"><span class="dia">Vie 11</span><span class="pc">35%</span>
+        <b>La marca del agente en todo lo que sale<span class="sello duda">en parte</span></b><p>Su logo, su foto y su celular en el video, la ficha y el informe. Un día de trabajo.</p></div>
+      <div class="hito duda"><span class="dia">Sáb 12</span><span class="pc">45%</span>
+        <b>El número de pruebas de WhatsApp, hablando<span class="sello duda">por confirmar</span></b><p>Meta regala un número de pruebas: el chat sale de la computadora y entra a WhatsApp de verdad.</p></div>
       <div class="hito bloq"><span class="dia">Lun 14</span><span class="pc">60%</span>
-        <b>El informe de tasación con comparables</b><p>Depende de la respuesta de Luis. Es el documento estrella del rubro.</p></div>
-      <div class="hito"><span class="dia">Mar 15</span><span class="pc">70%</span>
-        <b>«Mi Oficina» a la vista</b><p>El panel donde el agente ve su cartera y todo lo que pidió. Y empieza el trámite de WhatsApp.</p></div>
+        <b>El informe de tasación con comparables<span class="sello duda">espera a Luis</span></b><p>Depende de la respuesta de Luis. Es el documento estrella del rubro.</p></div>
+      <div class="hito ok"><span class="dia">Mar 15</span><span class="pc">70%</span>
+        <b>«Mi Oficina» a la vista<span class="sello ok">hecho</span></b><p>El panel donde el agente ve su cartera y todo lo que pidió, y el chat corriendo en las tres pantallas. Se puede abrir hoy.</p></div>
       <div class="hito"><span class="dia">Mié 16</span><span class="pc">80%</span>
         <b>Primer agente real usándolo</b><p>Un agente de la casa, de verdad, con sus propiedades. Ahí salen los errores que no se ven en pruebas.</p></div>
       <div class="hito"><span class="dia">Vie 18</span><span class="pc">90%</span>
         <b>Beta cerrada: 5 agentes</b><p>La semana de corregir lo que el uso real rompa.</p></div>
-      <div class="hito"><span class="dia">Lun 22</span><span class="pc">100%</span>
+      <div class="hito"><span class="dia">Mar 22</span><span class="pc">100%</span>
         <b>Beta abierta</b><p>Invitación a agentes de fuera de la casa. Primer número real de cuántos lo usan dos veces.</p></div>
     </div>
     <p class="sub"><b>El único que puede mover estas fechas</b> es el trámite de WhatsApp con Meta, porque la revisión la hacen ellos.
@@ -391,7 +395,7 @@ td b{color:var(--hueso)}
 <section class="slide" data-slide>
   <div class="env">
     <p class="ojo">Qué necesito de cada uno</p>
-    <h2>Tres pedidos, y los tres son de esta semana.</h2>
+    <h2>Tres pedidos, y los tres se cierran antes del lunes.</h2>
     <div class="rejilla c3">
       <div class="card"><span class="etq">Luis</span><h3>Los comparables</h3>
         <p>Que su sistema nos diga cómo pedir las propiedades parecidas a una: precio, metros, antigüedad, distancia, foto y enlace.
@@ -404,7 +408,7 @@ td b{color:var(--hueso)}
           <b>Tres clics.</b></p></div>
     </div>
     <p class="sub" style="margin-top:1.4rem"><b>Lo que yo hago mientras tanto, sin esperar a nadie:</b> la marca del agente en cada entrega,
-      el panel, el número de pruebas de WhatsApp, y conectar el contrato a la base nueva.</p>
+      el panel, el número de pruebas de WhatsApp y conectar el contrato a la base nueva.</p>
   </div>
 </section>
 
@@ -416,11 +420,11 @@ td b{color:var(--hueso)}
     <div class="cifras" style="margin-top:clamp(1.6rem,4vh,3rem);max-width:980px;margin-inline:auto">
       <div class="cifra"><b class="degrade">4</b><span>herramientas listas</span></div>
       <div class="cifra"><b class="degrade">3</b><span>cosas que pido</span></div>
-      <div class="cifra"><b class="degrade">12</b><span>días al lanzamiento</span></div>
+      <div class="cifra"><b class="degrade">7</b><span>días al lanzamiento</span></div>
       <div class="cifra"><b class="degrade">22·dic</b><span>beta con agentes</span></div>
     </div>
     <p class="sub" style="margin-inline:auto;margin-top:2rem">Propticante · un producto de Citigram S.A.C.<br>
-      <a href="https://imajimus.github.io/propticante-web/" style="color:var(--agua)">imajimus.github.io/propticante-web</a></p>
+      <a href="../chat/" style="color:var(--oliva);font-weight:500">Abrir el simulador</a> · <a href="https://imajimus.github.io/propticante-web/" style="color:var(--agua)">imajimus.github.io/propticante-web</a></p>
   </div>
 </section>
 
