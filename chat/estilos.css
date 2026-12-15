@@ -12,21 +12,27 @@
   font-weight:200 800;font-display:swap;font-style:normal}
 
 :root{
-  /* marca — luminosa */
-  --cielo:#6FC4FF;        /* celeste del icono */
-  --cielo-claro:#A9DEFF;
-  --azul:#2A7BFF;         /* el azul vivo, primario */
-  --azul-hondo:#1340C8;
-  --noche:#071133;        /* fondo profundo, azul — nunca negro muerto */
-  --noche-2:#0E1C4D;
-  --noche-3:#17295F;
-  --hielo:#E8F2FF;
-  --niebla:#AFC2E8;       /* texto secundario sobre noche */
+  /* TORNASOL — derivado del icono que mandó Jim (Maksimov × dovdiz):
+     azul → turquesa → verde luminoso → amarillo, con el morado que pidió.
+     Es un barrido, no un color: el degradado ES la identidad. */
+  --i1:#2BA8FF; --i2:#4FE0D8; --i3:#9BF08A; --i4:#FFE873; --i5:#A98BFF;
+  --tornasol:linear-gradient(115deg,#2BA8FF 0%,#4FE0D8 24%,#9BF08A 46%,#FFE873 68%,#A98BFF 100%);
+  --tornasol-suave:linear-gradient(115deg,rgba(43,168,255,.22),rgba(79,224,216,.2) 26%,rgba(155,240,138,.18) 48%,rgba(255,232,115,.18) 70%,rgba(169,139,255,.24));
+
+  --cielo:#4FE0D8;        /* el acento que más se usa */
+  --azul:#2BA8FF;
+  --verde:#9BF08A;
+  --sol:#FFE873;
+  --lila:#A98BFF;
+  --coral:#FF8A7A;
+
+  --noche:#080C24;        /* índigo profundo, no negro */
+  --noche-2:#0E1436;
+  --noche-3:#171F4E;
+  --hielo:#EAF1FF;
+  --niebla:#9CAEDC;
   --blanco:#FFFFFF;
-  --sol:#FFC24D;          /* amarillo del icono de referencia */
-  --sol-hondo:#F59E17;
-  --coral:#FF6F61;        /* caro / alerta */
-  --linea:rgba(175,194,232,.18);
+  --linea:rgba(156,174,220,.2);
 
   /* whatsapp, fieles */
   --wa-fondo:#EFE7DE;
@@ -37,7 +43,8 @@
   --wa-tinta:#111B21;
   --wa-gris:#667781;
   --wa-tic:#53BDEB;
-  --wa-verde:#1FA855;     /* solo el botón de enviar y el check */
+  --wa-verde:#1FA855;
+  --wa-azul:#027EB5;
   --wa-linea:#E9EDEF;
 
   --curva:cubic-bezier(.23,1,.32,1);
@@ -62,10 +69,10 @@ body{
 .aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .aurora i{position:absolute;display:block;border-radius:50%;filter:blur(90px);opacity:.55;
   animation:derivar 26s var(--curva) infinite alternate}
-.aurora i:nth-child(1){width:52vw;height:52vw;left:-12vw;top:-16vw;background:#2A7BFF}
-.aurora i:nth-child(2){width:44vw;height:44vw;right:-10vw;top:8vh;background:#6FC4FF;animation-duration:34s;opacity:.38}
-.aurora i:nth-child(3){width:38vw;height:38vw;left:28vw;bottom:-18vw;background:#1340C8;animation-duration:40s;opacity:.5}
-.aurora i:nth-child(4){width:22vw;height:22vw;right:18vw;bottom:4vh;background:#FFC24D;animation-duration:30s;opacity:.16}
+.aurora i:nth-child(1){width:52vw;height:52vw;left:-12vw;top:-16vw;background:#2BA8FF}
+.aurora i:nth-child(2){width:44vw;height:44vw;right:-10vw;top:8vh;background:#4FE0D8;animation-duration:34s;opacity:.4}
+.aurora i:nth-child(3){width:38vw;height:38vw;left:28vw;bottom:-18vw;background:#A98BFF;animation-duration:40s;opacity:.45}
+.aurora i:nth-child(4){width:26vw;height:26vw;right:14vw;bottom:2vh;background:#9BF08A;animation-duration:30s;opacity:.2}
 @keyframes derivar{to{transform:translate3d(6vw,-4vh,0) scale(1.18)}}
 @media (prefers-reduced-motion:reduce){.aurora i{animation:none}}
 
@@ -73,9 +80,9 @@ body{
 .marca{position:relative;z-index:2;display:flex;align-items:center;gap:14px;
   padding:14px clamp(14px,3vw,34px);border-bottom:1px solid var(--linea);
   background:rgba(7,17,51,.55);backdrop-filter:blur(18px)}
-.marca .cara{width:44px;height:44px;flex:0 0 auto;border-radius:12px;overflow:hidden;
+.marca .cara{display:block;width:44px;height:44px;flex:0 0 auto;border-radius:12px;overflow:hidden;
   box-shadow:0 6px 18px rgba(42,123,255,.4)}
-.marca .cara svg{display:block;width:100%;height:100%}
+.marca .cara img,.marca .cara svg{display:block;width:100%;height:100%;object-fit:cover}
 .marca h1{font-family:var(--f-marca);font-weight:600;font-size:1.32rem;margin:0;letter-spacing:-.01em;
   line-height:1}
 .marca .lema{font-size:.78rem;color:var(--niebla);margin-top:3px;line-height:1.2}
@@ -83,7 +90,7 @@ body{
 .marca a{font-size:.76rem;color:var(--hielo);text-decoration:none;border:1px solid var(--linea);
   padding:7px 13px;border-radius:999px;transition:background .22s var(--curva),border-color .22s var(--curva)}
 .marca a:hover{background:rgba(111,196,255,.14);border-color:rgba(111,196,255,.5)}
-.marca a.fuerte{background:linear-gradient(145deg,var(--cielo),var(--azul));color:#06122f;
+.marca a.fuerte{background:var(--tornasol);color:#06122f;
   border-color:transparent;font-weight:700}
 
 /* ───────────────────────────── escenario ──────────────────────────── */
@@ -95,7 +102,7 @@ body{
   align-items:start}
 
 /* el guión (columna izquierda) */
-.guion{position:sticky;top:14px;display:flex;flex-direction:column;gap:10px;
+.guion{position:sticky;top:14px;display:flex;flex-direction:column;gap:10px;min-width:0;
   max-height:calc(100svh - 104px)}
 .guion h2{font-family:var(--f-marca);font-weight:600;font-size:.95rem;margin:0;color:var(--blanco)}
 .guion .pista{font-size:.74rem;color:var(--niebla);line-height:1.45;margin:0 0 2px}
@@ -131,8 +138,8 @@ body{
   font-size:.79rem;font-weight:700;padding:8px 16px;border-radius:999px;cursor:pointer;
   display:flex;align-items:center;gap:7px;transition:color .2s var(--curva),background .25s var(--curva)}
 .pestanas button svg{width:15px;height:15px;opacity:.85}
-.pestanas button[aria-selected="true"]{background:linear-gradient(145deg,var(--cielo),var(--azul));
-  color:#05122e;box-shadow:0 5px 16px rgba(42,123,255,.35)}
+.pestanas button[aria-selected="true"]{background:var(--tornasol);
+  color:#06122a;box-shadow:0 6px 20px rgba(79,224,216,.28)}
 .pestanas button:not([aria-selected="true"]):hover{color:var(--blanco);background:rgba(255,255,255,.06)}
 
 .marco{flex:1 1 auto;min-height:0;display:grid;place-items:center;
@@ -193,9 +200,9 @@ body{
 .ch-cabeza{flex:0 0 auto;display:flex;align-items:center;gap:11px;padding:9px 14px;
   background:var(--wa-barra);border-bottom:1px solid var(--wa-linea);z-index:3}
 .ch-cabeza .volver{display:none}
-.ch-cabeza .cara{width:40px;height:40px;border-radius:50%;overflow:hidden;flex:0 0 auto;
+.ch-cabeza .cara{display:block;width:40px;height:40px;border-radius:50%;overflow:hidden;flex:0 0 auto;
   box-shadow:0 2px 7px rgba(10,30,70,.22)}
-.ch-cabeza .cara svg{display:block;width:100%;height:100%}
+.ch-cabeza .cara img,.ch-cabeza .cara svg{display:block;width:100%;height:100%;object-fit:cover}
 .ch-cabeza .quien{min-width:0;flex:1 1 auto}
 .ch-cabeza .quien b{display:block;font-size:1rem;font-weight:600;color:var(--wa-tinta);line-height:1.2}
 .ch-cabeza .quien span{display:block;font-size:.76rem;color:var(--wa-gris);line-height:1.3;margin-top:1px}
@@ -332,17 +339,41 @@ body{
 .wlista button svg{width:15px;height:15px;flex:0 0 auto}
 .wlista button:disabled{color:#9AA6AD;cursor:default}
 
-/* menú numerado del bot */
-.menu-bot{margin:6px 0 1px;display:flex;flex-direction:column;gap:5px}
-.menu-bot button{display:flex;gap:9px;align-items:center;text-align:left;width:100%;
-  background:#F4F8FE;border:1px solid #DCE7F7;border-radius:8px;padding:8px 10px;cursor:pointer;
-  font-family:var(--f-wa);font-size:.825rem;color:var(--wa-tinta);transition:background .18s var(--curva),transform .18s var(--curva)}
-.menu-bot button:hover{background:#E6F0FF;transform:translateX(2px)}
-.menu-bot .n{width:21px;height:21px;border-radius:6px;flex:0 0 auto;display:grid;place-items:center;
-  background:linear-gradient(145deg,var(--cielo),var(--azul));color:#fff;font-size:.68rem;font-weight:800;
-  font-family:var(--f-ui)}
-.menu-bot .t b{display:block;font-weight:600;line-height:1.2}
-.menu-bot .t span{display:block;font-size:.7rem;color:var(--wa-gris);line-height:1.25;margin-top:1px}
+/* ══ MENSAJE DE LISTA — el componente REAL de WhatsApp ══
+   Un botón al pie de la burbuja; al tocarlo sube una hoja desde abajo con
+   secciones y filas. Así se ve de verdad, no una tarjeta inventada. */
+.wbtn-lista{margin:6px -9px -7px;border-top:1px solid rgba(0,0,0,.09)}
+.wbtn-lista button{width:100%;background:transparent;border:0;padding:10px 6px;cursor:pointer;
+  color:var(--wa-azul);font-family:var(--f-wa);font-size:.88rem;font-weight:500;
+  display:flex;align-items:center;justify-content:center;gap:7px;transition:background .18s}
+.wbtn-lista button:hover{background:rgba(2,126,181,.07)}
+.wbtn-lista svg{width:16px;height:16px}
+
+/* la hoja que sube desde abajo */
+.hoja-fondo{position:absolute;inset:0;z-index:20;background:rgba(11,20,26,.45);
+  display:flex;align-items:flex-end;justify-content:center;animation:velo .2s ease both}
+@keyframes velo{from{opacity:0}}
+.hoja{width:100%;max-height:76%;background:#fff;border-radius:14px 14px 0 0;display:flex;
+  flex-direction:column;font-family:var(--f-wa);color:var(--wa-tinta);
+  animation:sube .26s var(--curva) both;box-shadow:0 -6px 24px rgba(0,0,0,.2)}
+@keyframes sube{from{transform:translateY(100%)}}
+.hoja .asa{width:38px;height:4px;border-radius:9px;background:#D5DBDF;margin:8px auto 2px;flex:0 0 auto}
+.hoja .titulo{display:flex;align-items:center;gap:12px;padding:10px 16px 11px;flex:0 0 auto;
+  border-bottom:1px solid var(--wa-linea)}
+.hoja .titulo b{font-size:1rem;font-weight:600}
+.hoja .titulo .x{margin-left:auto;width:26px;height:26px;cursor:pointer;color:#54656F}
+.hoja .titulo .x svg{width:100%;height:100%}
+.hoja .rollo{overflow-y:auto;min-height:0;padding-bottom:10px}
+.hoja .seccion{font-size:.76rem;font-weight:700;color:var(--wa-verde);padding:13px 16px 6px;
+  text-transform:none;letter-spacing:0}
+.hoja .fila{display:flex;align-items:center;gap:13px;padding:11px 16px;cursor:pointer;
+  border-bottom:1px solid #F2F3F4;transition:background .16s}
+.hoja .fila:hover{background:#F5F6F6}
+.hoja .fila .q{flex:1 1 auto;min-width:0}
+.hoja .fila .q b{display:block;font-size:.92rem;font-weight:500;line-height:1.3}
+.hoja .fila .q span{display:block;font-size:.78rem;color:var(--wa-gris);line-height:1.35;margin-top:1px}
+.hoja .fila .radio{width:19px;height:19px;border-radius:50%;border:2px solid #C4CCD1;flex:0 0 auto}
+.hoja .fila:hover .radio{border-color:var(--wa-verde)}
 
 /* barra de escritura */
 .ch-pie{flex:0 0 auto;display:flex;align-items:flex-end;gap:8px;padding:8px 12px;background:var(--wa-barra-web);
@@ -377,9 +408,9 @@ body{
 .hilo{display:flex;gap:12px;padding:10px 15px;cursor:pointer;border-bottom:1px solid #F2F3F4;align-items:center}
 .hilo:hover{background:#F5F6F6}
 .hilo.vivo{background:#F0F2F5}
-.hilo .cara{width:46px;height:46px;border-radius:50%;overflow:hidden;flex:0 0 auto;background:#DFE5E7;
+.hilo .cara{display:grid;width:46px;height:46px;border-radius:50%;overflow:hidden;flex:0 0 auto;background:#DFE5E7;
   display:grid;place-items:center;font-weight:700;color:#fff;font-family:var(--f-ui);font-size:.95rem}
-.hilo .cara svg{width:100%;height:100%;display:block}
+.hilo .cara img,.hilo .cara svg{width:100%;height:100%;display:block;object-fit:cover}
 .hilo .q{flex:1 1 auto;min-width:0}
 .hilo .q .l1{display:flex;align-items:center;gap:5px}
 .hilo .q b{font-size:.925rem;font-weight:500;color:var(--wa-tinta);overflow:hidden;white-space:nowrap;
@@ -408,8 +439,8 @@ body{
 .of-lado{flex:0 0 auto;width:232px;background:linear-gradient(185deg,var(--noche-2),var(--noche));
   display:flex;flex-direction:column;padding:16px 12px;gap:3px;color:var(--hielo)}
 .of-lado .logo{display:flex;align-items:center;gap:9px;padding:2px 6px 15px}
-.of-lado .logo .cara{width:34px;height:34px;border-radius:10px;overflow:hidden;flex:0 0 auto}
-.of-lado .logo .cara svg{width:100%;height:100%;display:block}
+.of-lado .logo .cara{display:block;width:34px;height:34px;border-radius:10px;overflow:hidden;flex:0 0 auto}
+.of-lado .logo .cara img,.of-lado .logo .cara svg{width:100%;height:100%;display:block;object-fit:cover}
 .of-lado .logo b{font-family:var(--f-marca);font-weight:600;font-size:1.02rem}
 .of-lado .rot{font-size:.62rem;text-transform:uppercase;letter-spacing:.11em;color:#7C93C9;
   padding:13px 8px 5px;font-weight:700}
@@ -542,11 +573,15 @@ table.cartera .num{font-variant-numeric:tabular-nums;font-weight:700}
 
 /* ─────────────────────── adaptación ─────────────────────── */
 @media (max-width:1180px){
-  .escenario{grid-template-columns:1fr}
-  .guion{position:static;max-height:none}
-  .lista{flex-direction:row;overflow-x:auto;padding-bottom:8px}
-  .lista li{flex:0 0 232px}
+  /* El recorrido es una secuencia: en pantalla angosta sigue siendo vertical.
+     minmax(0,1fr) es lo que impide que la columna crezca con su contenido
+     y empuje la página a lo ancho. */
+  .escenario{grid-template-columns:minmax(0,1fr)}
+  .guion{position:static;max-height:none;min-width:0}
+  .lista{flex-direction:column;overflow-x:hidden;max-height:none;padding-bottom:6px}
+  .lista li{flex:0 0 auto}
   .lista button:hover{transform:none}
+  .tablero{min-width:0}
 }
 @media (max-width:620px){
   .marca .lema{display:none}
@@ -572,3 +607,107 @@ table.cartera .num{font-variant-numeric:tabular-nums;font-weight:700}
 /* los aparatos que no están en pantalla: .ventana/.movil declaran display y
    le ganan al [hidden] del navegador, así que hay que decirlo fuerte */
 .aparato[hidden]{display:none!important}
+
+
+/* ══ el avatar es una imagen, no un dibujo ══ */
+.of-lado .logo .cara,.marca .cara{background:#0E1436}
+
+/* ══ ONBOARDING · las pantallas de antes del chat ══ */
+.alta{flex:1 1 auto;min-height:0;display:flex;font-family:var(--f-ui);background:#F4F7FD;color:#0B1230}
+.alta .lado{flex:0 0 auto;width:300px;padding:26px 24px;color:var(--hielo);
+  background:linear-gradient(185deg,var(--noche-2),var(--noche));display:flex;flex-direction:column;gap:16px}
+.alta .lado .cara{display:block;width:46px;height:46px;border-radius:14px;overflow:hidden;flex:0 0 auto}
+.alta .lado .cara img{width:100%;height:100%;display:block;object-fit:cover}
+.alta .lado h3{font-family:var(--f-marca);font-weight:600;font-size:1.25rem;margin:0;line-height:1.15}
+.alta .lado p{font-size:.82rem;color:var(--niebla);line-height:1.5;margin:0}
+.alta .pasos{list-style:none;margin:auto 0 0;padding:0;display:flex;flex-direction:column;gap:3px}
+.alta .pasos li{display:flex;gap:11px;align-items:flex-start;padding:9px 0;font-size:.82rem;color:var(--niebla)}
+.alta .pasos li b{display:block;color:var(--hielo);font-weight:700}
+.alta .pasos li i{width:24px;height:24px;border-radius:8px;flex:0 0 auto;display:grid;place-items:center;
+  background:rgba(156,174,220,.16);font-style:normal;font-size:.72rem;font-weight:800;color:var(--niebla)}
+.alta .pasos li.on i{background:var(--tornasol);color:#06122a}
+.alta .pasos li.on{color:var(--hielo)}
+.alta .pasos li.ok i{background:rgba(155,240,138,.22);color:var(--verde)}
+
+.alta .centro{flex:1 1 auto;min-width:0;display:grid;place-items:center;padding:28px}
+.tarjeta-alta{width:min(100%,420px);background:#fff;border-radius:20px;padding:30px 28px;
+  box-shadow:0 18px 50px -24px rgba(11,18,48,.45);text-align:center}
+.tarjeta-alta .marca-p{display:block;width:66px;height:66px;border-radius:19px;overflow:hidden;margin:0 auto 15px}
+.tarjeta-alta .marca-p img{width:100%;height:100%;display:block;object-fit:cover}
+.tarjeta-alta h4{font-family:var(--f-marca);font-weight:600;font-size:1.42rem;margin:0 0 7px;letter-spacing:-.02em}
+.tarjeta-alta p{font-size:.86rem;color:#5A6B96;line-height:1.55;margin:0 0 20px}
+.btn-goo{width:100%;display:flex;align-items:center;justify-content:center;gap:11px;background:#fff;
+  border:1px solid #D7DEEC;border-radius:12px;padding:12px;font-family:inherit;font-size:.9rem;
+  font-weight:600;color:#1F2937;cursor:pointer;transition:box-shadow .2s var(--curva),transform .2s var(--curva)}
+.btn-goo:hover{box-shadow:0 7px 18px -8px rgba(11,18,48,.4);transform:translateY(-1px)}
+.btn-goo svg{width:19px;height:19px}
+.btn-alta{width:100%;border:0;border-radius:12px;padding:13px;font-family:inherit;font-size:.9rem;
+  font-weight:800;cursor:pointer;background:var(--tornasol);color:#06122a;
+  box-shadow:0 10px 24px -10px rgba(79,224,216,.9);transition:transform .2s var(--curva)}
+.btn-alta:hover{transform:translateY(-1px)}
+.btn-alta:disabled{filter:grayscale(.8);opacity:.5;cursor:default;transform:none}
+.campo-alta{width:100%;display:flex;align-items:center;gap:9px;border:1px solid #D7DEEC;border-radius:12px;
+  padding:11px 13px;margin-bottom:12px;background:#FBFCFE}
+.campo-alta span{font-size:.9rem;color:#5A6B96;font-weight:700}
+.campo-alta input{flex:1 1 auto;min-width:0;border:0;outline:0;background:transparent;font-family:inherit;
+  font-size:.95rem;color:#0B1230;letter-spacing:.02em}
+.codigo{display:flex;gap:8px;justify-content:center;margin-bottom:16px}
+.codigo i{width:42px;height:52px;border-radius:11px;border:1.5px solid #D7DEEC;display:grid;place-items:center;
+  font-style:normal;font-size:1.3rem;font-weight:800;background:#FBFCFE;font-family:var(--f-marca)}
+.codigo i.lleno{border-color:var(--i2);background:#F0FDFC}
+.cuenta-goo{display:flex;align-items:center;gap:11px;background:#F4F7FD;border-radius:12px;padding:11px 13px;
+  margin-bottom:16px;text-align:left}
+.cuenta-goo .ini{width:36px;height:36px;border-radius:50%;background:var(--tornasol);display:grid;
+  place-items:center;font-weight:800;color:#06122a;flex:0 0 auto;font-size:.82rem}
+.cuenta-goo b{display:block;font-size:.86rem}
+.cuenta-goo span{display:block;font-size:.74rem;color:#5A6B96}
+.nota-alta{font-size:.73rem;color:#7B8AB4;line-height:1.5;margin-top:14px}
+
+/* ══ EL RECORRIDO · la columna izquierda ══ */
+.lista .etapa{font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--niebla);padding:10px 2px 3px;margin:0}
+.lista button[data-bloq="1"]{opacity:.5}
+.lista button[data-bloq="1"] .n{background:rgba(156,174,220,.18);color:var(--niebla)}
+.lista .candado{margin-left:auto;width:13px;height:13px;color:var(--niebla);flex:0 0 auto;align-self:center}
+
+/* el estado del demo, arriba de la lista */
+.progreso{display:flex;gap:5px;margin:2px 0 4px}
+.progreso i{flex:1 1 auto;height:4px;border-radius:9px;background:rgba(156,174,220,.22);display:block}
+.progreso i.ok{background:var(--tornasol)}
+.quien-soy{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.05);
+  border:1px solid var(--linea);border-radius:13px;padding:9px 11px}
+.quien-soy .ini{width:32px;height:32px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+  font-weight:800;font-size:.76rem;color:#06122a;background:var(--tornasol)}
+.quien-soy b{display:block;font-size:.8rem;line-height:1.2}
+.quien-soy span{display:block;font-size:.69rem;color:var(--niebla)}
+.quien-soy em{margin-left:auto;font-style:normal;font-size:.64rem;color:var(--niebla);text-align:right;line-height:1.3}
+
+/* el modelo contestando de verdad */
+.glo.llm::after{content:"respondió el modelo";position:absolute;bottom:-14px;right:2px;font-size:.58rem;
+  color:#8696A0;letter-spacing:.02em;font-family:var(--f-ui)}
+.glo.llm{margin-bottom:17px}
+
+/* lo oculto, oculto de verdad: .alta y .oficina declaran display:flex */
+#alta[hidden],#oficina[hidden],.explica[hidden]{display:none!important}
+
+/* la franja que explica el paso en el que estás */
+.explica{margin:0;padding:11px 15px;border-radius:14px;font-size:.82rem;line-height:1.55;
+  color:var(--hielo);background:var(--tornasol-suave);border:1px solid var(--linea)}
+.explica b{color:#fff;font-weight:800}
+
+/* el mapa del equipo, al pie */
+.mapa .h .qhace{margin:6px 0 0;font-size:.73rem;color:var(--niebla);line-height:1.4}
+.mapa .h.proximo{opacity:.6}
+.mapa .h>b i{background:var(--tornasol)}
+.mapa .h li::before{background:var(--i2)}
+.mapa .h li.falta::before{background:var(--sol)}
+
+/* el riel de la lista de chats en la tableta/web usa las iniciales de Ysabel */
+.costado .arriba .yo,.riel .yo{background:var(--tornasol);color:#06122a}
+
+/* El pie de la burbuja flota a la derecha y se montaba encima del botón de la
+   lista: el clic no llegaba. Se limpia el flotado y el contenedor deja pasar
+   el puntero para que lo reciba el botón, no el envoltorio. */
+.wbtn-lista,.wlista{clear:both;pointer-events:none;position:relative;z-index:2}
+.wbtn-lista button,.wlista button{pointer-events:auto}
+.menu-bot{clear:both}
