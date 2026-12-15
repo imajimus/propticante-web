@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="420" viewBox="0 0 420 420">
+<!-- Empapelado del chat: garabatos del rubro, al modo de WhatsApp pero del oficio.
+     Trazo muy tenue sobre el beige: se siente, no se lee. -->
+<g fill="none" stroke="#0b141a" stroke-opacity=".055" stroke-width="2.1"
+   stroke-linecap="round" stroke-linejoin="round">
+  <!-- casita -->
+  <path d="M30 70 L52 50 L74 70 V96 H30Z M46 96 V80 h12 v16"/>
+  <!-- llave -->
+  <path d="M120 44 a11 11 0 1 0 .1 0 M131 52 h26 m-7 0 v7 m7-7 v9"/>
+  <!-- cartel de venta -->
+  <path d="M212 38 h46 v26 h-46Z M235 64 v22 M228 86 h14"/>
+  <!-- grafico -->
+  <path d="M310 92 V46 m0 46 h46 M318 80 l12-14 11 9 13-20"/>
+  <!-- documento -->
+  <path d="M52 158 h34 l12 12 v34 H52Z M86 158 v12 h12 M60 184 h30 m-30 10 h22"/>
+  <!-- marcador de mapa -->
+  <path d="M160 152 a14 14 0 0 1 28 0 c0 11-14 28-14 28 s-14-17-14-28Z M174 152 m-5 0 a5 5 0 1 0 10 0 a5 5 0 1 0-10 0"/>
+  <!-- camara -->
+  <path d="M248 168 h12 l5-7 h16 l5 7 h12 v30 h-50Z M281 183 m-10 0 a10 10 0 1 0 20 0 a10 10 0 1 0-20 0"/>
+  <!-- edificio -->
+  <path d="M348 150 h34 v52 h-34Z M356 160 h7 m6 0 h7 m-20 12 h7 m6 0 h7 m-20 12 h7 m6 0 h7 M362 202 v-10 h8 v10"/>
+  <!-- apreton de manos -->
+  <path d="M34 268 l14-10 12 8 12-8 14 10 M46 272 l12 10 10-7 10 7 12-10"/>
+  <!-- calculadora -->
+  <path d="M136 252 h34 v46 h-34Z M142 260 h22 v9 h-22Z M144 278 h3 m7 0 h3 m7 0 h3 m-23 9 h3 m7 0 h3 m7 0 h3"/>
+  <!-- reloj -->
+  <path d="M238 274 m-22 0 a22 22 0 1 0 44 0 a22 22 0 1 0-44 0 M238 260 v15 l10 6"/>
+  <!-- techo con sol -->
+  <path d="M318 290 L342 266 L366 290 M326 290 v18 h32 v-18 M384 254 m-8 0 a8 8 0 1 0 16 0 a8 8 0 1 0-16 0"/>
+  <!-- firma -->
+  <path d="M44 360 c10-14 16 10 26-2 c8-10 12 8 22 0 M44 378 h58"/>
+  <!-- maletin -->
+  <path d="M148 352 h44 v32 h-44Z M162 352 v-8 h16 v8 M148 366 h44"/>
+  <!-- chat -->
+  <path d="M238 344 h44 v30 h-30 l-14 12Z M250 356 h20 m-20 8 h12"/>
+  <!-- metro / cinta -->
+  <path d="M322 350 h56 v20 h-56Z M332 350 v7 m10-7 v10 m10-10 v7 m10-7 v10 m10-10 v7"/>
+</g>
+</svg>
