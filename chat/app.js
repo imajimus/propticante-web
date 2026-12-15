@@ -17,8 +17,11 @@ const ico = (n,cls='')=>`<svg class="${cls}" viewBox="0 0 24 24"><use href="#${n
 const dormir = ms => new Promise(r=>setTimeout(r,ms));
 const hora = ()=>{const d=new Date();return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');};
 const CARA = `<img src="propti.png" alt="Propticante">`;
-const API = location.hostname.includes('localhost')
-  ? 'https://propticante.isdo.pe/api/chat' : '/api/chat';
+/* El cerebro vive en el worker del dominio. Desde el espejo de GitHub Pages
+   y desde la máquina de desarrollo se le habla por la dirección completa; el
+   worker ya tiene esos dos orígenes en su lista. */
+const API = location.hostname === 'propticante.isdo.pe'
+  ? '/api/chat' : 'https://propticante.isdo.pe/api/chat';
 
 let corrida = 0, guionActivo = null, ultimo = null, esperandoBoton = null;
 const entregas = [], pedidos = [], historial = [];
