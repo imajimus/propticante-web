@@ -1,0 +1,116 @@
+<!doctype html><meta charset=utf-8>
+<style>
+@font-face{font-family:Fredoka;src:url('../chat/fuentes/fredoka.woff2') format('woff2-variations');font-weight:300 700}
+body{margin:0;background:#080C24;font-family:Fredoka,system-ui;color:#EAF1FF;padding:34px}
+h1{font-size:1.4rem;font-weight:600;margin:0 0 4px}
+p.s{margin:0 0 26px;color:#9CAEDC;font-size:.85rem}
+.rej{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.c{text-align:center}
+.c .m{width:100%;aspect-ratio:1;border-radius:26px;overflow:hidden;background:#fff;
+  box-shadow:0 14px 34px -16px rgba(0,0,0,.8)}
+.c svg{display:block;width:100%;height:100%}
+.c b{display:block;margin-top:9px;font-size:.84rem;font-weight:600}
+.c span{display:block;font-size:.72rem;color:#9CAEDC;line-height:1.35}
+.red{border-radius:50%!important}
+</style>
+<h1>Propticante con el isotipo de Citigram</h1>
+<p class="s">El isotipo ya trae el techo y la sonrisa (la U). Solo le faltaban los ojos.</p>
+<div class="rej">
+
+<!-- defs comunes -->
+<svg width="0" height="0" style="position:absolute">
+<defs>
+  <linearGradient id="ciq" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#A3176B"/><stop offset="1" stop-color="#5E2060"/></linearGradient>
+  <linearGradient id="torn" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#2BA8FF"/><stop offset=".35" stop-color="#4FE0D8"/>
+    <stop offset=".65" stop-color="#9BF08A"/><stop offset="1" stop-color="#FFE873"/></linearGradient>
+  <linearGradient id="cielo3d" x1=".2" y1="0" x2=".8" y2="1">
+    <stop offset="0" stop-color="#9FDCFF"/><stop offset=".5" stop-color="#48A2FF"/>
+    <stop offset="1" stop-color="#1746CF"/></linearGradient>
+  <radialGradient id="brillo" cx=".35" cy=".25" r=".8">
+    <stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <!-- el isotipo, tal cual: techo de trazo grueso + U -->
+  <g id="iso">
+    <path d="M118 262V148a26 26 0 0 1 11-21l107-71a26 26 0 0 1 28 0l107 71a26 26 0 0 1 11 21v114"
+      fill="none" stroke-width="56" stroke-linecap="round"/>
+    <path d="M176 232a74 74 0 0 0 148 0" fill="none" stroke-width="56" stroke-linecap="round"/>
+  </g>
+</defs></svg>
+
+<!-- 1 · FIEL -->
+<div class="c"><div class="m"><svg viewBox="0 0 500 380">
+  <use href="#iso" stroke="url(#ciq)"/>
+  <circle cx="196" cy="156" r="27" fill="url(#ciq)"/><circle cx="304" cy="156" r="27" fill="url(#ciq)"/>
+</svg></div><b>1 · Fiel</b><span>El isotipo intacto, dos ojos arriba de la U</span></div>
+
+<!-- 2 · OJOS DE LA REFERENCIA -->
+<div class="c"><div class="m"><svg viewBox="0 0 500 380">
+  <use href="#iso" stroke="url(#ciq)"/>
+  <ellipse cx="196" cy="156" rx="34" ry="38" fill="#fff" stroke="url(#ciq)" stroke-width="7"/>
+  <ellipse cx="304" cy="156" rx="34" ry="38" fill="#fff" stroke="url(#ciq)" stroke-width="7"/>
+  <ellipse cx="200" cy="160" rx="20" ry="23" fill="#2A0B2C"/>
+  <ellipse cx="308" cy="160" rx="20" ry="23" fill="#2A0B2C"/>
+</svg></div><b>2 · Ojos de la referencia</b><span>Los ojos grandes del icono que mandaste</span></div>
+
+<!-- 3 · TORNASOL -->
+<div class="c"><div class="m"><svg viewBox="0 0 500 380">
+  <use href="#iso" stroke="url(#torn)"/>
+  <ellipse cx="196" cy="156" rx="32" ry="36" fill="#fff" stroke="#2BA8FF" stroke-width="6"/>
+  <ellipse cx="304" cy="156" rx="32" ry="36" fill="#fff" stroke="#2BA8FF" stroke-width="6"/>
+  <ellipse cx="199" cy="160" rx="19" ry="22" fill="#0B1230"/>
+  <ellipse cx="307" cy="160" rx="19" ry="22" fill="#0B1230"/>
+</svg></div><b>3 · Tornasol</b><span>El mismo trazo, en la paleta nueva</span></div>
+
+<!-- 4 · ICONO DE APP CON VOLUMEN -->
+<div class="c"><div class="m"><svg viewBox="0 0 500 500">
+  <rect width="500" height="500" fill="url(#cielo3d)"/>
+  <path d="M0 0h500v230C390 290 110 290 0 230Z" fill="url(#brillo)"/>
+  <g transform="translate(0,70)">
+    <use href="#iso" stroke="#fff" opacity=".22" transform="translate(0,10)"/>
+    <use href="#iso" stroke="#fff"/>
+    <ellipse cx="196" cy="156" rx="34" ry="38" fill="#fff"/>
+    <ellipse cx="304" cy="156" rx="34" ry="38" fill="#fff"/>
+    <ellipse cx="200" cy="161" rx="20" ry="23" fill="#15213F"/>
+    <ellipse cx="308" cy="161" rx="20" ry="23" fill="#15213F"/>
+  </g>
+</svg></div><b>4 · Icono de app</b><span>Con fondo y volumen, al modo de la referencia</span></div>
+
+<!-- 5 · NEGATIVO -->
+<div class="c"><div class="m"><svg viewBox="0 0 500 380">
+  <path d="M250 42 420 155v160a24 24 0 0 1-24 24H104a24 24 0 0 1-24-24V155Z" fill="url(#ciq)"/>
+  <circle cx="196" cy="176" r="26" fill="#fff"/><circle cx="304" cy="176" r="26" fill="#fff"/>
+  <path d="M184 244a70 70 0 0 0 132 0" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round"/>
+</svg></div><b>5 · Negativo</b><span>La casa llena, la cara calada</span></div>
+
+<!-- 6 · GUIÑO -->
+<div class="c"><div class="m"><svg viewBox="0 0 500 380">
+  <use href="#iso" stroke="url(#ciq)"/>
+  <ellipse cx="196" cy="156" rx="32" ry="36" fill="#fff" stroke="url(#ciq)" stroke-width="7"/>
+  <ellipse cx="199" cy="160" rx="19" ry="22" fill="#2A0B2C"/>
+  <path d="M278 160q26-26 52 0" fill="none" stroke="url(#ciq)" stroke-width="15" stroke-linecap="round"/>
+</svg></div><b>6 · Guiño</b><span>Un ojo cerrado: más personaje, menos logo</span></div>
+
+<!-- 7 · REDONDO para el chat -->
+<div class="c"><div class="m red"><svg viewBox="0 0 500 500">
+  <rect width="500" height="500" fill="url(#cielo3d)"/>
+  <g transform="translate(0,70) scale(1.08) translate(-20,-20)">
+    <use href="#iso" stroke="#fff"/>
+    <ellipse cx="196" cy="156" rx="36" ry="40" fill="#fff"/>
+    <ellipse cx="304" cy="156" rx="36" ry="40" fill="#fff"/>
+    <ellipse cx="200" cy="161" rx="21" ry="24" fill="#15213F"/>
+    <ellipse cx="308" cy="161" rx="21" ry="24" fill="#15213F"/>
+  </g>
+</svg></div><b>7 · Redondo</b><span>Como se va a ver de verdad en WhatsApp</span></div>
+
+<!-- 8 · SOLO LA CARA -->
+<div class="c"><div class="m red"><svg viewBox="140 90 220 220">
+  <rect x="140" y="90" width="220" height="220" fill="url(#torn)"/>
+  <ellipse cx="196" cy="176" rx="40" ry="45" fill="#fff"/>
+  <ellipse cx="304" cy="176" rx="40" ry="45" fill="#fff"/>
+  <ellipse cx="200" cy="182" rx="23" ry="27" fill="#0B1230"/>
+  <ellipse cx="308" cy="182" rx="23" ry="27" fill="#0B1230"/>
+  <path d="M190 252a62 62 0 0 0 120 0" fill="none" stroke="#0B1230" stroke-width="20" stroke-linecap="round" opacity=".85"/>
+</svg></div><b>8 · Solo la cara</b><span>Acercamiento, sin casa, con la sonrisa de la U</span></div>
+
+</div>
