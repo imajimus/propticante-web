@@ -1,88 +1,119 @@
 <!doctype html><html lang="es-PE"><meta charset=utf-8>
-<title>Propticante · variantes de la 3</title>
+<title>Propticante · la cara</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-@font-face{font-family:Fredoka;src:url('../chat/fuentes/fredoka.woff2') format('woff2-variations');font-weight:300 700}
-@font-face{font-family:Jakarta;src:url('../chat/fuentes/jakarta.woff2') format('woff2-variations');font-weight:200 800}
+@font-face{font-family:Fredoka;src:url('../chat/fuentes/fredoka.woff2') format('woff2-variations');font-weight:300 700;font-display:swap}
+@font-face{font-family:Jakarta;src:url('../chat/fuentes/jakarta.woff2') format('woff2-variations');font-weight:200 800;font-display:swap}
 *{box-sizing:border-box}
-body{margin:0;background:#080C24;font-family:Jakarta,system-ui;color:#EAF1FF;padding:30px clamp(16px,4vw,46px) 60px}
-h1{font-family:Fredoka;font-size:clamp(1.3rem,3vw,1.8rem);font-weight:600;margin:0 0 6px;letter-spacing:-.02em}
-p.s{margin:0 0 6px;color:#9CAEDC;font-size:.88rem;line-height:1.6;max-width:72ch}
-h2{font-family:Fredoka;font-size:1.05rem;font-weight:600;margin:34px 0 4px}
-p.n{margin:0 0 18px;color:#9CAEDC;font-size:.79rem;line-height:1.5;max-width:72ch}
-.rej{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:20px}
+:root{
+  --tinta:#EAF1FF; --tenue:#93A6D6; --fondo:#070B1E; --panel:#0E1536;
+  --cel-1:#BCF4FF; --cel-2:#3EADFE; --cel-3:#1A72D8;   /* muestreados de la opcion celeste */
+  --ci-1:#8C2459; --ci-2:#5E2051;                       /* muestreados del logo real de Citigram */
+}
+body{margin:0;background:var(--fondo);font-family:Jakarta,ui-sans-serif;color:var(--tinta);
+  padding:0 clamp(16px,4vw,46px) 80px;line-height:1.6}
+header{padding:38px 0 6px;max-width:74ch}
+h1{font-family:Fredoka;font-size:clamp(1.5rem,3.4vw,2.2rem);font-weight:600;margin:0 0 10px;letter-spacing:-.02em}
+.sub{margin:0 0 4px;color:var(--tenue);font-size:.92rem}
+h2{font-family:Fredoka;font-size:1.12rem;font-weight:600;margin:46px 0 4px;letter-spacing:-.01em}
+p.n{margin:0 0 20px;color:var(--tenue);font-size:.84rem;max-width:74ch}
+.fijo{display:flex;gap:22px;align-items:center;flex-wrap:wrap;background:var(--panel);
+  border:1px solid rgba(62,173,254,.3);border-radius:18px;padding:20px 22px;margin:22px 0 6px}
+.fijo .ojo{width:132px;height:58px;flex:0 0 auto}
+.fijo p{margin:0;font-size:.86rem;max-width:56ch}
+.fijo b{color:#8FD0FF}
+.rej{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:22px}
 .c{text-align:center}
 .c .m{width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#fff;
-  box-shadow:0 12px 30px -14px rgba(0,0,0,.85)}
+  box-shadow:0 14px 34px -16px rgba(0,0,0,.9)}
 .c svg,.c img{display:block;width:100%;height:100%;object-fit:cover}
-.c b{display:block;margin-top:9px;font-size:.8rem;font-weight:700}
-.c span{display:block;font-size:.7rem;color:#9CAEDC;line-height:1.35;margin-top:2px}
-.mini{display:flex;gap:13px;align-items:center;flex-wrap:wrap;margin-top:14px;
-  padding:14px 16px;border:1px dashed rgba(156,174,220,.4);border-radius:14px}
+.c b{display:block;margin-top:10px;font-size:.81rem;font-weight:700}
+.c span{display:block;font-size:.69rem;color:var(--tenue);line-height:1.35;margin-top:2px}
+.c.viva .m{box-shadow:0 0 0 3px #3EADFE,0 14px 34px -16px rgba(0,0,0,.9)}
+.c.viva b::after{content:" · EN USO";color:#3EADFE;font-weight:800;letter-spacing:.04em}
+.mini{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:16px;
+  padding:16px 18px;border:1px dashed rgba(147,166,214,.4);border-radius:16px;background:var(--panel)}
 .mini i{width:40px;height:40px;border-radius:50%;overflow:hidden;display:block;flex:0 0 auto;background:#fff}
 .mini i svg,.mini i img{width:100%;height:100%;display:block;object-fit:cover}
-.mini em{font-style:normal;font-size:.72rem;color:#9CAEDC}
+.mini em{font-style:normal;font-size:.71rem;color:var(--tenue)}
+footer{margin-top:54px;padding-top:18px;border-top:1px solid rgba(147,166,214,.18);
+  color:var(--tenue);font-size:.78rem;max-width:74ch}
+a{color:#8FD0FF}
 </style>
-<h1>Variantes de la 3</h1>
-<p class="s">Los ojos quedan <b>exactamente como están</b>. Lo que cambia es todo lo de alrededor:
-el relleno, el techo de Citigram, el fondo. Todo en círculo, que es como se ve en WhatsApp.</p>
 
-<svg width="0" height="0" style="position:absolute"><defs>
-<linearGradient id="ciq" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A3176B"/><stop offset="1" stop-color="#5E2060"/></linearGradient>
-<linearGradient id="torn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2BA8FF"/><stop offset=".4" stop-color="#4FE0D8"/><stop offset=".7" stop-color="#9BF08A"/><stop offset="1" stop-color="#FFE873"/></linearGradient>
-<linearGradient id="cielo" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#9FDCFF"/><stop offset=".5" stop-color="#48A2FF"/><stop offset="1" stop-color="#1746CF"/></linearGradient>
-<radialGradient id="luz" cx=".35" cy=".22" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-<g id="iso"><path d="M138 300V182a20 20 0 0 1 8.6-16.4l94-62.4a20 20 0 0 1 18.8 0l94 62.4a20 20 0 0 1 8.6 16.4v118" fill="none" stroke-width="26" stroke-linecap="round"/></g>
-<g id="techo"><path d="M138 214v-32a20 20 0 0 1 8.6-16.4l94-62.4a20 20 0 0 1 18.8 0l94 62.4a20 20 0 0 1 8.6 16.4v32" fill="none" stroke-width="26" stroke-linecap="round"/></g>
-<!-- LOS OJOS: no se tocan -->
-<g id="ojos"><path d="M180 210q20-22 40 0M276 210q20-22 40 0" fill="none" stroke-width="14" stroke-linecap="round"/></g>
-<g id="boca"><path d="M200 254a48 48 0 0 0 96 0" fill="none" stroke-width="18" stroke-linecap="round"/></g>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="ci" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8C2459"/><stop offset="1" stop-color="#5E2051"/></linearGradient>
+<linearGradient id="cel" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#BCF4FF"/><stop offset=".55" stop-color="#3EADFE"/><stop offset="1" stop-color="#1A72D8"/></linearGradient>
+<linearGradient id="torn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2BA8FF"/><stop offset=".45" stop-color="#4FE0D8"/><stop offset=".75" stop-color="#9BF08A"/><stop offset="1" stop-color="#FFE873"/></linearGradient>
+<radialGradient id="luz" cx=".32" cy=".2" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<!-- EL ISOTIPO REAL DE CITIGRAM, trazado del archivo original de la marca -->
+<path id="casa" d="M287.98 268.58h-28.53a5.41 5.41 0 0 1-5.41-5.41V131.05c0-1.99-1.09-3.81-2.83-4.76l-92.96-50.35c-1.61-.87-3.55-.87-5.15 0l-92.96 50.35c-1.75.95-2.83 2.77-2.83 4.76v132.12a5.41 5.41 0 0 1-5.41 5.41H23.36a5.41 5.41 0 0 1-5.41-5.41V121.39c0-10.47 5.74-20.11 14.95-25.1l108.25-58.64c9.09-4.93 19.95-4.92 29.04 0l111.08 60.17c7.47 4.05 12.12 11.84 12.12 20.34v145a5.41 5.41 0 0 1-5.41 5.42z"/>
+<path id="boca" d="M155.67 271.04c-55.77 0-85.24-50.21-83.7-98.77a2.15 2.15 0 0 1 2.15-2.06h35.19a2.09 2.09 0 0 1 2.1 2.08c.26 27.37 5.89 59.4 44.26 59.4 33.58 0 43.77-32.04 44.25-59.41.02-1.15.94-2.07 2.09-2.07h35.21c1.15 0 2.11.92 2.15 2.06 1.54 48.56-27.93 98.77-83.7 98.77z"/>
+<!-- LOS OJOS. Dos lineas curvas hacia arriba. NO SE TOCAN. -->
+<g id="ojos"><path d="M88 152q22-20 44 0M179 152q22-20 44 0" fill="none" stroke-width="24" stroke-linecap="round"/></g>
+<g id="cara-marca" transform="translate(41,53) scale(1.15)"><use href="#casa" fill="url(#ci)"/><use href="#boca" fill="url(#ci)"/><use href="#ojos" stroke="url(#ci)"/></g>
+<g id="cara-blanca" transform="translate(41,53) scale(1.15)"><use href="#casa" fill="#fff"/><use href="#boca" fill="#fff"/><use href="#ojos" stroke="#fff"/></g>
 </defs></svg>
 
-<h2>Con los ojos fijos · cambia el alrededor</h2>
-<p class="n">La cara es siempre la misma. Varía el relleno, la casa y el fondo.</p>
-<div class="rej">
-<div class="c"><div class="m"><svg viewBox="0 0 500 420"><rect width="500" height="420" fill="url(#cielo)"/><path d="M0 0h500v190C390 250 110 250 0 190Z" fill="url(#luz)"/><g transform="translate(0,34)"><use href="#iso" stroke="#fff"/><use href="#ojos" stroke="#fff"/><use href="#boca" stroke="#fff"/></g></svg></div><b>3 · La elegida</b><span>Tal cual, de referencia</span></div>
+<header>
+<h1>Propticante · la cara</h1>
+<p class="sub">Propticante es el asistente inmobiliario que trabaja por WhatsApp. Esta pagina define su cara:
+la foto de perfil con la que aparece en el chat, en la cabecera y en la lista de conversaciones.</p>
+</header>
 
-<div class="c"><div class="m"><svg viewBox="0 0 500 420"><rect width="500" height="420" fill="url(#cielo)"/><path d="M0 0h500v190C390 250 110 250 0 190Z" fill="url(#luz)"/><g transform="translate(0,34)"><path d="M151 300V182a7 7 0 0 1 3-5.7l94-62.4a7 7 0 0 1 6.6 0l94 62.4a7 7 0 0 1 3 5.7v118Z" fill="#fff" opacity=".2"/><use href="#iso" stroke="#fff"/><use href="#ojos" stroke="#fff"/><use href="#boca" stroke="#fff"/></g></svg></div><b>3a · Casa rellena</b><span>La casa con cuerpo translúcido</span></div>
-
-<div class="c"><div class="m"><svg viewBox="0 0 500 420"><rect width="500" height="420" fill="#fff"/><g transform="translate(0,34)"><use href="#iso" stroke="url(#ciq)"/><use href="#ojos" stroke="url(#ciq)"/><use href="#boca" stroke="url(#ciq)"/></g></svg></div><b>3b · Citigram puro</b><span>El morado de la marca sobre blanco</span></div>
-
-<div class="c"><div class="m"><svg viewBox="0 0 500 420"><rect width="500" height="420" fill="url(#ciq)"/><g transform="translate(0,34)"><use href="#iso" stroke="#fff"/><use href="#ojos" stroke="#fff"/><use href="#boca" stroke="#fff"/></g></svg></div><b>3c · Morado lleno</b><span>Invertido: fondo de marca</span></div>
-
-<div class="c"><div class="m"><svg viewBox="0 0 500 420"><rect width="500" height="420" fill="url(#torn)"/><g transform="translate(0,34)"><use href="#iso" stroke="#fff"/><use href="#ojos" stroke="#fff"/><use href="#boca" stroke="#fff"/></g></svg></div><b>3d · Tornasol</b><span>Con la paleta del emulador</span></div>
-
-<div class="c"><div class="m"><svg viewBox="0 0 500 420"><rect width="500" height="420" fill="url(#cielo)"/><path d="M0 0h500v190C390 250 110 250 0 190Z" fill="url(#luz)"/><g transform="translate(0,34)"><use href="#techo" stroke="#fff"/><use href="#ojos" stroke="#fff"/><use href="#boca" stroke="#fff"/></g></svg></div><b>3e · Solo el techo</b><span>Sin paredes: más aire, más cara</span></div>
-
-<div class="c"><div class="m"><svg viewBox="0 0 500 420"><rect width="500" height="420" fill="#fff"/><g transform="translate(0,34)"><use href="#iso" stroke="url(#ciq)"/><use href="#ojos" stroke="url(#ciq)"/><use href="#boca" stroke="#2BA8FF"/></g></svg></div><b>3f · Boca celeste</b><span>Dos colores: marca y producto</span></div>
-
-<div class="c"><div class="m"><svg viewBox="60 70 380 300"><rect x="60" y="70" width="380" height="300" fill="url(#cielo)"/><use href="#iso" stroke="#fff" opacity=".3"/><use href="#ojos" stroke="#fff"/><use href="#boca" stroke="#fff"/></svg></div><b>3g · Cara primero</b><span>La casa se insinúa detrás</span></div>
-
-<div class="c"><div class="m"><svg viewBox="0 0 500 420"><rect width="500" height="420" fill="#0E1436"/><g transform="translate(0,34)"><use href="#iso" stroke="url(#torn)"/><use href="#ojos" stroke="#fff"/><use href="#boca" stroke="#fff"/></g></svg></div><b>3h · Noche</b><span>Casa tornasol, cara blanca</span></div>
-
-<div class="c"><div class="m"><svg viewBox="0 0 500 420"><rect width="500" height="420" fill="url(#cielo)"/><path d="M0 0h500v190C390 250 110 250 0 190Z" fill="url(#luz)"/><g transform="translate(0,34)"><path d="M151 300V182a7 7 0 0 1 3-5.7l94-62.4a7 7 0 0 1 6.6 0l94 62.4a7 7 0 0 1 3 5.7v118Z" fill="#fff"/><use href="#ojos" stroke="#1746CF"/><use href="#boca" stroke="#1746CF"/></g></svg></div><b>3i · Casa blanca</b><span>Casa llena, cara calada en azul</span></div>
+<div class="fijo">
+  <svg class="ojo" viewBox="70 118 170 56"><path d="M88 152q22-20 44 0M179 152q22-20 44 0" fill="none" stroke="#8FD0FF" stroke-width="24" stroke-linecap="round"/></svg>
+  <p><b>Los ojos estan cerrados y no se tocan.</b> Dos lineas curvas hacia arriba, trazo fino.
+  Quedaron fijados asi; los ojos redondos quedaron descartados y ya no aparecen en ninguna opcion de esta pagina.
+  Lo unico que cambia de una opcion a otra es el color, el fondo y el relleno de la casa.</p>
 </div>
 
-<h2>Si te referías a los ojos de la referencia</h2>
-<p class="n">Mismo ejercicio, con el recorte original intacto y el techo de Citigram alrededor.</p>
+<h2>La casa y la sonrisa salen del logo real de Citigram</h2>
+<p class="n">No es un dibujo parecido: son los trazos del archivo original de la marca. La U del isotipo
+hace de sonrisa y los dos ojos se apoyan encima. Los morados estan muestreados del logo;
+los celestes, de la referencia celeste que se eligio.</p>
+
 <div class="rej">
-<div class="c"><div class="m"><img src="ref-ojos.jpg" alt=""></div><b>12 · Los ojos solos</b><span>El recorte, sin tocar</span></div>
-<div class="c"><div class="m" style="position:relative"><img src="ref-ojos.jpg" alt="" style="position:absolute;inset:0"><svg viewBox="0 0 500 420" style="position:absolute;inset:0"><use href="#techo" stroke="#fff" stroke-opacity=".95" transform="translate(0,-10)"/></svg></div><b>12a · Con techo blanco</b><span>El techo de Citigram encima</span></div>
-<div class="c"><div class="m" style="position:relative"><img src="ref-ojos.jpg" alt="" style="position:absolute;inset:0"><svg viewBox="0 0 500 420" style="position:absolute;inset:0"><use href="#techo" stroke="url(#ciq)" transform="translate(0,-10)"/></svg></div><b>12b · Con techo morado</b><span>En el color de la marca</span></div>
-<div class="c"><div class="m"><img src="ref1.jpg" alt=""></div><b>9 · Referencia 1</b><span>El original, tal cual</span></div>
+
+<div class="c viva"><div class="m"><svg viewBox="0 0 440 440"><rect width="440" height="440" fill="url(#cel)"/><rect width="440" height="440" fill="url(#luz)"/><use href="#cara-blanca"/></svg></div><b>1 · Celeste</b><span>Blanca sobre el celeste de la referencia</span></div>
+
+<div class="c"><div class="m"><svg viewBox="0 0 440 440"><rect width="440" height="440" fill="#fff"/><use href="#cara-marca"/></svg></div><b>2 · Citigram</b><span>El morado de la marca sobre blanco</span></div>
+
+<div class="c"><div class="m"><svg viewBox="0 0 440 440"><rect width="440" height="440" fill="url(#ci)"/><use href="#cara-blanca"/></svg></div><b>3 · Morado lleno</b><span>Invertida: el fondo es la marca</span></div>
+
+<div class="c"><div class="m"><svg viewBox="0 0 440 440"><rect width="440" height="440" fill="url(#cel)"/><rect width="440" height="440" fill="url(#luz)"/><use href="#cara-marca"/></svg></div><b>4 · Marca sobre celeste</b><span>Los dos colores a la vez</span></div>
+
+<div class="c"><div class="m"><svg viewBox="0 0 440 440"><rect width="440" height="440" fill="#fff"/><g transform="translate(41,53) scale(1.15)"><use href="#casa" fill="url(#ci)"/><use href="#boca" fill="#3EADFE"/><use href="#ojos" stroke="#3EADFE"/></g></svg></div><b>5 · Dos tintas</b><span>Casa de marca, cara celeste</span></div>
+
+<div class="c"><div class="m"><svg viewBox="0 0 440 440"><rect width="440" height="440" fill="url(#torn)"/><use href="#cara-blanca"/></svg></div><b>6 · Tornasol</b><span>Con la paleta del propio chat</span></div>
+
+<div class="c"><div class="m"><svg viewBox="0 0 440 440"><rect width="440" height="440" fill="#0D1836"/><g transform="translate(41,53) scale(1.15)"><use href="#casa" fill="url(#cel)"/><use href="#boca" fill="url(#cel)"/><use href="#ojos" stroke="#fff"/></g></svg></div><b>7 · Noche</b><span>Para fondo oscuro</span></div>
+
+<div class="c"><div class="m"><svg viewBox="40 60 360 330"><rect x="40" y="60" width="360" height="330" fill="url(#cel)"/><g transform="translate(41,53) scale(1.15)"><use href="#casa" fill="#fff" opacity=".35"/><use href="#boca" fill="#fff"/><use href="#ojos" stroke="#fff"/></g></svg></div><b>8 · Cara primero</b><span>Acercamiento: la casa se insinua</span></div>
+
+<div class="c"><div class="m"><svg viewBox="0 0 440 440"><rect width="440" height="440" fill="url(#cel)"/><rect width="440" height="440" fill="url(#luz)"/><g transform="translate(33,41) scale(1.20)"><use href="#casa" fill="#fff"/><use href="#boca" fill="#fff"/><use href="#ojos" stroke="#fff"/></g></svg></div><b>9 · Celeste grande</b><span>La misma, llenando mas el circulo</span></div>
+
 </div>
 
-<h2>La prueba · 40 píxeles</h2>
-<p class="n">El tamaño real en la cabecera del chat.</p>
+<h2>La prueba que manda: 40 pixeles</h2>
+<p class="n">Es el tamano real en la cabecera del chat y en la lista de WhatsApp.
+Lo que no se entiende aca no sirve, por bonito que se vea grande.</p>
 <div class="mini">
-<i><svg viewBox="0 0 500 420"><rect width="500" height="420" fill="url(#cielo)"/><g transform="translate(0,34)"><use href="#iso" stroke="#fff"/><use href="#ojos" stroke="#fff"/><use href="#boca" stroke="#fff"/></g></svg></i>
-<i><svg viewBox="0 0 500 420"><rect width="500" height="420" fill="#fff"/><g transform="translate(0,34)"><use href="#iso" stroke="url(#ciq)"/><use href="#ojos" stroke="url(#ciq)"/><use href="#boca" stroke="url(#ciq)"/></g></svg></i>
-<i><svg viewBox="0 0 500 420"><rect width="500" height="420" fill="url(#ciq)"/><g transform="translate(0,34)"><use href="#iso" stroke="#fff"/><use href="#ojos" stroke="#fff"/><use href="#boca" stroke="#fff"/></g></svg></i>
-<i><svg viewBox="0 0 500 420"><rect width="500" height="420" fill="url(#torn)"/><g transform="translate(0,34)"><use href="#iso" stroke="#fff"/><use href="#ojos" stroke="#fff"/><use href="#boca" stroke="#fff"/></g></svg></i>
-<i><svg viewBox="0 0 500 420"><rect width="500" height="420" fill="url(#cielo)"/><g transform="translate(0,34)"><use href="#techo" stroke="#fff"/><use href="#ojos" stroke="#fff"/><use href="#boca" stroke="#fff"/></g></svg></i>
-<i><svg viewBox="60 70 380 300"><rect x="60" y="70" width="380" height="300" fill="url(#cielo)"/><use href="#iso" stroke="#fff" opacity=".3"/><use href="#ojos" stroke="#fff"/><use href="#boca" stroke="#fff"/></svg></i>
-<i><svg viewBox="0 0 500 420"><rect width="500" height="420" fill="url(#cielo)"/><g transform="translate(0,34)"><path d="M151 300V182a7 7 0 0 1 3-5.7l94-62.4a7 7 0 0 1 6.6 0l94 62.4a7 7 0 0 1 3 5.7v118Z" fill="#fff"/><use href="#ojos" stroke="#1746CF"/><use href="#boca" stroke="#1746CF"/></g></svg></i>
-<i><img src="ref-ojos.jpg" alt=""></i>
-<em>3 · 3b · 3c · 3d · 3e · 3g · 3i · 12</em>
+<i><svg viewBox="0 0 440 440"><rect width="440" height="440" fill="url(#cel)"/><rect width="440" height="440" fill="url(#luz)"/><use href="#cara-blanca"/></svg></i>
+<i><svg viewBox="0 0 440 440"><rect width="440" height="440" fill="#fff"/><use href="#cara-marca"/></svg></i>
+<i><svg viewBox="0 0 440 440"><rect width="440" height="440" fill="url(#ci)"/><use href="#cara-blanca"/></svg></i>
+<i><svg viewBox="0 0 440 440"><rect width="440" height="440" fill="url(#cel)"/><rect width="440" height="440" fill="url(#luz)"/><use href="#cara-marca"/></svg></i>
+<i><svg viewBox="0 0 440 440"><rect width="440" height="440" fill="#fff"/><g transform="translate(41,53) scale(1.15)"><use href="#casa" fill="url(#ci)"/><use href="#boca" fill="#3EADFE"/><use href="#ojos" stroke="#3EADFE"/></g></svg></i>
+<i><svg viewBox="0 0 440 440"><rect width="440" height="440" fill="url(#torn)"/><use href="#cara-blanca"/></svg></i>
+<i><svg viewBox="0 0 440 440"><rect width="440" height="440" fill="#0D1836"/><g transform="translate(41,53) scale(1.15)"><use href="#casa" fill="url(#cel)"/><use href="#boca" fill="url(#cel)"/><use href="#ojos" stroke="#fff"/></g></svg></i>
+<i><svg viewBox="40 60 360 330"><rect x="40" y="60" width="360" height="330" fill="url(#cel)"/><g transform="translate(41,53) scale(1.15)"><use href="#casa" fill="#fff" opacity=".35"/><use href="#boca" fill="#fff"/><use href="#ojos" stroke="#fff"/></g></svg></i>
+<i><svg viewBox="0 0 440 440"><rect width="440" height="440" fill="url(#cel)"/><rect width="440" height="440" fill="url(#luz)"/><g transform="translate(33,41) scale(1.20)"><use href="#casa" fill="#fff"/><use href="#boca" fill="#fff"/><use href="#ojos" stroke="#fff"/></g></svg></i>
+<em>1 al 9, en orden</em>
 </div>
+
+<footer>
+<b>Estado.</b> La opcion 1 (celeste) es la que esta puesta hoy en el emulador: se ve en la cabecera del chat
+y en la foto de perfil. Para cambiarla basta con decir el numero.
+&nbsp;·&nbsp; <a href="../chat/">Ir al emulador</a>
+</footer>
 </html>

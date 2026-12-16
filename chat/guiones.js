@@ -44,7 +44,18 @@ const CASAS = [
         'Sala comedor de doble altura con techo de madera, cocina con isla, vestidor principal '+
         'iluminado, baño en mármol y terraza con piscina.<br><br>💵 USD 2 100 000<br>'+
         '📍 Calle Los Eucaliptos 185, Urb. La Pradera<br>📞 Ysabel Alarcón · 947 358 708',
-  conPartida:true },
+  conPartida:true,
+  docs:{ partida:DOC+'partida-12345678.pdf', titulos:DOC+'estudio-de-titulos.pdf',
+         contrato:DOC+'contrato-intermediacion.pdf', separacion:DOC+'separacion-la-pradera.pdf',
+         acuerdo:DOC+'acuerdo-la-pradera.pdf', minuta:DOC+'minuta-la-pradera.pdf' },
+  legal:{ ok:['Quien vende <b>es la titular</b> inscrita (C00002)',
+              '<b>Sin hipoteca</b>: la del D00001 ya se levantó',
+              'El área inscrita <b>coincide</b> con el aviso'],
+          ojo:['<b>Servidumbre de paso</b> en el asiento D00003',
+               'Faltan <b>HR y PU</b> del año en curso'],
+          cierre:'La servidumbre no mata la operación, pero <b>el comprador tiene que saberlo antes</b>, '+
+                 'no el día de la minuta.',
+          marca:'3 en orden · 2 por resolver' } },
 
 { id:'C004', nombre:'La Planicie', titulo:'Casa en La Planicie', zona:'La Molina',
   dir:'Calle Las Acacias 420, Urb. La Planicie',
@@ -53,7 +64,7 @@ const CASAS = [
   fotos:[F+'b1.jpg',F+'b2.jpg',F+'b3.jpg',F+'b4.jpg',F+'b5.jpg',F+'b6.jpg'],
   minis:[F+'tb1.jpg',F+'tb2.jpg',F+'tb3.jpg',F+'tb4.jpg',F+'tb5.jpg',F+'tb6.jpg'],
   placa:F+'placa-b.jpg', antesdespues:null,
-  video:null, videoC:null,
+  video:'media/laplanicie-vertical.mp4', videoC:'media/laplanicie-cuadrado.mp4',
   // precio-lite + oportunidad.py sobre 700 m² construidos
   bajo:'$1 308 000', medio:'$1 658 000', alto:'$2 050 000', n:184,
   m2:'$2 071', m2barrio:'$2 369', p75:'$2 928', brecha:'13% por debajo',
@@ -67,14 +78,26 @@ const CASAS = [
         'tranquilas de La Planicie, con jardín grande, sala de doble altura y zona de servicio '+
         'independiente.<br><br>💵 USD 1 450 000<br>📍 Calle Las Acacias 420, Urb. La Planicie<br>'+
         '📞 Ysabel Alarcón · 947 358 708',
-  conPartida:false },
+  conPartida:true,
+  docs:{ partida:DOC+'partida-c004.pdf', titulos:DOC+'estudio-de-titulos-c004.pdf',
+         contrato:DOC+'contrato-intermediacion-c004.pdf', separacion:DOC+'separacion-c004.pdf',
+         acuerdo:DOC+'acuerdo-c004.pdf', minuta:DOC+'minuta-c004.pdf' },
+  legal:{ ok:['Los titulares inscritos (C00003) <b>son los que firman</b>',
+              'El área <b>coincide</b>: 1 000 m² de terreno y 700 construidos',
+              '<b>Sin servidumbres</b> ni medidas judiciales'],
+          ojo:['<b>Hipoteca vigente del BBVA</b> por US$ 350 000 (D00001)',
+               'Faltan <b>HR y PU</b> y la carta de saldo del banco'],
+          cierre:'La hipoteca <b>no impide ofertarla</b>, pero sí firmar la minuta sin antes pedirle al '+
+                 'BBVA la carta de saldo. <b>Ese papel se pide hoy</b>, porque tarda.',
+          marca:'3 en orden · 2 por resolver' } },
 
 { id:'C027', nombre:'Malecón Cisneros', titulo:'Depa en Malecón Cisneros', zona:'Miraflores',
   dir:'Malecón Cisneros 1420', terreno:'310 m²', construido:'310 m²', dorm:2, banos:3, cocheras:2,
   precio:'$1 300 000', dueno:'Inversiones Del Mar S.A.C.', partida:'07781204',
   fotos:[F+'c1.jpg',F+'c2.jpg',F+'c3.jpg',F+'c4.jpg',F+'c5.jpg',F+'c6.jpg'],
   minis:[F+'tc1.jpg',F+'tc2.jpg',F+'tc3.jpg',F+'tc4.jpg',F+'tc5.jpg',F+'tc6.jpg'],
-  placa:F+'placa-c.jpg', antesdespues:null, video:null, videoC:null,
+  placa:F+'placa-c.jpg', antesdespues:null,
+  video:'media/cisneros-vertical.mp4', videoC:'media/cisneros-cuadrado.mp4',
   // precio-lite + oportunidad.py sobre 310 m²
   bajo:'$737 000', medio:'$877 000', alto:'$1 167 000', n:110,
   m2:'$4 194', m2barrio:'$2 830', p75:'$3 763', brecha:'48% por encima',
@@ -87,9 +110,27 @@ const CASAS = [
         'Dos cocheras · vista frontal al mar<br><br>Piso alto en el malecón, con sala comedor '+
         'corrida hacia la terraza, cocina equipada y dormitorio principal con vestidor.<br><br>'+
         '💵 USD 1 300 000<br>📍 Malecón Cisneros 1420<br>📞 Ysabel Alarcón · 947 358 708',
-  conPartida:false },
+  conPartida:true,
+  docs:{ partida:DOC+'partida-c027.pdf', titulos:DOC+'estudio-de-titulos-c027.pdf',
+         contrato:DOC+'contrato-intermediacion-c027.pdf', separacion:DOC+'separacion-c027.pdf',
+         acuerdo:DOC+'acuerdo-c027.pdf', minuta:DOC+'minuta-c027.pdf' },
+  legal:{ ok:['La titular inscrita es <b>Inversiones Del Mar S.A.C.</b> (C00002)',
+              '<b>Sin hipoteca</b> ni medida judicial',
+              'Área techada y <b>4,85% de bienes comunes</b> coinciden'],
+          ojo:['<b>Reglamento Interno</b> inscrito (D00001): hay que leerlo',
+               'Faltan <b>gastos comunes al día</b> y la vigencia de poder'],
+          cierre:'Acá no pesa una carga, pesa el <b>reglamento del edificio</b>: puede traer derecho de '+
+                 'preferencia. <b>Léelo antes de comprometer fecha de firma.</b>',
+          marca:'3 en orden · 2 por resolver' } },
 ];
 const casa = id => CASAS.find(c => c.id === id);
+/* Las zonas de las propiedades que ya cargó: el perfil se escribe solo con
+   eso, en vez de pedirle un dato que el sistema ya tiene. */
+const zonas = () => {
+  const z = [...new Set((ESTADO.cargadas.length ? ESTADO.cargadas : [CASAS[0].id])
+    .map(id => casa(id).zona))];
+  return z.length > 1 ? z.slice(0,-1).join(', ') + ' y ' + z[z.length-1] : z[0];
+};
 
 /* El texto que el atajo del 📎 deja escrito, por propiedad. */
 const ATAJOS_TEXTO = {
@@ -164,18 +205,15 @@ const HERRAMIENTAS = [
   intro:'Uso las fotos que ya tengo guardadas. <b>No me mandes nada de nuevo.</b>',
   sub:[
   { id:'video', n:'Video de la propiedad', d:'De tus fotos a vertical y cuadrado',
-    propiedad:true, pasos:c => c.video ? [
+    propiedad:true, pasos:c => [
     {de:'bot', teclea:1300, txt:`Armando con las 6 fotos de ${c.nombre}. Suele tomarme <b>90 segundos</b>. ⏳`},
-    {de:'bot', pausa:2100, media:{tipo:'video', src:c.video, sello:'27 s · 1080×1920'},
-      txt:'<b>Listo.</b> 📲 Vertical, para historias y reels.',
-      entrega:{t:`Video · ${c.nombre}`, s:'Vertical 1080×1920', k:'video', src:c.video}},
-    {de:'bot', pausa:900, media:{tipo:'video', src:c.videoC, sello:'27 s · 1080×1080', cuadrado:true},
+    {de:'bot', pausa:2100, media:{tipo:'video', src:c.video, sello:'23 s · vertical'},
+      txt:'<b>Listo.</b> 📲 Vertical, para historias y reels. Lleva <b>tu nombre</b> al cierre, '+
+          'no el de la agencia, y no te cuesta por video.',
+      entrega:{t:`Video · ${c.nombre}`, s:'Vertical, para historias', k:'video', src:c.video}},
+    {de:'bot', pausa:900, media:{tipo:'video', src:c.videoC, sello:'23 s · cuadrado', cuadrado:true},
       txt:'Y cuadrado, para el feed.',
-      entrega:{t:`Video · ${c.nombre}`, s:'Cuadrado 1080×1080', k:'video', src:c.videoC}},
-    {de:'bot', teclea:900, txt:'Lleva <b>tu nombre</b> al cierre, no el de la agencia. Y no te cuesta por video.'},
-  ] : [
-    {de:'bot', teclea:1300, txt:`De ${c.nombre} todavía no tengo el video armado: entra a la cola y te `+
-      `aviso por acá en cuanto salga. ⏳ Mientras tanto te puedo sacar la placa o el texto.`},
+      entrega:{t:`Video · ${c.nombre}`, s:'Cuadrado, para el feed', k:'video', src:c.videoC}},
   ]},
   { id:'retoque', n:'Retoque de fotos', d:'Luz y verticales, sin tocar la propiedad',
     propiedad:true, pasos:c => [
@@ -208,40 +246,64 @@ const HERRAMIENTAS = [
   sub:[
   { id:'intermediacion', n:'Contrato de intermediación', d:'Con o sin exclusividad',
     propiedad:true, pasos:c => [
-    {de:'bot', teclea:800, txt:'<b>1 de 3</b> · ¿Con exclusividad o sin exclusividad?', botones:[
+    /* PROACTIVO: en vez de tres preguntas con botones, propone las condiciones
+       que ella usa siempre y deja una sola salida para cambiarlas. */
+    {de:'bot', teclea:1100, txt:`Lo armo con lo de siempre para <b>${c.nombre}</b>: `+
+      '<b>exclusiva</b>, <b>4%</b> y <b>180 días</b>. Si algo cambia, dímelo ahora.', botones:[
+      {txt:'Así está bien', responde:'Así está bien'},
+      {txt:'Cambiar las condiciones', sub:['documentos','condiciones']}]},
+    {de:'yo', espera:'boton', txt:'Así está bien'},
+    {de:'bot', teclea:1800,
+      doc:{nombre:`Intermediación · ${c.nombre}.pdf`, tipo:'PDF', paginas:2, peso:'58 kB',
+           url:c.docs.contrato},
+      txt:`✅ <b>Listo.</b> Exclusiva, 4%, 180 días, con los datos de ${c.dueno} y la partida `+
+          `${c.partida}. <b>Ábrelo: es el documento de verdad.</b>`,
+      entrega:{t:'Contrato de intermediación', s:`${c.nombre} · 2 páginas`, k:'doc', url:c.docs.contrato}},
+  ]},
+  { id:'condiciones', n:'Cambiar las condiciones del contrato', d:'Exclusividad, comisión y plazo',
+    propiedad:true, pasos:c => [
+    {de:'bot', teclea:800, txt:'Va. ¿Con exclusividad o sin exclusividad?', botones:[
       {txt:'Con exclusividad', responde:'Con exclusividad'},
       {txt:'Sin exclusividad', responde:'Sin exclusividad'}]},
     {de:'yo', espera:'boton', txt:'Con exclusividad'},
-    {de:'bot', teclea:700, txt:'<b>2 de 3</b> · ¿Qué comisión?', botones:[
-      {txt:'3%', responde:'3%'},{txt:'4%', responde:'4%'},{txt:'5%', responde:'5%'}]},
-    {de:'yo', espera:'boton', txt:'4%'},
-    {de:'bot', teclea:700, txt:'<b>3 de 3</b> · ¿Por cuánto tiempo?', botones:[
-      {txt:'3 meses', responde:'3 meses'},{txt:'6 meses', responde:'6 meses'},{txt:'12 meses', responde:'12 meses'}]},
-    {de:'yo', espera:'boton', txt:'6 meses'},
-    c.id === 'C006'
-      ? {de:'bot', teclea:1700,
-         doc:{nombre:`Intermediación · ${c.nombre}.pdf`, tipo:'PDF', paginas:2, peso:'56 kB',
-              url:DOC+'contrato-intermediacion.pdf'},
-         txt:`✅ <b>Listo.</b> Exclusiva, 4%, 180 días, con los datos de ${c.dueno} y la partida `+
-             `${c.partida}. <b>Ábrelo: es el documento de verdad.</b>`,
-         entrega:{t:'Contrato de intermediación', s:`${c.nombre} · 2 páginas`, k:'doc',
-                  url:DOC+'contrato-intermediacion.pdf'}}
-      : {de:'bot', teclea:1500, txt:`Para ${c.nombre} me falta un dato antes de generarlo: el <b>DNI y `+
-         `el domicilio</b> de ${c.dueno}. Mándamelos y te lo armo igual que el de La Pradera.`},
+    {de:'bot', teclea:700, txt:'¿Y la comisión y el plazo?', botones:[
+      {txt:'4% · 180 días', responde:'4% y 180 días'},
+      {txt:'3% · 90 días', responde:'3% y 90 días'},
+      {txt:'5% · 365 días', responde:'5% y 365 días'}]},
+    {de:'yo', espera:'boton', txt:'4% y 180 días'},
+    {de:'bot', teclea:1700,
+      doc:{nombre:`Intermediación · ${c.nombre}.pdf`, tipo:'PDF', paginas:2, peso:'58 kB',
+           url:c.docs.contrato},
+      txt:'✅ <b>Listo</b>, con esas condiciones y la partida ya puesta.',
+      entrega:{t:'Contrato de intermediación', s:`${c.nombre} · 2 páginas`, k:'doc', url:c.docs.contrato}},
   ]},
   { id:'separacion', n:'Separación', d:'Cuando el comprador deja el adelanto',
     propiedad:true, pasos:c => [
-    {de:'bot', teclea:1000, txt:`Para la separación de <b>${c.nombre}</b> necesito tres cosas: `+
-      '<b>quién compra</b>, <b>cuánto deja</b> y <b>hasta qué fecha</b> se reserva. Mándamelas en un mensaje.'},
+    {de:'bot', teclea:1500,
+      doc:{nombre:`Separación · ${c.nombre}.pdf`, tipo:'PDF', paginas:2, peso:'63 kB',
+           url:c.docs.separacion},
+      txt:'📄 Te lo dejo armado con el comprador y el adelanto que me pasaste. Dice <b>qué pasa si él '+
+          'se arrepiente</b> y <b>qué pasa si la dueña se arrepiente</b>: ese párrafo es el que evita el pleito.',
+      entrega:{t:'Compromiso de separación', s:`${c.nombre} · 2 páginas`, k:'doc', url:c.docs.separacion}},
+    {de:'bot', teclea:900, txt:'Si cambia el monto o la fecha límite, dímelo y lo rehago en el momento.'},
   ]},
   { id:'acuerdo', n:'Acuerdo de lo conversado', d:'Lo que quedó hablado, por escrito',
     propiedad:true, pasos:c => [
-    {de:'bot', teclea:1400, txt:'📝 Este es el que más peleas evita. Cuéntame qué acordaron y con quién, '+
-      'aunque sea en un audio, y te lo devuelvo escrito, fechado y listo para que ambos lo firmen.'},
+    {de:'bot', teclea:1600,
+      doc:{nombre:`Acta de lo conversado · ${c.nombre}.pdf`, tipo:'PDF', paginas:2, peso:'55 kB',
+           url:c.docs.acuerdo},
+      txt:'📝 Este es el que más peleas evita. Dejé por escrito el precio de salida, el plazo, '+
+          '<b>quién asume qué gasto</b> y cómo se coordinan las visitas. Fechado y con sitio para las dos firmas.',
+      entrega:{t:'Acta de lo conversado', s:`${c.nombre} · 2 páginas`, k:'doc', url:c.docs.acuerdo}},
   ]},
   { id:'minuta', n:'Minuta', d:'Simple o con arras', propiedad:true, pasos:c => [
-    {de:'bot', teclea:1200, txt:'Tengo las dos plantillas, la simple y la de arras. ❗ Pero la minuta la '+
-      'revisa el abogado o el notario antes de firmar: yo la lleno, no la apruebo.'},
+    {de:'bot', teclea:1700,
+      doc:{nombre:`Minuta con arras · ${c.nombre}.pdf`, tipo:'PDF', paginas:2, peso:'70 kB',
+           url:c.docs.minuta},
+      txt:'Acá va la de <b>arras</b>, llena con los datos de la operación.',
+      entrega:{t:'Minuta con arras', s:`${c.nombre} · borrador`, k:'doc', url:c.docs.minuta}},
+    {de:'bot', teclea:1100, txt:'❗ Sale marcada como <b>borrador</b> a propósito: la minuta la revisa '+
+      'el abogado o el notario antes de firmar. <b>Yo la lleno, no la apruebo.</b>'},
   ]},
 ]},
 
@@ -251,39 +313,30 @@ const HERRAMIENTAS = [
   intro:'Leo la letra chica y te digo dónde mirar. <b>El visto bueno legal lo firma un abogado</b>, no yo.',
   sub:[
   { id:'titulos', n:'Estudio de títulos', d:'Qué dice la partida, asiento por asiento',
-    propiedad:true, pasos:c => c.conPartida ? [
+    propiedad:true, pasos:c => [
     {de:'bot', teclea:900, txt:`Mándame la partida registral de <b>${c.nombre}</b> en PDF y te la leo. 📑 `+
-      '(Toca el 📎 y elige <b>Documento</b>.)', atajo:true},
-    {de:'yo', pausa:1200, doc:{nombre:'Partida 12345678 · SUNARP.pdf', tipo:'PDF', paginas:1,
-      peso:'84 kB', url:DOC+'partida-12345678.pdf'}, txt:''},
+      '(Toca el 📎 y elige <b>Documento</b>.)', atajo:'doc'},
+    {de:'yo', pausa:1200, doc:{nombre:`Partida ${c.partida} · SUNARP.pdf`, tipo:'PDF', paginas:1,
+      peso:'88 kB', url:c.docs.partida}, txt:''},
     {de:'bot', teclea:1900, txt:'Leída. Te marco lo que vi, asiento por asiento.'},
     {de:'bot', pausa:700,
       txt:'Esto encontré:<br><br>'+
-          '✅ Quien vende <b>es la titular</b> inscrita (C00002)<br>'+
-          '✅ <b>Sin hipoteca</b>: la del D00001 ya se levantó<br>'+
-          '✅ El área inscrita <b>coincide</b> con el aviso<br>'+
-          '⚠️ <b>Servidumbre de paso</b> en el asiento D00003<br>'+
-          '⚠️ Faltan <b>HR y PU</b> del año en curso<br><br>'+
-          'La servidumbre no mata la operación, pero <b>el comprador tiene que saberlo antes</b>, '+
-          'no el día de la minuta.'},
+          c.legal.ok.map(x => '✅ '+x).join('<br>')+'<br>'+
+          c.legal.ojo.map(x => '⚠️ '+x).join('<br>')+'<br><br>'+ c.legal.cierre},
     {de:'bot', teclea:1300,
-      doc:{nombre:`Revisión de partida · ${c.nombre}.pdf`, tipo:'PDF', paginas:2, peso:'86 kB',
-           url:DOC+'estudio-de-titulos.pdf'},
+      doc:{nombre:`Revisión de partida · ${c.nombre}.pdf`, tipo:'PDF', paginas:2, peso:'95 kB',
+           url:c.docs.titulos},
       txt:'Te lo dejo por escrito, con el detalle de cada asiento.',
-      entrega:{t:'Estudio de títulos', s:'3 en orden · 2 por resolver', k:'doc',
-               url:DOC+'estudio-de-titulos.pdf'}},
-  ] : [
-    {de:'bot', teclea:1200, txt:`De <b>${c.nombre}</b> todavía no me mandaste la partida. Pídesela al `+
-      `dueño o sácala de SUNARP en línea, me la mandas por acá y te la leo entera. 📑`},
+      entrega:{t:'Estudio de títulos', s:c.legal.marca, k:'doc', url:c.docs.titulos}},
   ]},
   { id:'faltafirmar', n:'Qué falta para firmar', d:'La lista de lo que hay que juntar',
     propiedad:true, pasos:c => [
     {de:'bot', teclea:1500, txt:`Para cerrar <b>${c.nombre}</b> falta juntar:<br><br>`+
-      '1️⃣ HR y PU del ejercicio en curso<br>'+
-      '2️⃣ Constancia de no adeudo de arbitrios<br>'+
-      '3️⃣ Declarar en la minuta cualquier carga inscrita<br>'+
-      '4️⃣ Vigencia de poder, si alguien firma por representación'},
-    {de:'bot', pausa:700, txt:'Si quieres, te escribo el mensaje para pedírselos al dueño.'},
+      c.legal.ojo.map((x,i) => ['1️⃣','2️⃣'][i]+' '+x).join('<br>')+'<br>'+
+      '3️⃣ Constancia de no adeudo de arbitrios<br>'+
+      '4️⃣ Vigencia de poder, si alguien firma por representación<br><br>'+
+      '<b>Lo primero de esa lista es lo que más tarda</b>: pídelo hoy.',
+      botones:[{txt:'Escríbeme el mensaje para el dueño'}]},
   ]},
 ]},
 
@@ -294,15 +347,17 @@ const HERRAMIENTAS = [
   sub:[
   { id:'ver', n:'Ver mi página', d:'Tu enlace y lo que se está viendo', pasos:() => [
     {de:'bot', teclea:1100, txt:
-      '🌐 <b>tupagina.pe/ysabel-alarcon</b><br><br>'+
+      '🌐 <a href="../pagina/" target="_blank" rel="noopener"><b>tupagina.pe/ysabel-alarcon</b></a><br><br>'+
       `${ESTADO.cargadas.length} propiedad${ESTADO.cargadas.length===1?'':'es'} a la vista · 23 reseñas · 4,8 de promedio<br><br>`+
       'Ese es el enlace que le mandas a un dueño cuando te pregunta quién eres. '+
       'Las reseñas son de clientes verificados: <b>no se pueden comprar ni borrar</b>.'},
   ]},
   { id:'perfil', n:'Cambiar mi perfil', d:'Tu foto, tu zona y tu historia', pasos:() => [
-    {de:'bot', teclea:1200, txt:'Ahora dice: <i>«Ysabel Alarcón, agente inmobiliaria en La Molina, '+
-      'Citigram»</i>. Mándame un audio contando desde cuándo estás en esto y qué zona manejas mejor, '+
-      'y lo reescribo y lo subo. 🎤'},
+    {de:'bot', teclea:1200, txt:'Te lo reescribí solo, con lo que ya sé de tus propiedades:<br><br>'+
+      `<i>«Ysabel Alarcón. Casas y departamentos en ${zonas()}. `+
+      'Agente colegiada de Citigram. Te acompaño desde la tasación hasta la firma.»</i><br><br>'+
+      'Ya está subido. Si quieres cambiarlo, mándame un audio y lo reescribo con tus palabras. 🎤',
+      botones:[{txt:'Así está bien'},{txt:'Lo cambio con un audio'}]},
   ]},
   { id:'resenas', n:'Mis reseñas', d:'Lo que escriben tus clientes', pasos:() => [
     {de:'bot', teclea:1300, txt:'<b>23 reseñas</b>, promedio <b>4,8</b> ⭐. La última, de hace once días:'+
@@ -412,11 +467,42 @@ const ATAJOS = [
 ];
 
 /* ── el prompt del modelo, armado con el estado REAL del emulador ── */
+/* RESPALDO DEL EXPERTO — si el modelo no contesta (sin red, cuota, worker caído),
+   el demo NO puede verse roto delante de un cliente: entra esta respuesta escrita.
+   Solo se usa cuando la llamada falla; con red, contesta el modelo de verdad. */
+const RESPALDO = {
+  inquilino:
+    'Con el contrato vencido ya no es inquilino, es ocupante precario, y eso te abre el desalojo '+
+    'exprés. El orden es: *carta notarial* dándole un plazo corto para desocupar, y si no sale, '+
+    'demanda de desalojo por ocupación precaria. 🏠<br><br>Lo que más acelera el caso es tener el '+
+    'contrato con firmas legalizadas y los recibos de lo que no pagó. Júntalos antes de la carta. '+
+    'La carta la puede mandar ella; la demanda la lleva un abogado.',
+  hipotecada:
+    'Se vende igual, se hace todo el tiempo. Lo que no se puede es firmar como si no existiera. 📑'+
+    '<br><br>Pídele al dueño la *carta de saldo* del banco: ahí sale cuánto falta y cómo se cancela. '+
+    'En la minuta se declara la hipoteca y se parte el precio: una parte va directo al banco a '+
+    'levantarla y el resto al vendedor. El banco emite el levantamiento y recién ahí la partida '+
+    'queda limpia.<br><br>Pide esa carta hoy: es lo que más tarda.',
+  mitadcash:
+    'Dos riesgos distintos y los dos se cuidan por escrito. 💵<br><br>Por el efectivo: en el Perú '+
+    'todo pago sobre S/ 2 000 o USD 500 tiene que pasar por *bancarización*, si no el gasto no es '+
+    'deducible y te complica la escritura. Que lo deposite, no que lo lleve en sobre.<br><br>Por el '+
+    'crédito: la mitad financiada depende de que el banco apruebe, así que la minuta va con '+
+    '*condición suspensiva* y un plazo claro. Si el banco no aprueba en ese plazo, se cae sin pleito '+
+    'y ya está escrito qué pasa con el adelanto.',
+  comision:
+    'No le vendas la exclusividad, véndele lo que la exclusividad te deja hacer. 🤝<br><br>Dile algo '+
+    'así: «sin exclusiva tu casa va a estar en cinco avisos distintos con cinco precios distintos, y '+
+    'el comprador va a pensar que estás desesperado. Conmigo sale una sola vez, con un precio, con '+
+    'video y con las visitas filtradas».<br><br>Y si duda, ofrécele *exclusiva corta*: 90 días con '+
+    'un compromiso tuyo por escrito de cuántas visitas y qué reporte le das. Pocos dicen que no a eso.'
+};
+
 function sistemaLLM(){
   const lista = HERRAMIENTAS.map(h =>
     `· ${h.n} (id ${h.id}): ${h.q}. Adentro: ${h.sub.map(s => s.n).join(', ')}.`).join('\n');
   const props = ESTADO.cargadas.length
-    ? ESTADO.cargadas.map(id => { const c = casa(id); return `· ${c.titulo} (${c.nombre}), ${c.dir}. `+
+    ? ESTADO.cargadas.map(id => { const c = casa(id); return `· id ${c.id} — ${c.titulo} (${c.nombre}), ${c.dir}. `+
         `${c.terreno} de terreno, ${c.construido} construidos, ${c.dorm} dormitorios, ${c.banos} baños. `+
         `Dueño: ${c.dueno}. Pide ${c.precio}, que son ${c.m2} el m². Su barrio pide ${c.m2barrio} el m²: `+
         `está ${c.brecha}. El rango del barrio va de ${c.bajo} a ${c.alto}, con el medio en ${c.medio}, `+
@@ -456,7 +542,12 @@ CÓMO HABLAS
 
 ABRIR UNA HERRAMIENTA
 Si lo que pide es algo que una de tus herramientas hace, contéstale en una frase y TERMINA el mensaje
-con la marca ::abrir:<id>:: usando el id de la lista de arriba. La marca no se ve: la app la usa para
-abrirle la herramienta. Ejemplo: "Va, te saco el rango de su barrio. ::abrir:precios::"
-Si no corresponde ninguna, no pongas ninguna marca.`;
+con la marca ::abrir:<id>:<PROPIEDAD>:: — el id de la herramienta y, pegado con dos puntos, el id de la
+propiedad sobre la que se trabaja (C006, C004, C027). La marca no se ve: la app la usa para abrirle la
+herramienta YA PARADA sobre esa propiedad, sin volver a preguntársela.
+Ejemplo: "Va, te saco el rango de su barrio. ::abrir:precios:C006::"
+${ESTADO.activa ? `Ahora mismo vienen trabajando sobre ${casa(ESTADO.activa).titulo} (id ${ESTADO.activa}): si dice «la misma», «esa» o no aclara, esa es.` : ''}
+Si de verdad no sabes cuál, manda solo ::abrir:<id>:: y la app le pregunta. Es el último recurso:
+volver a preguntar lo que ya se dijo en esta conversación es el peor error que puedes cometer.
+Si no corresponde ninguna herramienta, no pongas ninguna marca.`;
 }

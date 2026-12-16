@@ -18,7 +18,7 @@ const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
 const ico = (n,cls='')=>`<svg class="${cls}" viewBox="0 0 24 24"><use href="#${n}"/></svg>`;
 const dormir = ms => new Promise(r=>setTimeout(r,ms));
 const hora = ()=>{const d=new Date();return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');};
-const CARA = `<img src="propti.png" alt="Propticante">`;
+const CARA = `<img src="propti.png?v=202612161726" alt="Propticante">`;
 const API = location.hostname === 'propticante.isdo.pe'
   ? '/api/chat' : 'https://propticante.isdo.pe/api/chat';
 const LETRAS = 'ABCDEFGHIJ';
@@ -31,6 +31,23 @@ const herr = id => HERRAMIENTAS.find(h => h.id === id);
 const paso = id => PASOS.find(p => p.id === id);
 const ficha = id => herr(id) || paso(id);
 const activa = () => casa(ESTADO.activa) || casa(ESTADO.cargadas[0]);
+
+/* La pagina publica de Ysabel. Es un enlace que se TOCA y abre la pagina de
+   verdad: pedirle "tu enlace" o dejarlo como texto suelto era el reclamo. */
+const PAGINA_TXT = 'tupagina.pe/ysabel-alarcon';
+const PAGINA = `<a href="../pagina/" target="_blank" rel="noopener"><b>${PAGINA_TXT}</b></a>`;
+
+/* Si en lo que escribio nombra una propiedad, se fija cual ANTES de rutear.
+   Asi "ahora una valuacion de la misma" ya no vuelve a preguntar en cual. */
+function recuerdaPropiedad(txt){
+  const t = (txt || '').toLowerCase();
+  for (const c of CASAS){
+    if (!ESTADO.cargadas.includes(c.id)) continue;
+    if (t.includes(c.nombre.toLowerCase()) || t.includes(c.id.toLowerCase())){
+      ESTADO.activa = c.id; return;
+    }
+  }
+}
 
 /* ════════════════════ 1 · la conversación ════════════════════ */
 const conversa = document.createElement('div');
@@ -225,6 +242,7 @@ function pinta(p){
     if (def.herr) return abreHerramienta(def.herr);
     if (def.menu) return muestraMenu();
     if (def.va) return corre(def.va);
+    if (def.sub) return correrSub(def.sub[0], def.sub[1]);
     escribeYRutea(def.txt);
   }));
   if (p.atajo) ofreceAtajo(p.atajo);
@@ -349,7 +367,7 @@ async function correrSub(hId, sId){
   if (s.consulta){
     pinta({de:'yo', txt:s.consulta});
     await dormir(420);
-    await preguntaAlModelo();
+    await preguntaAlModelo(RESPALDO[sId]);
     await dormir(400);
     const u = cuerpo.querySelector('.glo.entra:last-of-type');
     if (u && !u.querySelector('.wlista')){
@@ -427,8 +445,9 @@ async function manda(){
 
   corrida++;
   if (conAdj){ const q = conAdj.tipo, c = conAdj.casa; quitaAdjunto();
-    return q === 'doc' ? mandaPartida() : subeLaPropiedad(txt, c); }
+    return q === 'doc' ? mandaPartida(c) : subeLaPropiedad(txt, c); }
   pinta({de:'yo', txt});
+  recuerdaPropiedad(txt);
   await dormir(360);
 
   const destino = rutea(txt);
@@ -438,7 +457,7 @@ async function manda(){
   await preguntaAlModelo();
 }
 
-async function preguntaAlModelo(){
+async function preguntaAlModelo(respaldo){
   const t = tecleando();
   let d = null;
   try {
@@ -448,15 +467,25 @@ async function preguntaAlModelo(){
   } catch (e) { /* abajo */ }
   dejaDeTeclear(t);
   if (!d || !d.texto)
-    return pinta({de:'bot', txt:'Se me cayó la conexión un segundo. Escribe <b>menú</b> y seguimos.'});
+    /* Sin modelo, el Experto responde con su respaldo escrito antes de admitir
+       una caída: el demo no puede verse roto delante de un cliente. */
+    return pinta({de:'bot', txt: respaldo ||
+      'Se me cayó la conexión un segundo. Escribe <b>menú</b> y seguimos.'});
 
-  const marca = d.texto.match(/::abrir:([a-z]+)::/i);
-  const limpio = d.texto.replace(/::abrir:[a-z]+::/ig,'').trim()
+  const marca = d.texto.match(/::abrir:([a-z]+)(?::([A-Za-z0-9]+))?::/i);
+  const limpio = d.texto.replace(/::abrir:[a-z]+(?::[A-Za-z0-9]+)?::/ig,'').trim()
     .replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')
     .replace(/(^|\s)\*([^*\n]+?)\*(?=\s|$|[.,;:!?])/g,'$1<b>$2</b>')
     .replace(/\n/g,'<br>');
   if (limpio) pinta({de:'bot', txt:limpio, llm:!d.freno});
-  if (marca && herr(marca[1])){ await dormir(650); abreHerramienta(marca[1]); }
+  if (marca && herr(marca[1])){
+    /* El modelo manda la propiedad pegada al id: ::abrir:precios:C006::
+       Sin esto la herramienta volvia a preguntar "¿en cual trabajamos?"
+       aunque ella acabara de decir "la misma". */
+    const pid = (marca[2] || '').toUpperCase();
+    if (pid && ESTADO.cargadas.includes(pid)) ESTADO.activa = pid;
+    await dormir(650); abreHerramienta(marca[1]);
+  }
 }
 
 /* ════════════════════ 8 · el 📎 y los atajos de carga ════════════════════ */
@@ -465,16 +494,25 @@ async function preguntaAlModelo(){
    barra, y se ve distinto a todo lo que manda Propticante. */
 function ofreceAtajo(cual){
   const b = $('#atajo'); if (!b) return;
-  const casaId = cual === true ? (CASAS.find(c => !ESTADO.cargadas.includes(c.id)) || CASAS[0]).id : cual;
-  const c = casa(casaId);
   b.hidden = false;
-  b.innerHTML = `<span class="et">Ayuda del emulador</span>
-    <button type="button" id="bt-atajo">📎 Adjuntar las 6 fotos de ${c.nombre} y su descripción</button>
-    <span class="n">Te deja el mensaje listo; tú solo le das enviar</span>`;
-  $('#bt-atajo').addEventListener('click', () => {
+  /* Tres propiedades, tres botones a la vez. Y si el guion pide un DOCUMENTO
+     (la partida registral), el atajo ofrece el documento, no las fotos. */
+  if (cual === 'doc'){
+    const c = activa() || CASAS[0];
+    b.innerHTML = `<span class="et">Ayuda del emulador</span>
+      <button type="button" data-ad="doc" data-casa="${c.id}">📄 Adjuntar la partida de ${c.nombre}</button>
+      <span class="n">Te deja el documento listo; tú solo le das enviar</span>`;
+  } else {
+    const lista = cual === true ? CASAS : [casa(cual) || CASAS[0]];
+    b.innerHTML = `<span class="et">Ayuda del emulador</span>`+
+      lista.map((c,i) => `<button type="button" class="${i?'otro':''}" data-ad="fotos" data-casa="${c.id}"`+
+        `>📎 6 fotos de ${c.nombre}</button>`).join('')+
+      `<span class="n">Te deja el mensaje listo; tú solo le das enviar</span>`;
+  }
+  $$('button', b).forEach(bt => bt.addEventListener('click', () => {
     if (MODO === 'auto') cambiaModo('manual');
-    ponAdjunto('fotos', casaId); escondeAtajo();
-  });
+    ponAdjunto(bt.dataset.ad, bt.dataset.casa); escondeAtajo();
+  }));
   $('#bt-clip', conversa)?.classList.add('late');
   setTimeout(() => $('#bt-clip', conversa)?.classList.remove('late'), 9000);
 }
@@ -495,8 +533,9 @@ function abreAdjuntar(){
         <span class="q"><b>🎨  6 fotos · ${c.titulo}</b><span>con su descripción ya escrita</span></span>
         <span class="radio"></span></div>`).join('')}
       <div class="seccion">Documento</div>
-      <div class="fila" data-ad="doc"><span class="q"><b>📄  Partida 12345678 · SUNARP</b>
-        <span>la de La Pradera, para que la revise</span></span><span class="radio"></span></div>
+      ${CASAS.map(c => `<div class="fila" data-ad="doc" data-casa="${c.id}">
+        <span class="q"><b>📄  Partida ${c.partida} · SUNARP</b>
+        <span>la de ${c.nombre}, para que la revise</span></span><span class="radio"></span></div>`).join('')}
     </div></div>`;
   conversa.appendChild(fondo);
   fondo.addEventListener('click', e => { if (e.target === fondo) cierraHoja(); });
@@ -534,16 +573,17 @@ function quitaAdjunto(){
   caja.hidden = true; caja.innerHTML = '';
 }
 
-async function mandaPartida(){
-  pinta({de:'yo', doc:{nombre:'Partida 12345678 · SUNARP.pdf', tipo:'PDF', paginas:1, peso:'84 kB',
-    url:DOC+'partida-12345678.pdf'}, txt:''});
+async function mandaPartida(casaId){
+  const c = casa(casaId) || activa() || CASAS[0];
+  pinta({de:'yo', doc:{nombre:`Partida ${c.partida} · SUNARP.pdf`, tipo:'PDF', paginas:1, peso:'88 kB',
+    url:c.docs.partida}, txt:''});
   await dormir(400);
   pinta({de:'yo', txt:'me la revisas antes de la firma?'});
-  ESTADO.activa = 'C006'; pintaLista();
+  ESTADO.activa = c.id; pintaLista();
   await dormir(500);
-  const h = herr('legal'), s = h.sub.find(x => x.id === 'titulos');
+  const h = herr('legal'), sb = h.sub.find(x => x.id === 'titulos');
   ESTADO.vistos.add('legal'); marcaLista('legal'); muestraExplicacion(h);
-  const pasos = s.pasos(casa('C006')).slice(2);   // ya mandó el PDF
+  const pasos = sb.pasos(c).slice(2);   // ya mandó el PDF
   await reproduce(pasos);
   await dormir(450);
   pinta({de:'bot', txt:'¿Seguimos?', botones:[
@@ -558,46 +598,41 @@ async function subeLaPropiedad(txt, casaId){
   await dormir(480);
   pinta({de:'yo', txt: txt || ATAJOS_TEXTO[c.id]});
   await dormir(560);
-  const t = tecleando(); await dormir(1800); dejaDeTeclear(t);
-  pinta({de:'bot', txt:'Leí todo. 📋 Entendí esto, dime si está bien:'});
-  await dormir(620);
-  pinta({de:'bot', txt:
-    `🏠 <b>${c.titulo}</b><br>${c.dir}<br><br>`+
-    `Terreno: <b>${c.terreno}</b><br>Construido: <b>${c.construido}</b><br>`+
-    `Dormitorios: <b>${c.dorm}</b> · Baños: <b>${c.banos}</b> · Cocheras: <b>${c.cocheras}</b><br>`+
-    `Pide: <b>${c.precio}</b><br><br>`+
-    `Clasifiqué cada foto sola: fachada, interiores, terraza y patio.`});
-  await dormir(560);
-  pinta({de:'bot', txt:'', botones:[
-    {txt:'Está bien, guárdala', responde:'Está bien, guárdala'},
-    {txt:'Corregir un dato', responde:'Corregir un dato'}]});
-  const r = await esperaRespuesta('Está bien, guárdala');
-  pinta({de:'yo', txt: r || 'Está bien, guárdala'});
-  await dormir(460);
-  const t2 = tecleando(); await dormir(1200); dejaDeTeclear(t2);
+  const t = tecleando(); await dormir(1900); dejaDeTeclear(t);
 
+  /* PROACTIVO: lo que ella acaba de mandar no se le pregunta de vuelta.
+     Se lee, se guarda, se muestra lo entendido y el boton de corregir queda
+     colgado del mismo globo. Antes esto costaba cinco globos y una pregunta. */
   if (!ESTADO.cargadas.includes(c.id)) ESTADO.cargadas.push(c.id);
   ESTADO.activa = c.id;
+  if (primera) ESTADO.pagina = true;
+  refrescaTodo();
 
+  pinta({de:'bot', txt:
+    'Lei todo y ya la guarde. ✅<br><br>'+
+    `🏠 <b>${c.titulo}</b><br>${c.dir}<br>`+
+    `Terreno <b>${c.terreno}</b> · Construido <b>${c.construido}</b><br>`+
+    `<b>${c.dorm}</b> dormitorios · <b>${c.banos}</b> baños · <b>${c.cocheras}</b> cocheras<br>`+
+    `Pide <b>${c.precio}</b><br><br>`+
+    'Clasifiqué cada foto sola: fachada, interiores, terraza y patio.',
+    botones:[{txt:'Corregir un dato', responde:'Corregir un dato'}]});
+  await dormir(950);
+  const t2 = tecleando(); await dormir(1300); dejaDeTeclear(t2);
+
+  const seguir = [{txt:'💰 Cuánto vale', herr:'precios'},
+                  {txt:'🎬 Armar el contenido', herr:'contenido'},
+                  {txt:'Ver todas las herramientas', menu:true}];
   if (primera){
-    pinta({de:'bot', txt:'Guardada. ✅ Ya tienes <b>1 propiedad</b>, y con eso se te abrieron el '+
-      '💰 <b>Analista de Precios</b>, el 🎬 <b>Creador de Contenido</b>, el 📄 <b>Creador de Documentos</b> '+
-      'y el 📜 <b>Analista Legal</b>, que antes no podían hacer nada.'});
-    ESTADO.pagina = true; refrescaTodo();
-    await dormir(850);
-    const t3 = tecleando(); await dormir(1200); dejaDeTeclear(t3);
-    pinta({de:'bot', txt:'Y de paso te publiqué tu página con esa propiedad. 🌐 '+
-      '<b>tupagina.pe/ysabel-alarcon</b> — no tuviste que hacer nada.'});
+    pinta({de:'bot', txt:
+      `Y sin que me lo pidas te publiqué tu página con ella: 🌐 ${PAGINA} — ábrela, está en línea.<br><br>`+
+      'Con esta propiedad se te abrieron el 💰 <b>Analista de Precios</b>, el 🎬 <b>Creador de Contenido</b>, '+
+      'el 📄 <b>Creador de Documentos</b> y el 📜 <b>Analista Legal</b>.', botones:seguir});
   } else {
-    refrescaTodo();
-    pinta({de:'bot', txt:`Guardada. ✅ Ya son <b>${ESTADO.cargadas.length} propiedades</b> en tu cartera. `+
-      `Desde ahora, cuando me pidas algo, te pregunto en cuál trabajamos.`});
+    pinta({de:'bot', txt:
+      `Ya son <b>${ESTADO.cargadas.length} propiedades</b> en tu cartera, y la subí también a tu página. `+
+      `Sigo trabajando sobre <b>${c.titulo}</b>; dime el nombre de otra cuando quieras cambiar.`,
+      botones:seguir});
   }
-  await dormir(650);
-  pinta({de:'bot', txt:'¿Con qué seguimos?', botones:[
-    {txt:'💰 Cuánto vale', herr:'precios'},
-    {txt:'🎬 Armar el contenido', herr:'contenido'},
-    {txt:'Ver todas las herramientas', menu:true}]});
 }
 
 /* ════════════════════ 9 · PILOTO AUTOMÁTICO ════════════════════ */
@@ -614,61 +649,83 @@ async function arrancaPiloto(){
   const mio = ++autoVivo;
   const sigo = () => mio === autoVivo && MODO === 'auto';
   const esperaChat = async ms => { await dormir(ms); return sigo(); };
+  /* Un paso del paseo: lo pide como lo pediría ella y corre el sub. */
+  const paso1 = async (h, sb, espera, comoLoDice) => {
+    if (!sigo()) return false;
+    ESTADO.vistos.has(h) || (marcaLista(h), muestraExplicacion(herr(h)));
+    pinta({de:'yo', txt: comoLoDice || herr(h).sub.find(x=>x.id===sb).n});
+    await correrSub(h, sb);
+    return esperaChat(espera);
+  };
 
-  // de cero, siempre
   reinicia(false);
   await dormir(600); if (!sigo()) return;
 
-  // 1 · alta
+  /* 1 · se da de alta y conecta su WhatsApp */
   corre('cuenta');            await dormir(1500); if (!sigo()) return;
   $('#bt-google')?.click();   await dormir(2000); if (!sigo()) return;
   $('#bt-codigo')?.click();   await dormir(3200); if (!sigo()) return;
   $('#bt-verificar')?.click();await dormir(2000); if (!sigo()) return;
   $('#bt-alchat')?.click();   await dormir(6000); if (!sigo()) return;
 
-  // 2 · primera propiedad, por el atajo del clip
-  corre('subir');             await dormir(4500); if (!sigo()) return;
+  /* 2 · su primera propiedad, por el atajo del clip */
+  corre('subir');             await dormir(4000); if (!sigo()) return;
   ponAdjunto('fotos','C006'); await dormir(1400); if (!sigo()) return;
-  manda();                    await dormir(16000); if (!sigo()) return;
+  manda();                    await dormir(13000); if (!sigo()) return;
 
-  // 3 · las herramientas, una tras otra, en el mismo chat
+  /* 3 · la página que se publicó sola: la promesa se comprueba enseguida */
+  if (!await paso1('pagina','ver', 7000, 'A ver mi página')) return;
+
+  /* 4 · el paseo por las herramientas, en la misma conversación */
   const paseo = [
-    ['precios','tasacion',9000], ['precios','caraobarata',10000],
-    ['contenido','video',13000], ['contenido','placa',7000],
-    ['documentos','intermediacion',17000],
-    ['legal','titulos',16000],
+    ['precios','tasacion',   8000,  '¿Cuánto vale?'],
+    ['precios','caraobarata',9000,  '¿Está cara o barata?'],
+    ['contenido','video',    12000, 'Hazme el video'],
+    ['contenido','placa',    6000,  'Y la placa para redes'],
+    ['documentos','intermediacion', 12000, 'Arma el contrato con la dueña'],
+    ['legal','titulos',      15000, 'Revísame la partida'],
+    ['documentos','acuerdo', 8000,  'Déjame por escrito lo que conversamos'],
   ];
-  for (const [h, s, espera] of paseo){
-    if (!sigo()) return;
-    ESTADO.vistos.has(h) || (marcaLista(h), muestraExplicacion(herr(h)));
-    pinta({de:'yo', txt: herr(h).sub.find(x=>x.id===s).n});
-    await correrSub(h, s);
-    if (!await esperaChat(espera)) return;
-  }
+  for (const [h, sb, espera, dicho] of paseo) if (!await paso1(h, sb, espera, dicho)) return;
 
-  // 4 · una segunda propiedad, para que el selector tenga sentido
+  /* 5 · el Experto: la herramienta que es el chat mismo */
+  if (!await paso1('experto','inquilino', 15000, 'Tengo una duda de la calle')) return;
+  if (!await paso1('experto','mitadcash', 15000, 'Otra más')) return;
+
+  /* 6 · una segunda propiedad, para que el selector tenga sentido */
   if (!sigo()) return;
   pinta({de:'yo', txt:'Agregar nueva propiedad'});
-  await correrSub('gestor','nueva');  await dormir(3000); if (!sigo()) return;
+  await correrSub('gestor','nueva');  await dormir(2600); if (!sigo()) return;
   ponAdjunto('fotos','C004');         await dormir(1400); if (!sigo()) return;
-  manda();                            await dormir(15000); if (!sigo()) return;
+  manda();                            await dormir(12000); if (!sigo()) return;
 
-  // 5 · ahora sí: elegir en cuál trabajamos
-  await abreHerramienta('precios');   await dormir(2600); if (!sigo()) return;
-  ESTADO.activa = 'C004'; pintaLista();
-  pinta({de:'yo', txt:'Casa en La Planicie'});
-  await dormir(500); if (!sigo()) return;
-  await abreSubmenu('precios', false); await dormir(2200); if (!sigo()) return;
-  pinta({de:'yo', txt:'¿Está cara o barata?'});
-  await correrSub('precios','caraobarata');
-  if (!await esperaChat(11000)) return;
+  /* 7 · EL MOMENTO: pide otra cosa "de la misma" y NO se la vuelve a preguntar */
+  if (!sigo()) return;
+  entrada.value = 'ahora hazme la tasación de la misma propiedad';
+  manda();
+  if (!await esperaChat(6000)) return;
+  await correrSub('precios','tasacion');
+  if (!await esperaChat(9000)) return;
 
-  // 6 · y el modelo, en vivo
-  corre('libre');                     await dormir(3500); if (!sigo()) return;
+  /* 8 · y recién acá cambia de propiedad a mano, con el selector */
+  await pidePropiedad('precios', true, false);
+  await dormir(2200); if (!sigo()) return;
+  ESTADO.activa = 'C006'; pintaLista();
+  pinta({de:'yo', txt:'Casa en La Pradera'});
+  await dormir(600); if (!sigo()) return;
+  await abreSubmenu('precios', false, casa('C006'));
+  if (!await esperaChat(4000)) return;
+  if (!await paso1('precios','dias', 9000, '¿En cuántos días se vende?')) return;
+
+  /* 9 · todo lo entregado, junto */
+  if (!await paso1('oficina','entregas', 8000, 'Muéstrame todo lo que me has entregado')) return;
+
+  /* 10 · y el modelo, en vivo, sin guion */
+  corre('libre');                     await dormir(3000); if (!sigo()) return;
   entrada.value = 'oye, y si el dueño es terco y no quiere escuchar, ¿cómo lo manejo?';
   manda();
-  await dormir(16000); if (!sigo()) return;
-  pinta({de:'bot', txt:'🏁 Eso es todo el recorrido. Pásate a <b>Manual</b> arriba a la izquierda '+
+  await dormir(15000); if (!sigo()) return;
+  pinta({de:'bot', txt:'🏁 Ese es el recorrido completo. Pásate a <b>Manual</b> arriba a la izquierda '+
     'y pruébalo tú: escríbeme lo que se te ocurra.'});
 }
 
@@ -987,7 +1044,9 @@ function arranca(){
   requestAnimationFrame(escala);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(escala);
 
-  cambiaModo('manual');
+  /* ?auto=1 abre el emulador ya corriendo el recorrido completo: sirve para
+     mandarle el link directo a la demostración sin que nadie toque nada. */
+  cambiaModo(new URLSearchParams(location.search).get('auto') ? 'auto' : 'manual');
 }
 
 if (document.readyState === 'complete') arranca();
