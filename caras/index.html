@@ -1,119 +1,144 @@
-<!doctype html><html lang="es-PE"><meta charset=utf-8>
+<!doctype html><html lang="es-PE"><head><meta charset="utf-8">
 <title>Propticante · la cara</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="cara.png">
 <style>
+/* Ficha de identidad de Propticante. Imprime el estado: cuál es la cara, de
+   dónde sale y dónde se usa. Las opciones y los descartes se discuten en otro
+   sitio; acá solo vive lo que ya está decidido. */
 @font-face{font-family:Fredoka;src:url('../chat/fuentes/fredoka.woff2') format('woff2-variations');font-weight:300 700;font-display:swap}
 @font-face{font-family:Jakarta;src:url('../chat/fuentes/jakarta.woff2') format('woff2-variations');font-weight:200 800;font-display:swap}
 *{box-sizing:border-box}
 :root{
-  --tinta:#EAF1FF; --tenue:#93A6D6; --fondo:#070B1E; --panel:#0E1536;
-  --cel-1:#BCF4FF; --cel-2:#3EADFE; --cel-3:#1A72D8;   /* muestreados de la opcion celeste */
-  --ci-1:#8C2459; --ci-2:#5E2051;                       /* muestreados del logo real de Citigram */
+  /* muestreados de la propia cara */
+  --cielo:#009EF7; --cielo-2:#33AAFC; --nube:#CBEAFE; --nube-2:#93C4FE;
+  --tinta:#EAF1FF; --tenue:#92A7D4; --fondo:#070B1E; --panel:#0D1430;
+  --borde:rgba(146,167,212,.22);
 }
-body{margin:0;background:var(--fondo);font-family:Jakarta,ui-sans-serif;color:var(--tinta);
-  padding:0 clamp(16px,4vw,46px) 80px;line-height:1.6}
-header{padding:38px 0 6px;max-width:74ch}
-h1{font-family:Fredoka;font-size:clamp(1.5rem,3.4vw,2.2rem);font-weight:600;margin:0 0 10px;letter-spacing:-.02em}
-.sub{margin:0 0 4px;color:var(--tenue);font-size:.92rem}
-h2{font-family:Fredoka;font-size:1.12rem;font-weight:600;margin:46px 0 4px;letter-spacing:-.01em}
-p.n{margin:0 0 20px;color:var(--tenue);font-size:.84rem;max-width:74ch}
-.fijo{display:flex;gap:22px;align-items:center;flex-wrap:wrap;background:var(--panel);
-  border:1px solid rgba(62,173,254,.3);border-radius:18px;padding:20px 22px;margin:22px 0 6px}
-.fijo .ojo{width:132px;height:58px;flex:0 0 auto}
-.fijo p{margin:0;font-size:.86rem;max-width:56ch}
-.fijo b{color:#8FD0FF}
-.rej{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:22px}
-.c{text-align:center}
-.c .m{width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#fff;
-  box-shadow:0 14px 34px -16px rgba(0,0,0,.9)}
-.c svg,.c img{display:block;width:100%;height:100%;object-fit:cover}
-.c b{display:block;margin-top:10px;font-size:.81rem;font-weight:700}
-.c span{display:block;font-size:.69rem;color:var(--tenue);line-height:1.35;margin-top:2px}
-.c.viva .m{box-shadow:0 0 0 3px #3EADFE,0 14px 34px -16px rgba(0,0,0,.9)}
-.c.viva b::after{content:" · EN USO";color:#3EADFE;font-weight:800;letter-spacing:.04em}
-.mini{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:16px;
-  padding:16px 18px;border:1px dashed rgba(147,166,214,.4);border-radius:16px;background:var(--panel)}
-.mini i{width:40px;height:40px;border-radius:50%;overflow:hidden;display:block;flex:0 0 auto;background:#fff}
-.mini i svg,.mini i img{width:100%;height:100%;display:block;object-fit:cover}
-.mini em{font-style:normal;font-size:.71rem;color:var(--tenue)}
-footer{margin-top:54px;padding-top:18px;border-top:1px solid rgba(147,166,214,.18);
-  color:var(--tenue);font-size:.78rem;max-width:74ch}
-a{color:#8FD0FF}
-</style>
+body{margin:0;background:var(--fondo);color:var(--tinta);line-height:1.62;
+  font-family:Jakarta,ui-sans-serif,sans-serif;padding:0 clamp(16px,4vw,54px) 70px}
+img{display:block;max-width:100%}
+header{padding:40px 0 4px;max-width:70ch}
+h1{font-family:Fredoka;font-weight:600;letter-spacing:-.02em;margin:0 0 8px;
+  font-size:clamp(1.5rem,1rem + 2.2vw,2.2rem)}
+header p{margin:0;color:var(--tenue);font-size:.92rem}
+h2{font-family:Fredoka;font-weight:600;font-size:1.1rem;margin:44px 0 6px;letter-spacing:-.01em}
+p.n{margin:0 0 20px;color:var(--tenue);font-size:.84rem;max-width:70ch}
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<linearGradient id="ci" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8C2459"/><stop offset="1" stop-color="#5E2051"/></linearGradient>
-<linearGradient id="cel" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#BCF4FF"/><stop offset=".55" stop-color="#3EADFE"/><stop offset="1" stop-color="#1A72D8"/></linearGradient>
-<linearGradient id="torn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2BA8FF"/><stop offset=".45" stop-color="#4FE0D8"/><stop offset=".75" stop-color="#9BF08A"/><stop offset="1" stop-color="#FFE873"/></linearGradient>
-<radialGradient id="luz" cx=".32" cy=".2" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-<!-- EL ISOTIPO REAL DE CITIGRAM, trazado del archivo original de la marca -->
-<path id="casa" d="M287.98 268.58h-28.53a5.41 5.41 0 0 1-5.41-5.41V131.05c0-1.99-1.09-3.81-2.83-4.76l-92.96-50.35c-1.61-.87-3.55-.87-5.15 0l-92.96 50.35c-1.75.95-2.83 2.77-2.83 4.76v132.12a5.41 5.41 0 0 1-5.41 5.41H23.36a5.41 5.41 0 0 1-5.41-5.41V121.39c0-10.47 5.74-20.11 14.95-25.1l108.25-58.64c9.09-4.93 19.95-4.92 29.04 0l111.08 60.17c7.47 4.05 12.12 11.84 12.12 20.34v145a5.41 5.41 0 0 1-5.41 5.42z"/>
-<path id="boca" d="M155.67 271.04c-55.77 0-85.24-50.21-83.7-98.77a2.15 2.15 0 0 1 2.15-2.06h35.19a2.09 2.09 0 0 1 2.1 2.08c.26 27.37 5.89 59.4 44.26 59.4 33.58 0 43.77-32.04 44.25-59.41.02-1.15.94-2.07 2.09-2.07h35.21c1.15 0 2.11.92 2.15 2.06 1.54 48.56-27.93 98.77-83.7 98.77z"/>
-<!-- LOS OJOS. Dos lineas curvas hacia arriba. NO SE TOCAN. -->
-<g id="ojos"><path d="M88 152q22-20 44 0M179 152q22-20 44 0" fill="none" stroke-width="24" stroke-linecap="round"/></g>
-<g id="cara-marca" transform="translate(41,53) scale(1.15)"><use href="#casa" fill="url(#ci)"/><use href="#boca" fill="url(#ci)"/><use href="#ojos" stroke="url(#ci)"/></g>
-<g id="cara-blanca" transform="translate(41,53) scale(1.15)"><use href="#casa" fill="#fff"/><use href="#boca" fill="#fff"/><use href="#ojos" stroke="#fff"/></g>
-</defs></svg>
+.hero{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:clamp(20px,4vw,46px);
+  align-items:center;background:var(--panel);border:1px solid var(--borde);
+  border-radius:24px;padding:clamp(20px,3vw,32px);margin-top:24px}
+.hero .cuadro{width:100%;aspect-ratio:1;border-radius:26%;overflow:hidden;
+  box-shadow:0 26px 60px -28px rgba(0,158,247,.85)}
+.hero h3{font-family:Fredoka;font-weight:600;margin:0 0 10px;font-size:1.25rem}
+.hero ul{margin:0;padding-left:18px;font-size:.88rem}
+.hero li{margin-bottom:7px}
+.hero li b{color:#8FD0FF}
+
+.usos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px}
+.u{background:var(--panel);border:1px solid var(--borde);border-radius:18px;
+  padding:18px;text-align:center}
+.u .m{margin:0 auto 12px;border-radius:50%;overflow:hidden;background:#fff}
+.u b{display:block;font-size:.8rem}
+.u span{display:block;font-size:.69rem;color:var(--tenue);margin-top:2px}
+.u.cuad .m{border-radius:26%}
+
+.tira{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;background:var(--panel);
+  border:1px dashed var(--borde);border-radius:18px;padding:18px 20px}
+.tira figure{margin:0;text-align:center}
+.tira img{border-radius:50%;margin:0 auto 7px}
+.tira figcaption{font-size:.66rem;color:var(--tenue)}
+
+.origen{display:flex;gap:20px;align-items:center;flex-wrap:wrap;background:var(--panel);
+  border:1px solid var(--borde);border-radius:18px;padding:18px 20px}
+.origen img{width:132px;border-radius:22%;flex:0 0 auto}
+.origen p{margin:0;font-size:.84rem;color:var(--tenue);max-width:60ch}
+.origen p b{color:var(--tinta)}
+
+table{width:100%;border-collapse:collapse;font-size:.82rem;margin-top:8px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--borde);vertical-align:top}
+th{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--tenue);font-weight:700}
+td:first-child{white-space:nowrap;color:var(--tenue);font-variant-numeric:tabular-nums}
+footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--borde);
+  color:var(--tenue);font-size:.76rem}
+a{color:#8FD0FF}
+@media (max-width:720px){.hero{grid-template-columns:1fr}}
+</style></head><body>
 
 <header>
 <h1>Propticante · la cara</h1>
-<p class="sub">Propticante es el asistente inmobiliario que trabaja por WhatsApp. Esta pagina define su cara:
+<p>Propticante es el asistente inmobiliario que trabaja dentro de WhatsApp. Esta es su cara:
 la foto de perfil con la que aparece en el chat, en la cabecera y en la lista de conversaciones.</p>
 </header>
 
-<div class="fijo">
-  <svg class="ojo" viewBox="70 118 170 56"><path d="M88 152q22-20 44 0M179 152q22-20 44 0" fill="none" stroke="#8FD0FF" stroke-width="24" stroke-linecap="round"/></svg>
-  <p><b>Los ojos estan cerrados y no se tocan.</b> Dos lineas curvas hacia arriba, trazo fino.
-  Quedaron fijados asi; los ojos redondos quedaron descartados y ya no aparecen en ninguna opcion de esta pagina.
-  Lo unico que cambia de una opcion a otra es el color, el fondo y el relleno de la casa.</p>
+<div class="hero">
+  <div class="cuadro"><img src="cara.png" alt="La cara de Propticante"></div>
+  <div>
+    <h3>Una nube con antifaz</h3>
+    <ul>
+      <li><b>Cielo azul arriba, nube clara abajo.</b> La nube ocupa la parte baja del cuadro y el
+        cielo asoma por las esquinas de arriba.</li>
+      <li><b>Los ojos van dentro de una banda blanca</b> con las puntas redondeadas, ligeramente
+        inclinada, como un antifaz apoyado sobre la nube.</li>
+      <li><b>El ojo izquierdo es un círculo completo. El derecho está cortado plano arriba</b>,
+        como a medio cerrar. Esa asimetría es lo que le da el gesto.</li>
+      <li><b>No lleva boca.</b> Toda la expresión está en los dos ojos.</li>
+    </ul>
+  </div>
 </div>
 
-<h2>La casa y la sonrisa salen del logo real de Citigram</h2>
-<p class="n">No es un dibujo parecido: son los trazos del archivo original de la marca. La U del isotipo
-hace de sonrisa y los dos ojos se apoyan encima. Los morados estan muestreados del logo;
-los celestes, de la referencia celeste que se eligio.</p>
-
-<div class="rej">
-
-<div class="c viva"><div class="m"><svg viewBox="0 0 440 440"><rect width="440" height="440" fill="url(#cel)"/><rect width="440" height="440" fill="url(#luz)"/><use href="#cara-blanca"/></svg></div><b>1 · Celeste</b><span>Blanca sobre el celeste de la referencia</span></div>
-
-<div class="c"><div class="m"><svg viewBox="0 0 440 440"><rect width="440" height="440" fill="#fff"/><use href="#cara-marca"/></svg></div><b>2 · Citigram</b><span>El morado de la marca sobre blanco</span></div>
-
-<div class="c"><div class="m"><svg viewBox="0 0 440 440"><rect width="440" height="440" fill="url(#ci)"/><use href="#cara-blanca"/></svg></div><b>3 · Morado lleno</b><span>Invertida: el fondo es la marca</span></div>
-
-<div class="c"><div class="m"><svg viewBox="0 0 440 440"><rect width="440" height="440" fill="url(#cel)"/><rect width="440" height="440" fill="url(#luz)"/><use href="#cara-marca"/></svg></div><b>4 · Marca sobre celeste</b><span>Los dos colores a la vez</span></div>
-
-<div class="c"><div class="m"><svg viewBox="0 0 440 440"><rect width="440" height="440" fill="#fff"/><g transform="translate(41,53) scale(1.15)"><use href="#casa" fill="url(#ci)"/><use href="#boca" fill="#3EADFE"/><use href="#ojos" stroke="#3EADFE"/></g></svg></div><b>5 · Dos tintas</b><span>Casa de marca, cara celeste</span></div>
-
-<div class="c"><div class="m"><svg viewBox="0 0 440 440"><rect width="440" height="440" fill="url(#torn)"/><use href="#cara-blanca"/></svg></div><b>6 · Tornasol</b><span>Con la paleta del propio chat</span></div>
-
-<div class="c"><div class="m"><svg viewBox="0 0 440 440"><rect width="440" height="440" fill="#0D1836"/><g transform="translate(41,53) scale(1.15)"><use href="#casa" fill="url(#cel)"/><use href="#boca" fill="url(#cel)"/><use href="#ojos" stroke="#fff"/></g></svg></div><b>7 · Noche</b><span>Para fondo oscuro</span></div>
-
-<div class="c"><div class="m"><svg viewBox="40 60 360 330"><rect x="40" y="60" width="360" height="330" fill="url(#cel)"/><g transform="translate(41,53) scale(1.15)"><use href="#casa" fill="#fff" opacity=".35"/><use href="#boca" fill="#fff"/><use href="#ojos" stroke="#fff"/></g></svg></div><b>8 · Cara primero</b><span>Acercamiento: la casa se insinua</span></div>
-
-<div class="c"><div class="m"><svg viewBox="0 0 440 440"><rect width="440" height="440" fill="url(#cel)"/><rect width="440" height="440" fill="url(#luz)"/><g transform="translate(33,41) scale(1.20)"><use href="#casa" fill="#fff"/><use href="#boca" fill="#fff"/><use href="#ojos" stroke="#fff"/></g></svg></div><b>9 · Celeste grande</b><span>La misma, llenando mas el circulo</span></div>
-
+<h2>De dónde sale</h2>
+<p class="n">La cara no es un dibujo aproximado: es el icono de referencia, usado tal cual.</p>
+<div class="origen">
+  <img src="cara-referencia.jpg" alt="El icono de referencia">
+  <p>El archivo que está en uso es <b>ese mismo icono</b>, recortado y con el fondo extendido hasta
+  los bordes para que llene el cuadro completo y no quede un marco alrededor cuando la aplicación
+  lo recorta en círculo. <b>Las formas, los colores y la posición de los ojos no se tocaron.</b></p>
 </div>
 
-<h2>La prueba que manda: 40 pixeles</h2>
-<p class="n">Es el tamano real en la cabecera del chat y en la lista de WhatsApp.
-Lo que no se entiende aca no sirve, por bonito que se vea grande.</p>
-<div class="mini">
-<i><svg viewBox="0 0 440 440"><rect width="440" height="440" fill="url(#cel)"/><rect width="440" height="440" fill="url(#luz)"/><use href="#cara-blanca"/></svg></i>
-<i><svg viewBox="0 0 440 440"><rect width="440" height="440" fill="#fff"/><use href="#cara-marca"/></svg></i>
-<i><svg viewBox="0 0 440 440"><rect width="440" height="440" fill="url(#ci)"/><use href="#cara-blanca"/></svg></i>
-<i><svg viewBox="0 0 440 440"><rect width="440" height="440" fill="url(#cel)"/><rect width="440" height="440" fill="url(#luz)"/><use href="#cara-marca"/></svg></i>
-<i><svg viewBox="0 0 440 440"><rect width="440" height="440" fill="#fff"/><g transform="translate(41,53) scale(1.15)"><use href="#casa" fill="url(#ci)"/><use href="#boca" fill="#3EADFE"/><use href="#ojos" stroke="#3EADFE"/></g></svg></i>
-<i><svg viewBox="0 0 440 440"><rect width="440" height="440" fill="url(#torn)"/><use href="#cara-blanca"/></svg></i>
-<i><svg viewBox="0 0 440 440"><rect width="440" height="440" fill="#0D1836"/><g transform="translate(41,53) scale(1.15)"><use href="#casa" fill="url(#cel)"/><use href="#boca" fill="url(#cel)"/><use href="#ojos" stroke="#fff"/></g></svg></i>
-<i><svg viewBox="40 60 360 330"><rect x="40" y="60" width="360" height="330" fill="url(#cel)"/><g transform="translate(41,53) scale(1.15)"><use href="#casa" fill="#fff" opacity=".35"/><use href="#boca" fill="#fff"/><use href="#ojos" stroke="#fff"/></g></svg></i>
-<i><svg viewBox="0 0 440 440"><rect width="440" height="440" fill="url(#cel)"/><rect width="440" height="440" fill="url(#luz)"/><g transform="translate(33,41) scale(1.20)"><use href="#casa" fill="#fff"/><use href="#boca" fill="#fff"/><use href="#ojos" stroke="#fff"/></g></svg></i>
-<em>1 al 9, en orden</em>
+<h2>Dónde se usa</h2>
+<p class="n">Un solo archivo, <code>chat/propti.png</code> de 512 × 512, en todos los sitios.</p>
+<div class="usos">
+  <div class="u"><div class="m" style="width:84px;height:84px"><img src="cara.png" alt=""></div>
+    <b>Cabecera del chat</b><span>40 px, circular</span></div>
+  <div class="u"><div class="m" style="width:84px;height:84px"><img src="cara.png" alt=""></div>
+    <b>Lista de chats</b><span>46 px, circular</span></div>
+  <div class="u cuad"><div class="m" style="width:84px;height:84px"><img src="cara.png" alt=""></div>
+    <b>Pantalla de alta</b><span>66 px, esquinas suaves</span></div>
+  <div class="u cuad"><div class="m" style="width:84px;height:84px"><img src="cara.png" alt=""></div>
+    <b>Mi Oficina</b><span>34 px, esquinas suaves</span></div>
 </div>
 
-<footer>
-<b>Estado.</b> La opcion 1 (celeste) es la que esta puesta hoy en el emulador: se ve en la cabecera del chat
-y en la foto de perfil. Para cambiarla basta con decir el numero.
-&nbsp;·&nbsp; <a href="../chat/">Ir al emulador</a>
-</footer>
-</html>
+<h2>La prueba que manda</h2>
+<p class="n">Los tamaños reales a los que la gente la ve. Lo que no se entiende acá no sirve,
+por bien que se vea grande.</p>
+<div class="tira">
+  <figure><img src="cara.png" width="96" height="96" alt=""><figcaption>96 px</figcaption></figure>
+  <figure><img src="cara.png" width="64" height="64" alt=""><figcaption>64 px</figcaption></figure>
+  <figure><img src="cara.png" width="46" height="46" alt=""><figcaption>46 px · lista</figcaption></figure>
+  <figure><img src="cara.png" width="40" height="40" alt=""><figcaption>40 px · cabecera</figcaption></figure>
+  <figure><img src="cara.png" width="28" height="28" alt=""><figcaption>28 px</figcaption></figure>
+</div>
+
+<h2>Lo que quedó fuera</h2>
+<p class="n">Se registra para que no vuelva a aparecer.</p>
+<table>
+  <tr><th>Descartado</th><th>Razón</th></tr>
+  <tr><td>Ojos redondos sueltos</td><td>Los ojos grandes y redondos, sin banda, quedaron descartados
+    en la revisión del 16 de diciembre.</td></tr>
+  <tr><td>Cara dibujada sobre el isotipo de Citigram</td><td>Mezclaba dos identidades. El isotipo de
+    Citigram es la marca de la agencia y va limpio, sin cara. Propticante tiene la suya.</td></tr>
+</table>
+
+<h2>Bitácora</h2>
+<table>
+  <tr><th>Fecha</th><th>Qué se fijó</th></tr>
+  <tr><td>16 dic 2026</td><td>Queda fijada la cara definitiva: el icono de nube con antifaz de la
+    referencia, usado tal cual. Se instala en el emulador y se retiran todas las variantes.</td></tr>
+  <tr><td>16 dic 2026</td><td>Quedan descartados los ojos redondos sueltos y cualquier versión que
+    dibuje una cara sobre el isotipo de Citigram.</td></tr>
+</table>
+
+<footer>Archivo en uso: <code>chat/propti.png</code> · 512 × 512 ·
+<a href="../chat/">Ver el emulador</a></footer>
+</body></html>

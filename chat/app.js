@@ -18,7 +18,7 @@ const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
 const ico = (n,cls='')=>`<svg class="${cls}" viewBox="0 0 24 24"><use href="#${n}"/></svg>`;
 const dormir = ms => new Promise(r=>setTimeout(r,ms));
 const hora = ()=>{const d=new Date();return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');};
-const CARA = `<img src="propti.png?v=202612161726" alt="Propticante">`;
+const CARA = `<img src="propti.png?v=202612161836" alt="Propticante">`;
 const API = location.hostname === 'propticante.isdo.pe'
   ? '/api/chat' : 'https://propticante.isdo.pe/api/chat';
 const LETRAS = 'ABCDEFGHIJ';
@@ -32,10 +32,10 @@ const paso = id => PASOS.find(p => p.id === id);
 const ficha = id => herr(id) || paso(id);
 const activa = () => casa(ESTADO.activa) || casa(ESTADO.cargadas[0]);
 
-/* La pagina publica de Ysabel. Es un enlace que se TOCA y abre la pagina de
-   verdad: pedirle "tu enlace" o dejarlo como texto suelto era el reclamo. */
-const PAGINA_TXT = 'tupagina.pe/ysabel-alarcon';
-const PAGINA = `<a href="../pagina/" target="_blank" rel="noopener"><b>${PAGINA_TXT}</b></a>`;
+/* El BrokerBook es la pagina publica del agente: no una web mas, un perfil
+   que el otro puede VERIFICAR. Va como enlace que se toca y abre el de
+   verdad. La web propia existe aparte, para quien ademas la pida. */
+const BROKERBOOK = `<a href="../brokerbook/" target="_blank" rel="noopener"><b>tu BrokerBook</b></a>`;
 
 /* Si en lo que escribio nombra una propiedad, se fija cual ANTES de rutear.
    Asi "ahora una valuacion de la misma" ya no vuelve a preguntar en cual. */
@@ -605,7 +605,7 @@ async function subeLaPropiedad(txt, casaId){
      colgado del mismo globo. Antes esto costaba cinco globos y una pregunta. */
   if (!ESTADO.cargadas.includes(c.id)) ESTADO.cargadas.push(c.id);
   ESTADO.activa = c.id;
-  if (primera) ESTADO.pagina = true;
+  if (primera) ESTADO.brokerbook = true;
   refrescaTodo();
 
   pinta({de:'bot', txt:
@@ -624,12 +624,12 @@ async function subeLaPropiedad(txt, casaId){
                   {txt:'Ver todas las herramientas', menu:true}];
   if (primera){
     pinta({de:'bot', txt:
-      `Y sin que me lo pidas te publiqué tu página con ella: 🌐 ${PAGINA} — ábrela, está en línea.<br><br>`+
+      `Y sin que me lo pidas te publiqué ${BROKERBOOK} con ella: 🌐 ábrelo, está en línea.<br><br>`+
       'Con esta propiedad se te abrieron el 💰 <b>Analista de Precios</b>, el 🎬 <b>Creador de Contenido</b>, '+
       'el 📄 <b>Creador de Documentos</b> y el 📜 <b>Analista Legal</b>.', botones:seguir});
   } else {
     pinta({de:'bot', txt:
-      `Ya son <b>${ESTADO.cargadas.length} propiedades</b> en tu cartera, y la subí también a tu página. `+
+      `Ya son <b>${ESTADO.cargadas.length} propiedades</b> en tu cartera, y la subí también a ${BROKERBOOK}. `+
       `Sigo trabajando sobre <b>${c.titulo}</b>; dime el nombre de otra cuando quieras cambiar.`,
       botones:seguir});
   }
@@ -674,7 +674,7 @@ async function arrancaPiloto(){
   manda();                    await dormir(13000); if (!sigo()) return;
 
   /* 3 · la página que se publicó sola: la promesa se comprueba enseguida */
-  if (!await paso1('pagina','ver', 7000, 'A ver mi página')) return;
+  if (!await paso1('brokerbook','ver', 7000, 'A ver mi BrokerBook')) return;
 
   /* 4 · el paseo por las herramientas, en la misma conversación */
   const paseo = [
@@ -756,14 +756,14 @@ function pintaLista(){
     herr(id) ? abreHerramienta(id) : corre(id);
   }));
 
-  const hechos = [ESTADO.cuenta, ESTADO.whatsapp, ESTADO.cargadas.length>0, ESTADO.pagina];
+  const hechos = [ESTADO.cuenta, ESTADO.whatsapp, ESTADO.cargadas.length>0, ESTADO.brokerbook];
   $('#progreso').innerHTML = hechos.map(h => `<i class="${h?'ok':''}"></i>`).join('');
   const c = activa();
   $('#quien-soy').innerHTML = ESTADO.cuenta
     ? `<span class="ini foto"><img src="${YO.foto}" alt=""></span><div><b>${YO.nombre}</b>
        <span>${ESTADO.whatsapp ? YO.tel : 'número sin conectar'}</span></div>
        <em>${ESTADO.cargadas.length} propiedad${ESTADO.cargadas.length===1?'':'es'}<br>${
-         c ? 'en: '+c.nombre : (ESTADO.pagina?'página en línea':'sin página')}</em>`
+         c ? 'en: '+c.nombre : (ESTADO.brokerbook?'BrokerBook en línea':'sin BrokerBook')}</em>`
     : `<span class="ini" style="background:rgba(156,174,220,.2);color:var(--niebla)">?</span>
        <div><b>Nadie, todavía</b><span>el emulador arranca sin cuenta</span></div>`;
 }
@@ -788,7 +788,7 @@ function limpiaChat(){
 }
 
 function reinicia(aPanel){
-  ESTADO.cuenta = ESTADO.whatsapp = ESTADO.pagina = false;
+  ESTADO.cuenta = ESTADO.whatsapp = ESTADO.brokerbook = false;
   ESTADO.cargadas.length = 0; ESTADO.activa = null;
   entregas.length = 0; pedidos.length = 0;
   limpiaChat(); pintaLista(); marcaLista(null);
@@ -807,7 +807,7 @@ const RIELES = [
 
 function pintaAlta(p){
   const marca = `<span class="marca-p">${CARA}</span>`;
-  const hecho = [ESTADO.cuenta, ESTADO.whatsapp, ESTADO.cargadas.length>0, ESTADO.pagina];
+  const hecho = [ESTADO.cuenta, ESTADO.whatsapp, ESTADO.cargadas.length>0, ESTADO.brokerbook];
   const vivo = Math.round(p);
   let centro;
 
@@ -959,8 +959,8 @@ function pintaPanel(){
       <div class="kpi sol"><div class="et">Lo que vale tu cartera</div>
         <div class="v">${valor?'$'+(valor/1e6).toFixed(1).replace('.',',')+' M':'—'}</div>
         <div class="d">precio de publicación</div></div>
-      <div class="kpi"><div class="et">Tu página</div><div class="v">${ESTADO.pagina?'en línea':'—'}</div>
-        <div class="d">${ESTADO.pagina?'tupagina.pe/ysabel-alarcon':'se publica sola al subir una propiedad'}</div></div>
+      <div class="kpi"><div class="et">Tu BrokerBook</div><div class="v">${ESTADO.brokerbook?'en línea':'—'}</div>
+        <div class="d">${ESTADO.brokerbook?'tu perfil verificable, con sello':'se publica solo al subir una propiedad'}</div></div>
     </div>
     <div class="of-rejilla">
       <div class="caja"><h3>${ico('i-carpeta')}Mi cartera<span class="mas">${ESTADO.cargadas.length} propiedad${ESTADO.cargadas.length===1?'':'es'}</span></h3>

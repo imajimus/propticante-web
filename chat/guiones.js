@@ -14,7 +14,7 @@ const YO = { nombre:'Ysabel Alarcón', pila:'Ysabel', ini:'YA',
              correo:'ysabel.alarcon@citigram.pe', tel:'+51 947 358 708',
              foto:'media/ysabel/gmail.jpg', fotoWa:'media/ysabel/wa.jpg' };
 
-const ESTADO = { cuenta:false, whatsapp:false, pagina:false, vistos:new Set(),
+const ESTADO = { cuenta:false, whatsapp:false, brokerbook:false, vistos:new Set(),
                  cargadas:[], activa:null };
 
 const F = 'media/prop/', DOC = 'media/docs/', INF = 'media/informes/';
@@ -341,16 +341,18 @@ const HERRAMIENTAS = [
 ]},
 
 /* ───────────── 🌐 TU PÁGINA INMOBILIARIA ───────────── */
-{ id:'pagina', e:'🌐', n:'Tu Página Inmobiliaria', q:'Tu perfil público y tus reseñas', ico:'i-enlace',
+{ id:'brokerbook', e:'🌐', n:'Tu BrokerBook', q:'Tu perfil verificable y tus reseñas', ico:'i-enlace',
   datos:false,
-  intro:'Tu página ya está armada con lo que fuiste cargando. Acá está tu enlace.',
+  intro:'Un agente no necesita una web: necesita <b>una tarjeta de presentación que el otro pueda '+
+        'verificar</b>. Eso es tu BrokerBook, y se arma solo con lo que vas cargando.',
   sub:[
-  { id:'ver', n:'Ver mi página', d:'Tu enlace y lo que se está viendo', pasos:() => [
+  { id:'ver', n:'Ver mi BrokerBook', d:'Tu enlace y lo que se está viendo', pasos:() => [
     {de:'bot', teclea:1100, txt:
-      '🌐 <a href="../pagina/" target="_blank" rel="noopener"><b>tupagina.pe/ysabel-alarcon</b></a><br><br>'+
-      `${ESTADO.cargadas.length} propiedad${ESTADO.cargadas.length===1?'':'es'} a la vista · 23 reseñas · 4,8 de promedio<br><br>`+
+      '🌐 <a href="../brokerbook/" target="_blank" rel="noopener"><b>Tu BrokerBook</b></a><br><br>'+
+      `${ESTADO.cargadas.length} propiedad${ESTADO.cargadas.length===1?'':'es'} en cartera · 286 operaciones verificadas · 23 reseñas<br><br>`+
       'Ese es el enlace que le mandas a un dueño cuando te pregunta quién eres. '+
-      'Las reseñas son de clientes verificados: <b>no se pueden comprar ni borrar</b>.'},
+      'La diferencia con una web es el <b>sello</b>: las operaciones salen confirmadas con escritura y '+
+      '<b>la reseña solo puede dejarla quien cerró contigo</b>. No se compran ni se borran.'},
   ]},
   { id:'perfil', n:'Cambiar mi perfil', d:'Tu foto, tu zona y tu historia', pasos:() => [
     {de:'bot', teclea:1200, txt:'Te lo reescribí solo, con lo que ya sé de tus propiedades:<br><br>'+
@@ -363,6 +365,15 @@ const HERRAMIENTAS = [
     {de:'bot', teclea:1300, txt:'<b>23 reseñas</b>, promedio <b>4,8</b> ⭐. La última, de hace once días:'+
       '<br><br><i>«Nos acompañó en todo el proceso y nunca tuvimos que correr detrás de ella por un '+
       'papel.»</i><br>— G. Benavides'},
+  ]},
+  { id:'webpropia', n:'Quiero además mi propia web', d:'Una página aparte, con tu dominio', pasos:() => [
+    {de:'bot', teclea:1400, txt:
+      'Se puede, aunque <b>para vender pesa más el BrokerBook</b>: ahí tu palabra va con sello. '+
+      'La web propia sirve para otra cosa, para tu dominio y tu marca.<br><br>'+
+      'Te la dejé armada con las mismas propiedades: 🌐 '+
+      '<a href="../pagina/" target="_blank" rel="noopener"><b>tupagina.pe/ysabel-alarcon</b></a>'},
+    {de:'bot', teclea:900, txt:'Las dos se actualizan solas cuando cargas una propiedad nueva. '+
+      'No tienes que mantener nada.'},
   ]},
 ]},
 
@@ -408,7 +419,7 @@ const PROXIMO = { e:'🔜', n:'Setter Inmobiliario', q:'Responde a tus clientes 
 const ETAPAS = [
   { t:'1 · Darte de alta',  ids:['cuenta','whatsapp','primermensaje'] },
   { t:'2 · Cargar lo tuyo', ids:['subir'] },
-  { t:'3 · Tus herramientas', ids:['gestor','precios','contenido','documentos','legal','pagina'] },
+  { t:'3 · Tus herramientas', ids:['gestor','precios','contenido','documentos','legal','brokerbook'] },
   { t:'4 · Lo que no está en el menú', ids:['libre'] },
 ];
 
@@ -461,7 +472,7 @@ const ATAJOS = [
   ['contenido',   ['creador de contenido','video','reel','instagram','tiktok','clip','publicar','redes','contenido','retoque','mejorar las foto','placa','aviso','texto para']],
   ['documentos',  ['creador de documentos','contrato','intermediacion','exclusividad','minuta','separacion','documento','arras','acuerdo']],
   ['legal',       ['analista legal','papel','partida','registral','sunarp','titulo','hipoteca','gravamen','carga','legal','firmar']],
-  ['pagina',      ['pagina','perfil','resena','mi web','mi link','mi enlace','publicista']],
+  ['brokerbook',  ['brokerbook','broker book','pagina','perfil','resena','mi web','mi link','mi enlace','publicista']],
   ['gestor',      ['gestor','subir','cargar','agregar propiedad','nueva propiedad','otra propiedad','mis propiedades','corregir']],
   ['oficina',     ['oficina','cartera','mis pedidos','mis entregas','panel','tablero']],
 ];
@@ -521,7 +532,7 @@ Viene pronto y todavía NO existe: Setter Inmobiliario (responde a sus clientes 
 
 LAS PROPIEDADES QUE TIENE CARGADAS
 ${props}
-${ESTADO.pagina ? 'Su página pública está en línea: tupagina.pe/ysabel-alarcon' : 'Todavía no tiene página pública.'}
+${ESTADO.brokerbook ? 'Su BrokerBook ya está publicado: es su perfil verificable, con sus operaciones y sus reseñas.' : 'Todavía no tiene BrokerBook publicado.'}
 
 CÓMO HABLAS
 · Español peruano, de persona, sin solemnidad. Trátala de tú.
