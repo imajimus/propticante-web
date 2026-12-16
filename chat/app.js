@@ -59,10 +59,6 @@ const cuerpo = $('#cuerpo', conversa), entrada = $('#entrada', conversa);
 const pie = mio => `<span class="pie">${hora()}${
   mio?'<svg class="leido" viewBox="0 0 18 13"><use href="#i-tic2"/></svg>':''}</span>`;
 
-const hazFicha = f => `<div class="ficha ${f.clase||''}">
-  <div class="cinta">${ico(f.ico||'i-chispa')}<b>${f.cinta}</b>${f.sello?`<span>${f.sello}</span>`:''}</div>
-  <div class="cuerpo">${f.cuerpo}</div></div>`;
-
 function hazMedia(m){
   if (m.tipo !== 'video') return `<span class="lienzo"><img src="${m.src}" alt="" loading="lazy"></span>`;
   const id = 'v'+Math.random().toString(36).slice(2,8);
@@ -103,19 +99,6 @@ const hazCartera = () => `<span class="cartera-chat">${ESTADO.cargadas.map(id =>
     <span><b>${c.titulo}</b><span>${c.zona} · ${c.terreno} · ${c.precio}</span></span></span>`;
 }).join('')}</span>`;
 
-/* el menú con letras, como lo escribe un bot de verdad */
-function hazMenuLetras(){
-  const l = HERRAMIENTAS.map((h,i) => {
-    const preso = h.datos && !ESTADO.cargadas.length;
-    return `<span class="ml"><b>${LETRAS[i]}</b> ${h.e} <b>${h.n}</b>${
-      preso ? ' <i>— necesita una propiedad</i>' : ''}<br><span class="q">${h.q}</span></span>`;
-  }).join('');
-  return `<span class="menu-letras">${l}
-    <span class="ml pr"><b>${LETRAS[HERRAMIENTAS.length]}</b> ${PROXIMO.e} <b>${PROXIMO.n}</b>
-      <i>— pronto</i><br><span class="q">${PROXIMO.q}</span></span>
-    <span class="pista">Escribe la letra, el nombre, o lo que necesites con tus palabras.</span></span>`;
-}
-
 const hazLista = l => `<span class="wbtn-lista"><button type="button" data-lista='${
   JSON.stringify(l).replace(/'/g,'&#39;')}'>${ico('i-lista')}${l.boton}</button></span>`;
 
@@ -148,8 +131,7 @@ function abreHoja(def){
     secciones = [{t:'Herramientas', filas: libres.map(x => ({id:x.id, n:`${x.e}  ${x.n}`, d:x.q}))}];
     if (presos.length) secciones.push({t:'Necesitan una propiedad cargada',
       filas: presos.map(x => ({id:x.id, n:`${x.e}  ${x.n}`, d:x.q, preso:true}))});
-    secciones.push({t:'Próximamente',
-      filas:[{id:'', n:`${PROXIMO.e}  ${PROXIMO.n}`, d:PROXIMO.q, preso:true}]});
+
   }
   const fondo = document.createElement('div');
   fondo.className = 'hoja-fondo';
@@ -209,7 +191,6 @@ function pinta(p){
   const mio = p.de === 'yo';
   let dentro = '', clases = p.llm ? 'llm' : '';
 
-  if (p.ficha)   dentro += hazFicha(p.ficha);
   if (p.media) { dentro += hazMedia(p.media); clases += ' media'; }
   if (p.fotos) { dentro += hazFotos(p.fotos); clases += ' media'; }
   if (p.doc)     dentro += hazDoc(p.doc);
@@ -217,7 +198,6 @@ function pinta(p){
 
   if (p.txt) dentro += (clases.includes('media') ? `<span class="rotulo">${p.txt}</span>` : p.txt);
   if (p.cartera)    dentro += hazCartera();
-  if (p.menuLetras) dentro += hazMenuLetras();
   dentro += pie(mio);
   if (p.lista)   dentro += hazLista(p.lista);
   if (p.botones) dentro += hazBotones(p.botones);
@@ -247,7 +227,7 @@ function pinta(p){
     if (def.va) return corre(def.va);
     escribeYRutea(def.txt);
   }));
-  if (p.atajo) parpadeaClip();
+  if (p.atajo) ofreceAtajo(p.atajo);
 
   if (p.entrega) anota(p.entrega);
   return b;
@@ -367,7 +347,7 @@ async function correrSub(hId, sId){
 function muestraMenu(texto){
   corrida++;
   if (texto) pinta({de:'yo', txt:texto});
-  reproduce([{de:'bot', teclea:800, txt:'Estas son todas tus herramientas 🧰', menuLetras:true,
+  reproduce([{de:'bot', teclea:800, txt:'Estas son todas tus herramientas 🧰',
     lista:{boton:'Ver herramientas', titulo:'Herramientas'}}]);
 }
 
@@ -445,11 +425,25 @@ async function preguntaAlModelo(){
 }
 
 /* ════════════════════ 8 · el 📎 y los atajos de carga ════════════════════ */
-function parpadeaClip(){
-  const c = $('#bt-clip', conversa); if (!c) return;
-  c.classList.add('late');
-  setTimeout(() => c.classList.remove('late'), 9000);
+/* El atajo NO es parte del sistema: es una ayuda del emulador para que quien
+   mira no tenga que escribir. Por eso vive FUERA del teléfono, en su propia
+   barra, y se ve distinto a todo lo que manda Propticante. */
+function ofreceAtajo(cual){
+  const b = $('#atajo'); if (!b) return;
+  const casaId = cual === true ? (CASAS.find(c => !ESTADO.cargadas.includes(c.id)) || CASAS[0]).id : cual;
+  const c = casa(casaId);
+  b.hidden = false;
+  b.innerHTML = `<span class="et">Ayuda del emulador</span>
+    <button type="button" id="bt-atajo">📎 Adjuntar las 6 fotos de ${c.nombre} y su descripción</button>
+    <span class="n">Te deja el mensaje listo; tú solo le das enviar</span>`;
+  $('#bt-atajo').addEventListener('click', () => {
+    if (MODO === 'auto') cambiaModo('manual');
+    ponAdjunto('fotos', casaId); escondeAtajo();
+  });
+  $('#bt-clip', conversa)?.classList.add('late');
+  setTimeout(() => $('#bt-clip', conversa)?.classList.remove('late'), 9000);
 }
+const escondeAtajo = () => { const b = $('#atajo'); if (b){ b.hidden = true; b.innerHTML = ''; } };
 
 function abreAdjuntar(){
   cierraHoja();
@@ -532,17 +526,12 @@ async function subeLaPropiedad(txt, casaId){
   const t = tecleando(); await dormir(1800); dejaDeTeclear(t);
   pinta({de:'bot', txt:'Leí todo. 📋 Entendí esto, dime si está bien:'});
   await dormir(620);
-  pinta({de:'bot', ficha:{
-    cinta:'Ficha armada', ico:'i-casa', sello:'6 fotos',
-    cuerpo:`<div class="datos" style="grid-template-columns:1fr 1fr">
-      <div><b>Casa</b><span>tipo</span></div>
-      <div><b>${c.nombre}</b><span>urbanización</span></div>
-      <div><b>${c.terreno}</b><span>terreno</span></div>
-      <div><b>${c.construido}</b><span>construido</span></div>
-      <div><b>${c.dorm} / ${c.banos}</b><span>dorm. / baños</span></div>
-      <div><b>${c.precio}</b><span>lo que pide el dueño</span></div>
-    </div>`},
-    txt:`<b>${c.zona}.</b> Clasifiqué cada foto sola: fachada, interiores, terraza y patio.`});
+  pinta({de:'bot', txt:
+    `🏠 <b>${c.titulo}</b><br>${c.dir}<br><br>`+
+    `Terreno: <b>${c.terreno}</b><br>Construido: <b>${c.construido}</b><br>`+
+    `Dormitorios: <b>${c.dorm}</b> · Baños: <b>${c.banos}</b> · Cocheras: <b>${c.cocheras}</b><br>`+
+    `Pide: <b>${c.precio}</b><br><br>`+
+    `Clasifiqué cada foto sola: fachada, interiores, terraza y patio.`});
   await dormir(560);
   pinta({de:'bot', txt:'', botones:[
     {txt:'Está bien, guárdala', responde:'Está bien, guárdala'},
@@ -679,7 +668,7 @@ function pintaLista(){
   $('#progreso').innerHTML = hechos.map(h => `<i class="${h?'ok':''}"></i>`).join('');
   const c = activa();
   $('#quien-soy').innerHTML = ESTADO.cuenta
-    ? `<span class="ini">${YO.ini}</span><div><b>${YO.nombre}</b>
+    ? `<span class="ini foto"><img src="${YO.foto}" alt=""></span><div><b>${YO.nombre}</b>
        <span>${ESTADO.whatsapp ? YO.tel : 'número sin conectar'}</span></div>
        <em>${ESTADO.cargadas.length} propiedad${ESTADO.cargadas.length===1?'':'es'}<br>${
          c ? 'en: '+c.nombre : (ESTADO.pagina?'página en línea':'sin página')}</em>`
@@ -742,7 +731,7 @@ function pintaAlta(p){
     centro = `<div class="tarjeta-alta">${marca}
       <h4>Conecta tu WhatsApp</h4>
       <p>Es el número por el que Propticante va a trabajar contigo. El de siempre, el que ya usas.</p>
-      <div class="cuenta-goo"><span class="ini">${YO.ini}</span>
+      <div class="cuenta-goo"><span class="ini foto"><img src="${YO.foto}" alt=""></span>
         <div><b>${YO.nombre}</b><span>${YO.correo}</span></div></div>
       <div class="campo-alta"><span>+51</span><input id="tel" value="987 412 663" inputmode="numeric"></div>
       <button class="btn-alta" id="bt-codigo">Mandarme el código</button>

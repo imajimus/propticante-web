@@ -11,12 +11,13 @@
    ══════════════════════════════════════════════════════════════════════════ */
 
 const YO = { nombre:'Ysabel Alarcón', pila:'Ysabel', ini:'YA',
-             correo:'ysabel.alarcon@citigram.pe', tel:'+51 987 412 663' };
+             correo:'ysabel.alarcon@citigram.pe', tel:'+51 947 358 708',
+             foto:'media/ysabel/gmail.jpg', fotoWa:'media/ysabel/wa.jpg' };
 
 const ESTADO = { cuenta:false, whatsapp:false, pagina:false, vistos:new Set(),
                  cargadas:[], activa:null };
 
-const F = 'media/prop/', DOC = 'media/docs/';
+const F = 'media/prop/', DOC = 'media/docs/', INF = 'media/informes/';
 
 /* ══════ LAS PROPIEDADES ══════
    Cada una con su nombre propio, sus fotos reales y los números que
@@ -42,7 +43,7 @@ const CASAS = [
         '4 dormitorios · 5 baños · cochera para 3<br><br>Una sola planta con vista abierta al cerro. '+
         'Sala comedor de doble altura con techo de madera, cocina con isla, vestidor principal '+
         'iluminado, baño en mármol y terraza con piscina.<br><br>💵 USD 2 100 000<br>'+
-        '📍 Calle Los Eucaliptos 185, Urb. La Pradera<br>📞 Ysabel Alarcón · 987 412 663',
+        '📍 Calle Los Eucaliptos 185, Urb. La Pradera<br>📞 Ysabel Alarcón · 947 358 708',
   conPartida:true },
 
 { id:'C004', nombre:'La Planicie', titulo:'Casa en La Planicie', zona:'La Molina',
@@ -65,7 +66,7 @@ const CASAS = [
         '5 dormitorios · 4 baños · cochera para 3<br><br>Casa de dos plantas en una de las calles más '+
         'tranquilas de La Planicie, con jardín grande, sala de doble altura y zona de servicio '+
         'independiente.<br><br>💵 USD 1 450 000<br>📍 Calle Las Acacias 420, Urb. La Planicie<br>'+
-        '📞 Ysabel Alarcón · 987 412 663',
+        '📞 Ysabel Alarcón · 947 358 708',
   conPartida:false },
 ];
 const casa = id => CASAS.find(c => c.id === id);
@@ -116,25 +117,12 @@ const HERRAMIENTAS = [
   sub:[
   { id:'tasacion', n:'Tasación con comparables', d:'El rango de su barrio, contra su mismo tipo',
     propiedad:true, pasos:c => [
-    {de:'bot', teclea:1500, ficha:{
-      cinta:'Analista de Precios', ico:'i-grafico', sello:`${c.nombre} · casa`,
-      cuerpo:`<div class="cifrota">${c.medio} <small>el medio</small></div>
-        <div class="regla"><span class="aguja" style="left:${c.aguja}%"></span></div>
-        <div class="topes"><span>${c.bajo}</span><span>${c.alto}</span></div>
-        <div class="datos">
-          <div><b>${c.n}</b><span>casas comparadas</span></div>
-          <div><b>${c.m2barrio}</b><span>por m² en el barrio</span></div>
-        </div>`},
+    {de:'bot', teclea:1500, media:{tipo:'foto', src:INF+(c.id==='C006'?'informe-a.jpg':'informe-b.jpg')},
       txt:`📊 Sale de <b>${c.n} avisos de casas en ${c.nombre}</b>. Son precios de publicación, no de cierre.`},
   ]},
   { id:'caraobarata', n:'¿Está cara o barata?', d:'De qué lado del barrio cae', propiedad:true,
     pasos:c => [
-    {de:'bot', teclea:1300, ficha:{
-      cinta:'El veredicto', ico:'i-info', clase:c.clase, sello:c.brecha,
-      cuerpo:`<div class="barritas">
-        <div class="barrita"><em>Esta casa</em><div class="b"><i style="width:${c.barra1}%"></i></div><strong>${c.m2}/m²</strong></div>
-        <div class="barrita"><em>${c.nombre}</em><div class="b"><i class="sol" style="width:${c.barra2}%"></i></div><strong>${c.m2barrio}/m²</strong></div>
-      </div>`},
+    {de:'bot', teclea:1300, media:{tipo:'foto', src:INF+(c.id==='C006'?'veredicto-a.jpg':'veredicto-b.jpg')},
       txt:`Pide <b>${c.m2} el m²</b> y su barrio pide <b>${c.m2barrio}</b>. ${c.resumen}`},
     {de:'bot', teclea:1100, txt:c.consejo},
   ]},
@@ -142,11 +130,7 @@ const HERRAMIENTAS = [
     propiedad:true, pasos:c => [
     {de:'bot', teclea:1100, txt:'Esto no sale de avisos sueltos: miro <b>310 mil cambios de precio</b> '+
       'guardados en el tiempo. ⏳'},
-    {de:'bot', teclea:1600, ficha:{
-      cinta:'A qué precio, en cuántos días', ico:'i-reloj', clase:'sol', sello:'en conexión',
-      cuerpo:`<div class="barritas">${c.dias.map(([p,d,w],i)=>
-        `<div class="barrita"><em>${p}</em><div class="b"><i class="${i<2?'sol':''}" style="width:${w}%"></i></div><strong>${d}</strong></div>`).join('')}
-      </div>`},
+    {de:'bot', teclea:1600, media:{tipo:'foto', src:INF+(c.id==='C006'?'dias-a.jpg':'dias-b.jpg')},
       txt:'Así se lee: cuanto más alto el precio, más tiempo parada. Con esto entras a la captación '+
           'con un <b>número</b>, no con una opinión.'},
   ]},
@@ -251,16 +235,14 @@ const HERRAMIENTAS = [
     {de:'yo', pausa:1200, doc:{nombre:'Partida 12345678 · SUNARP.pdf', tipo:'PDF', paginas:1,
       peso:'84 kB', url:DOC+'partida-12345678.pdf'}, txt:''},
     {de:'bot', teclea:1900, txt:'Leída. Te marco lo que vi, asiento por asiento.'},
-    {de:'bot', pausa:700, ficha:{
-      cinta:'Analista Legal', ico:'i-escudo', sello:'3 en orden · 2 por resolver',
-      cuerpo:`<div class="barritas" style="gap:9px">
-        <div class="barrita"><em style="width:20px;color:#13713f">✓</em><span style="flex:1 1 auto">Quien vende <b>es la titular</b> inscrita</span></div>
-        <div class="barrita"><em style="width:20px;color:#13713f">✓</em><span style="flex:1 1 auto"><b>Sin hipoteca</b>: la del D00001 se levantó</span></div>
-        <div class="barrita"><em style="width:20px;color:#13713f">✓</em><span style="flex:1 1 auto">El área inscrita <b>coincide</b> con el aviso</span></div>
-        <div class="barrita"><em style="width:20px;color:#9a6400">!</em><span style="flex:1 1 auto"><b>Servidumbre de paso</b> en el asiento D00003</span></div>
-        <div class="barrita"><em style="width:20px;color:#9a6400">!</em><span style="flex:1 1 auto">Faltan <b>HR y PU</b> del año en curso</span></div>
-      </div>`},
-      txt:'La servidumbre no mata la operación, pero <b>el comprador tiene que saberlo antes</b>, '+
+    {de:'bot', pausa:700,
+      txt:'Esto encontré:<br><br>'+
+          '✅ Quien vende <b>es la titular</b> inscrita (C00002)<br>'+
+          '✅ <b>Sin hipoteca</b>: la del D00001 ya se levantó<br>'+
+          '✅ El área inscrita <b>coincide</b> con el aviso<br>'+
+          '⚠️ <b>Servidumbre de paso</b> en el asiento D00003<br>'+
+          '⚠️ Faltan <b>HR y PU</b> del año en curso<br><br>'+
+          'La servidumbre no mata la operación, pero <b>el comprador tiene que saberlo antes</b>, '+
           'no el día de la minuta.'},
     {de:'bot', teclea:1300,
       doc:{nombre:`Revisión de partida · ${c.nombre}.pdf`, tipo:'PDF', paginas:2, peso:'86 kB',
@@ -290,18 +272,10 @@ const HERRAMIENTAS = [
         'Se arma sola con lo que vas cargando.',
   sub:[
   { id:'enlace', n:'Mi enlace', d:'El que le mandas a un dueño', pasos:() => [
-    {de:'bot', teclea:1100, ficha:{
-      cinta:'Tu Página Inmobiliaria', ico:'i-enlace', sello:'en vivo',
-      cuerpo:`<div style="display:flex;gap:11px;align-items:center">
-        <span style="width:46px;height:46px;border-radius:50%;flex:0 0 auto;background:linear-gradient(115deg,#2BA8FF,#4FE0D8 40%,#9BF08A 70%,#FFE873);display:grid;place-items:center;color:#06122a;font-weight:800;font-family:var(--f-ui)">YA</span>
-        <div><b style="font-size:.95rem;color:#0d2b5e">Ysabel Alarcón</b>
-        <div style="font-size:.73rem;color:#667781">Agente inmobiliaria · La Molina</div></div></div>
-      <div class="datos" style="grid-template-columns:repeat(3,1fr);margin-top:10px">
-        <div><b>${ESTADO.cargadas.length}</b><span>propiedad${ESTADO.cargadas.length===1?'':'es'}</span></div>
-        <div><b>23</b><span>reseñas</span></div>
-        <div><b>4,8</b><span>promedio</span></div></div>
-      <div style="margin-top:9px;font-size:.78rem;background:#F3F7FD;border-radius:6px;padding:8px 10px;color:#027EB5;word-break:break-all">tupagina.pe/ysabel-alarcon</div>`},
-      txt:'🌐 Ahí está. Las reseñas son de clientes verificados: <b>no se pueden comprar ni borrar</b>.'},
+    {de:'bot', teclea:1100,
+      txt:'🌐 Tu página está en línea:<br><br><b>tupagina.pe/ysabel-alarcon</b><br><br>'+
+          `${ESTADO.cargadas.length} propiedad${ESTADO.cargadas.length===1?'':'es'} · 23 reseñas · 4,8 de promedio<br><br>`+
+          'Las reseñas son de clientes verificados: <b>no se pueden comprar ni borrar</b>.'},
   ]},
   { id:'perfil', n:'Mi perfil', d:'Tu foto, tu zona y tu historia', pasos:() => [
     {de:'bot', teclea:1200, txt:'Tu perfil dice: <i>«Ysabel Alarcón, agente inmobiliaria en La Molina, '+
