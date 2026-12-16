@@ -711,3 +711,58 @@ table.cartera .num{font-variant-numeric:tabular-nums;font-weight:700}
 .wbtn-lista,.wlista{clear:both;pointer-events:none;position:relative;z-index:2}
 .wbtn-lista button,.wlista button{pointer-events:auto}
 .menu-bot{clear:both}
+
+/* ══ los dos modos ══ */
+.modos{display:flex;gap:5px;background:rgba(255,255,255,.05);border:1px solid var(--linea);
+  border-radius:999px;padding:4px}
+.modos button{flex:1 1 0;background:transparent;border:0;color:var(--niebla);font-family:inherit;
+  font-size:.75rem;font-weight:700;padding:7px 6px;border-radius:999px;cursor:pointer;
+  transition:color .2s var(--curva),background .25s var(--curva)}
+.modos button[aria-selected="true"]{background:var(--tornasol);color:#06122a}
+.modos button:not([aria-selected="true"]):hover{color:var(--blanco);background:rgba(255,255,255,.06)}
+#pista-modo{font-size:.72rem;color:var(--niebla);line-height:1.45;margin:0}
+
+/* ══ el menú con letras dentro de la burbuja ══ */
+.menu-letras{display:block;margin:9px 0 2px;clear:both}
+.menu-letras .ml{display:block;padding:7px 0;border-top:1px solid rgba(0,0,0,.07);font-size:.855rem;
+  line-height:1.4}
+.menu-letras .ml:first-child{border-top:0;padding-top:2px}
+.menu-letras .ml>b:first-child{display:inline-block;min-width:17px;color:var(--wa-azul);font-weight:800}
+.menu-letras .ml i{font-style:normal;font-size:.78rem;color:#9a6400}
+.menu-letras .ml .q{display:block;font-size:.76rem;color:var(--wa-gris);padding-left:17px;line-height:1.35}
+.menu-letras .ml.pr{opacity:.62}
+.menu-letras .pista{display:block;margin-top:9px;font-size:.76rem;color:var(--wa-gris);font-style:italic}
+
+/* ══ la cartera dentro de una burbuja ══ */
+.cartera-chat{display:block;margin:8px 0 2px;clear:both}
+.cartera-chat .p{display:flex;gap:9px;align-items:center;padding:7px 0;border-top:1px solid rgba(0,0,0,.07)}
+.cartera-chat .p:first-child{border-top:0}
+.cartera-chat img{width:56px;height:42px;object-fit:cover;border-radius:6px;flex:0 0 auto}
+.cartera-chat b{display:block;font-size:.86rem;font-weight:600;line-height:1.25}
+.cartera-chat span span{display:block;font-size:.74rem;color:var(--wa-gris)}
+
+/* ══ el adjunto cargado, listo para enviar ══ */
+.adjunto{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:8px 12px;
+  background:#E7F3FF;border-top:1px solid #CBE3FA;font-family:var(--f-wa)}
+.adjunto .minis{display:flex;align-items:center;flex:0 0 auto}
+.adjunto .minis img{width:30px;height:30px;object-fit:cover;border-radius:5px;margin-right:-8px;
+  border:1.5px solid #E7F3FF}
+.adjunto .minis i{font-style:normal;font-size:.68rem;font-weight:800;color:#0A6FB5;
+  background:#CBE3FA;border-radius:5px;padding:3px 5px;margin-left:12px}
+.adjunto .minis.vz{width:32px;height:32px;border-radius:8px;background:#CBE3FA;display:grid;
+  place-items:center;color:#0A6FB5}
+.adjunto .minis.vz svg{width:17px;height:17px}
+.adjunto .q{flex:1 1 auto;min-width:0}
+.adjunto .q b{display:block;font-size:.83rem;color:#0B1230;font-weight:600}
+.adjunto .q span{display:block;font-size:.72rem;color:#54656F}
+.adjunto .x{width:26px;height:26px;border:0;background:transparent;color:#54656F;cursor:pointer;
+  flex:0 0 auto;padding:0}
+.adjunto .x svg{width:16px;height:16px}
+
+/* el clip late cuando hay un atajo esperando */
+.ch-pie .clip{border-radius:50%;transition:background .25s var(--curva)}
+.ch-pie .clip.late{background:#D7F0FF;animation:latido 1.5s ease-in-out infinite}
+@keyframes latido{0%,100%{box-shadow:0 0 0 0 rgba(43,168,255,.5)}50%{box-shadow:0 0 0 7px rgba(43,168,255,0)}}
+
+/* la pastilla en verde del panel, para lo que está por debajo de su barrio */
+.pastilla.ok{background:#E3F7EA;color:#13713f}

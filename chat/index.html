@@ -7,8 +7,8 @@
 <meta name="description" content="El recorrido completo de una agente nueva: se da de alta, conecta su WhatsApp, sube su primera propiedad y empieza a usar a su equipo. Con el modelo contestando de verdad.">
 <meta property="og:title" content="Propticante · el practicante inmobiliario">
 <meta property="og:description" content="Le mandas una propiedad por WhatsApp y te devuelve el trabajo hecho.">
-<link rel="icon" href="propti.png?v=202612151858">
-<link rel="stylesheet" href="estilos.css?v=202612151858">
+<link rel="icon" href="propti.png?v=202612151942">
+<link rel="stylesheet" href="estilos.css?v=202612151942">
 </head>
 <body>
 
@@ -59,7 +59,7 @@
 
 <!-- ══════════════════ cabecera ══════════════════ -->
 <header class="marca">
-  <span class="cara"><img src="propti.png" alt="Propticante"></span>
+  <span class="cara"><img src="propti.png?v=202612151942" alt="Propticante"></span>
   <div>
     <h1>Propticante</h1>
     <p class="lema">El practicante inmobiliario · simulación con el modelo en vivo</p>
@@ -76,13 +76,17 @@
 
   <aside class="guion">
     <h2>El recorrido de una agente nueva</h2>
-    <p class="pista">Ysabel empieza sin cuenta, sin número conectado y <b>sin una sola propiedad</b>.
-       Sigue los pasos en orden: las herramientas se van abriendo solas.</p>
+    <div class="modos" id="modos" role="tablist">
+      <button role="tab" type="button" data-modo="auto" aria-selected="false">▶ Piloto automático</button>
+      <button role="tab" type="button" data-modo="manual" aria-selected="true">🖐 Manual</button>
+    </div>
+    <p class="pista" id="pista-modo"></p>
+    <p class="pista">Ysabel empieza sin cuenta, sin número y <b>sin una sola propiedad</b>.
+       Las herramientas se abren solas cuando hay con qué trabajar.</p>
     <div class="progreso" id="progreso"></div>
     <div class="quien-soy" id="quien-soy"></div>
     <ul class="lista" id="lista"></ul>
     <div class="mandos">
-      <button type="button" id="bt-repetir">Repetir este paso</button>
       <button type="button" id="bt-reiniciar">Empezar de cero</button>
     </div>
   </aside>
@@ -174,7 +178,7 @@
           <div class="alta" id="alta"></div>
           <div class="oficina" id="oficina" hidden>
             <nav class="of-lado">
-              <div class="logo"><span class="cara"><img src="propti.png" alt=""></span><b>Propticante</b></div>
+              <div class="logo"><span class="cara"><img src="propti.png?v=202612151942" alt=""></span><b>Propticante</b></div>
               <a class="on" href="#"><svg><use href="#i-tablero"/></svg>Inicio</a>
               <a href="#"><svg><use href="#i-carpeta"/></svg>Mi cartera<span class="cuenta" id="of-cartera-n">0</span></a>
               <a href="#"><svg><use href="#i-chispa"/></svg>Lo que le pedí<span class="cuenta" id="of-pedidos-n">0</span></a>
@@ -217,6 +221,11 @@
     <li><b>Las cifras salieron de los motores del repositorio</b>, corridos sobre la casa que Ysabel
         sube en el paso 4: el rango del barrio con 23 avisos de casas y el veredicto de 24% por encima.</li>
     <li><b>El video se reproduce de verdad:</b> es el que armó la máquina con seis fotos, en 90 segundos.</li>
+    <li><b>Los PDF se abren.</b> El contrato sale de la plantilla legal de la agencia, con sus cláusulas
+        reales; la ficha y la revisión de partida se generaron con los datos y las fotos de la casa.</li>
+    <li><b>Nada que WhatsApp no permita.</b> Texto, foto, video, PDF, audio, botones de respuesta y
+        mensaje de lista. El antes y después, por ejemplo, va como <i>una sola foto</i>, que es lo que
+        de verdad se puede mandar.</li>
   </ul>
   <p style="margin-top:16px;opacity:.72">Propticante · un producto de Citigram S.A.C. · Lima, Perú ·
      el icono de la cara es una referencia de Maksimov × dovdiz mientras se dibuja el propio</p>
@@ -224,7 +233,7 @@
 
 <!-- data-cfasync="false": Cloudflare no debe reordenar estos dos.
      Rocket Loader los volvía asíncronos y app.js corría antes de tiempo. -->
-<script data-cfasync="false" src="guiones.js?v=202612151858"></script>
-<script data-cfasync="false" src="app.js?v=202612151858"></script>
+<script data-cfasync="false" src="guiones.js?v=202612151942"></script>
+<script data-cfasync="false" src="app.js?v=202612151942"></script>
 </body>
 </html>
