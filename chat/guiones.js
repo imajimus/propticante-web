@@ -68,6 +68,26 @@ const CASAS = [
         'independiente.<br><br>💵 USD 1 450 000<br>📍 Calle Las Acacias 420, Urb. La Planicie<br>'+
         '📞 Ysabel Alarcón · 947 358 708',
   conPartida:false },
+
+{ id:'C027', nombre:'Malecón Cisneros', titulo:'Depa en Malecón Cisneros', zona:'Miraflores',
+  dir:'Malecón Cisneros 1420', terreno:'310 m²', construido:'310 m²', dorm:2, banos:3, cocheras:2,
+  precio:'$1 300 000', dueno:'Inversiones Del Mar S.A.C.', partida:'07781204',
+  fotos:[F+'c1.jpg',F+'c2.jpg',F+'c3.jpg',F+'c4.jpg',F+'c5.jpg',F+'c6.jpg'],
+  minis:[F+'tc1.jpg',F+'tc2.jpg',F+'tc3.jpg',F+'tc4.jpg',F+'tc5.jpg',F+'tc6.jpg'],
+  placa:F+'placa-c.jpg', antesdespues:null, video:null, videoC:null,
+  // precio-lite + oportunidad.py sobre 310 m²
+  bajo:'$737 000', medio:'$877 000', alto:'$1 167 000', n:110,
+  m2:'$4 194', m2barrio:'$2 830', p75:'$3 763', brecha:'48% por encima',
+  lado:'arriba', clase:'coral', aguja:72, barra1:100, barra2:67,
+  resumen:'Está <b>por encima del 25% más caro</b> de su barrio. Acá el precio sí es el problema.',
+  consejo:'La vista al mar justifica una prima, pero no de 48%. Si no baja, se queda parada: '+
+          '110 departamentos del mismo malecón piden mucho menos.',
+  dias:[['$1 300 000','210+ d',100],['$1 150 000','120 d',57],['$1 000 000','65 d',31],['$900 000','40 d',19]],
+  texto:'<b>DEPA EN MALECÓN CISNEROS · MIRAFLORES</b> 🌊<br>310 m² · 2 dormitorios · 3 baños<br>'+
+        'Dos cocheras · vista frontal al mar<br><br>Piso alto en el malecón, con sala comedor '+
+        'corrida hacia la terraza, cocina equipada y dormitorio principal con vestidor.<br><br>'+
+        '💵 USD 1 300 000<br>📍 Malecón Cisneros 1420<br>📞 Ysabel Alarcón · 947 358 708',
+  conPartida:false },
 ];
 const casa = id => CASAS.find(c => c.id === id);
 
@@ -77,6 +97,8 @@ const ATAJOS_TEXTO = {
        'cochera para 3. La dueña pide 2 millones 100.',
   C004:'Casa en La Planicie, La Molina. 1000 de terreno, 700 construidos, 5 dormitorios 4 baños. '+
        'Piden 1 millón 450.',
+  C027:'Departamento en el Malecón Cisneros, Miraflores. 310 metros, 2 dormitorios 3 baños, dos '+
+       'cocheras, vista al mar. Piden 1 millón 300.',
 };
 
 /* ══════════════════════ LAS HERRAMIENTAS ══════════════════════
@@ -117,12 +139,12 @@ const HERRAMIENTAS = [
   sub:[
   { id:'tasacion', n:'Tasación con comparables', d:'El rango de su barrio, contra su mismo tipo',
     propiedad:true, pasos:c => [
-    {de:'bot', teclea:1500, media:{tipo:'foto', src:INF+(c.id==='C006'?'informe-a.jpg':'informe-b.jpg')},
+    {de:'bot', teclea:1500, media:{tipo:'foto', src:INF+({C006:'informe-a.jpg',C004:'informe-b.jpg',C027:'informe-c.jpg'}[c.id])},
       txt:`📊 Sale de <b>${c.n} avisos de casas en ${c.nombre}</b>. Son precios de publicación, no de cierre.`},
   ]},
   { id:'caraobarata', n:'¿Está cara o barata?', d:'De qué lado del barrio cae', propiedad:true,
     pasos:c => [
-    {de:'bot', teclea:1300, media:{tipo:'foto', src:INF+(c.id==='C006'?'veredicto-a.jpg':'veredicto-b.jpg')},
+    {de:'bot', teclea:1300, media:{tipo:'foto', src:INF+({C006:'veredicto-a.jpg',C004:'veredicto-b.jpg',C027:'veredicto-c.jpg'}[c.id])},
       txt:`Pide <b>${c.m2} el m²</b> y su barrio pide <b>${c.m2barrio}</b>. ${c.resumen}`},
     {de:'bot', teclea:1100, txt:c.consejo},
   ]},
@@ -130,7 +152,7 @@ const HERRAMIENTAS = [
     propiedad:true, pasos:c => [
     {de:'bot', teclea:1100, txt:'Esto no sale de avisos sueltos: miro <b>310 mil cambios de precio</b> '+
       'guardados en el tiempo. ⏳'},
-    {de:'bot', teclea:1600, media:{tipo:'foto', src:INF+(c.id==='C006'?'dias-a.jpg':'dias-b.jpg')},
+    {de:'bot', teclea:1600, media:{tipo:'foto', src:INF+({C006:'dias-a.jpg',C004:'dias-b.jpg',C027:'dias-c.jpg'}[c.id])},
       txt:'Así se lee: cuanto más alto el precio, más tiempo parada. Con esto entras a la captación '+
           'con un <b>número</b>, no con una opinión.'},
   ]},
@@ -268,29 +290,45 @@ const HERRAMIENTAS = [
 /* ───────────── 🌐 TU PÁGINA INMOBILIARIA ───────────── */
 { id:'pagina', e:'🌐', n:'Tu Página Inmobiliaria', q:'Tu perfil público y tus reseñas', ico:'i-enlace',
   datos:false,
-  intro:'Es el enlace que mandas cuando un dueño te pregunta <i>«¿y usted quién es?»</i>. '+
-        'Se arma sola con lo que vas cargando.',
+  intro:'Tu página ya está armada con lo que fuiste cargando. Acá está tu enlace.',
   sub:[
-  { id:'enlace', n:'Mi enlace', d:'El que le mandas a un dueño', pasos:() => [
-    {de:'bot', teclea:1100,
-      txt:'🌐 Tu página está en línea:<br><br><b>tupagina.pe/ysabel-alarcon</b><br><br>'+
-          `${ESTADO.cargadas.length} propiedad${ESTADO.cargadas.length===1?'':'es'} · 23 reseñas · 4,8 de promedio<br><br>`+
-          'Las reseñas son de clientes verificados: <b>no se pueden comprar ni borrar</b>.'},
+  { id:'ver', n:'Ver mi página', d:'Tu enlace y lo que se está viendo', pasos:() => [
+    {de:'bot', teclea:1100, txt:
+      '🌐 <b>tupagina.pe/ysabel-alarcon</b><br><br>'+
+      `${ESTADO.cargadas.length} propiedad${ESTADO.cargadas.length===1?'':'es'} a la vista · 23 reseñas · 4,8 de promedio<br><br>`+
+      'Ese es el enlace que le mandas a un dueño cuando te pregunta quién eres. '+
+      'Las reseñas son de clientes verificados: <b>no se pueden comprar ni borrar</b>.'},
   ]},
-  { id:'perfil', n:'Mi perfil', d:'Tu foto, tu zona y tu historia', pasos:() => [
-    {de:'bot', teclea:1200, txt:'Tu perfil dice: <i>«Ysabel Alarcón, agente inmobiliaria en La Molina, '+
-      'Citigram»</i>. Si me cuentas en un audio desde cuándo estás en esto y qué zona manejas mejor, '+
-      'lo escribo bonito y lo subo.'},
+  { id:'perfil', n:'Cambiar mi perfil', d:'Tu foto, tu zona y tu historia', pasos:() => [
+    {de:'bot', teclea:1200, txt:'Ahora dice: <i>«Ysabel Alarcón, agente inmobiliaria en La Molina, '+
+      'Citigram»</i>. Mándame un audio contando desde cuándo estás en esto y qué zona manejas mejor, '+
+      'y lo reescribo y lo subo. 🎤'},
   ]},
-  { id:'misprops', n:'Mis propiedades en la página', d:'Las que están a la vista', pasos:() => [
-    {de:'bot', teclea:1000, cartera:true,
-      txt:'Se están viendo con sus fotos y su video. Cada propiedad que cargues entra ahí sola. 🔁'},
+  { id:'resenas', n:'Mis reseñas', d:'Lo que escriben tus clientes', pasos:() => [
+    {de:'bot', teclea:1300, txt:'<b>23 reseñas</b>, promedio <b>4,8</b> ⭐. La última, de hace once días:'+
+      '<br><br><i>«Nos acompañó en todo el proceso y nunca tuvimos que correr detrás de ella por un '+
+      'papel.»</i><br>— G. Benavides'},
   ]},
-  { id:'resenas', n:'Mis reseñas', d:'De clientes verificados', pasos:() => [
-    {de:'bot', teclea:1300, txt:'Tienes <b>23 reseñas</b> con promedio <b>4,8</b> ⭐. La última, de hace '+
-      'once días:<br><br><i>«Nos acompañó en todo el proceso y nunca tuvimos que correr detrás de ella '+
-      'por un papel.»</i> — G. Benavides'},
-  ]},
+]},
+
+/* ───────────── 🎓 EXPERTO INMOBILIARIO ───────────── */
+{ id:'experto', e:'🎓', n:'Experto Inmobiliario', q:'Pregúntale cualquier duda del oficio', ico:'i-chispa',
+  datos:false, libre:true,
+  intro:'Para todo lo que no es un trámite: dudas del oficio, cómo manejar una situación, qué decirle '+
+        'a un cliente. Escríbeme con tus palabras y te contesto como te contestaría un colega con '+
+        'veinte años en Lima.',
+  sub:[
+  { id:'inquilino', n:'Mi inquilino no quiere desalojar', d:'Qué puedes hacer y en qué orden',
+    consulta:'Mi inquilino no quiere desalojar y el contrato ya venció. ¿Qué puedo hacer?' },
+  { id:'hipotecada', n:'Vender una propiedad hipotecada', d:'Cómo se maneja el levantamiento',
+    consulta:'Tengo un cliente que quiere vender una casa que todavía está hipotecada. ¿Cómo se maneja eso?' },
+  { id:'mitadcash', n:'Comprador con la mitad en efectivo', d:'Qué cuidar en esa operación',
+    consulta:'Tengo un comprador que quiere pagar la mitad en efectivo y la otra mitad con crédito. ¿Qué tengo que cuidar?' },
+  { id:'comision', n:'El dueño no quiere firmar exclusiva', d:'Cómo plantearlo sin perder la captación',
+    consulta:'El dueño no me quiere firmar exclusividad. ¿Cómo se lo planteo sin perder la captación?' },
+  { id:'otra', n:'Otra consulta', d:'Escríbeme lo que sea, con tus palabras',
+    pasos:() => [{de:'bot', teclea:900, txt:'Dale, escríbeme la duda tal como se te ocurre. 💬 No hace '+
+      'falta que la ordenes: yo la entiendo igual.'}] },
 ]},
 
 /* ───────────── 📊 MI OFICINA ───────────── */
@@ -407,7 +445,14 @@ CÓMO HABLAS
 · Si te pregunta algo que no es de tu trabajo, contéstale igual, breve y con humor, y vuelve a lo tuyo.
 · Nada de listas largas ni títulos. Texto corrido, como se escribe en WhatsApp.
 · Para resaltar usa *una palabra* al modo de WhatsApp. Nada de markdown.
-· Si tiene más de una propiedad y no queda claro de cuál habla, pregúntaselo.
+· Si tiene más de una propiedad y no queda claro de cuál habla, usa la ÚLTIMA sobre la que
+  trabajaron. Solo pregunta si de verdad no hay forma de saberlo. Preguntar lo que ya se dijo
+  en esta conversación es el peor error que puedes cometer.
+· Eres también su EXPERTO INMOBILIARIO: si te pregunta algo del oficio peruano —desalojos,
+  hipotecas, arras, comisiones, cómo plantearle algo a un cliente— contéstale con criterio
+  práctico y concreto, en el orden en que tiene que hacer las cosas. Cuando el asunto exija un
+  abogado o un notario, dilo en una línea al final, sin asustarla.
+· Acumulas contexto: lo que ya hicieron en esta conversación lo recuerdas y lo usas.
 
 ABRIR UNA HERRAMIENTA
 Si lo que pide es algo que una de tus herramientas hace, contéstale en una frase y TERMINA el mensaje

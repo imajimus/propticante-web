@@ -296,35 +296,46 @@ async function abreHerramienta(id, texto){
 
   const primera = !ESTADO.vistos.has(id);
   ESTADO.vistos.add(id);
-  if (primera) await reproduce([{de:'bot', teclea:1200, txt:`${h.e} <b>${h.n}.</b> ${h.intro}`}]);
-
-  if (h.datos) return pidePropiedad(id, false);
+  if (h.datos) return pidePropiedad(id, false, primera);
   return abreSubmenu(id, primera);
 }
 
-/* ¿En qué propiedad trabajamos? Siempre con «Agregar nueva propiedad» al final. */
-async function pidePropiedad(hId, cambiando){
+/* PROACTIVO: solo pregunta si de verdad hay duda. Con una sola propiedad, o
+   con una ya elegida en esta conversación, da por hecho y ofrece cambiarla.
+   Preguntar lo que ya se sabe es el error que más molesta en un chat. */
+async function pidePropiedad(hId, cambiando, primera){
   const h = herr(hId);
   corrida++;
-  const ok = await reproduce([{de:'bot', teclea:800,
-    txt: cambiando ? '¿A cuál nos cambiamos?' : '¿En qué propiedad trabajamos? 🏠',
+  if (!cambiando && (ESTADO.cargadas.length === 1 || ESTADO.activa)){
+    const c = activa();
+    if (ESTADO.cargadas.length === 1) ESTADO.activa = c.id;
+    pintaLista();
+    return abreSubmenu(hId, primera, c);
+  }
+  const ok = await reproduce([{de:'bot', teclea:700,
+    txt: cambiando ? '¿A cuál nos cambiamos?' : '¿En cuál trabajamos? 🏠',
     lista:{boton:'Elegir propiedad', titulo:'Tus propiedades', herr:hId, props:true}}]);
   if (!ok) return;
-  if (MODO === 'auto'){                       // el piloto elige la activa y sigue
-    await dormir(1400);
+  if (MODO === 'auto'){
+    await dormir(1300);
     const c = activa(); if (!c) return;
     pinta({de:'yo', txt:c.titulo});
-    await dormir(400);
-    abreSubmenu(hId, false);
+    await dormir(350);
+    abreSubmenu(hId, false, c);
   }
 }
 
-async function abreSubmenu(hId, primera){
+/* Un solo mensaje: quién soy (si es la primera vez), sobre qué trabajo, y el menú. */
+async function abreSubmenu(hId, primera, c){
   const h = herr(hId); if (!h) return;
   corrida++;
-  const c = h.datos ? activa() : null;
-  await reproduce([{de:'bot', teclea: primera ? 700 : 650,
-    txt: c ? `Perfecto, <b>${c.titulo}</b>. ¿Qué necesitas?` : '¿Qué necesitas?',
+  c = c || (h.datos ? activa() : null);
+  const partes = [];
+  if (primera) partes.push(`${h.e} <b>${h.n}.</b> ${h.intro}`);
+  if (c) partes.push(`Voy con <b>${c.titulo}</b>.`);
+  partes.push(primera ? '¿Qué necesitas?' : `${primera?'':h.e+' '}¿Qué necesitas?`);
+  await reproduce([{de:'bot', teclea: primera ? 1100 : 650,
+    txt: partes.join('<br><br>'),
     lista:{boton:'Ver qué puedo hacer', titulo:h.n, herr:h.id}}]);
 }
 
@@ -334,14 +345,38 @@ async function correrSub(hId, sId){
   corrida++; ultimo = h;
   marcaLista(hId); ESTADO.vistos.add(hId);
   if (s.propiedad && !ESTADO.cargadas.length) return avisaPreso(`${h.e} ${h.n}`);
+  // las consultas del Experto van derecho al modelo, con la pregunta ya escrita
+  if (s.consulta){
+    pinta({de:'yo', txt:s.consulta});
+    await dormir(420);
+    await preguntaAlModelo();
+    await dormir(400);
+    const u = cuerpo.querySelector('.glo.entra:last-of-type');
+    if (u && !u.querySelector('.wlista')){
+      const tmp = document.createElement('div');
+      tmp.innerHTML = hazBotones([{txt:'Otra consulta'}, {txt:'Ver todas las herramientas'}]);
+      const bl = tmp.firstElementChild; u.appendChild(bl);
+      $$('[data-boton]', bl).forEach((bt,i) => bt.addEventListener('click',
+        () => i === 0 ? abreHerramienta('experto') : muestraMenu()));
+      abajo();
+    }
+    return;
+  }
   await dormir(340);
   const ok = await reproduce(typeof s.pasos === 'function' ? s.pasos(activa()) : s.pasos);
   if (!ok) return;
   if (sId === 'nueva') return;                // ese flujo lo cierra el adjunto
-  await dormir(480);
-  pinta({de:'bot', txt:'¿Seguimos?', botones:[
-    {txt:`Más de ${h.n}`, herr:h.id},
-    {txt:'Ver todas las herramientas', menu:true}]});
+  // los botones se cuelgan del ÚLTIMO mensaje, no de uno nuevo: menos globos
+  const ult = cuerpo.querySelector('.glo.entra:last-of-type');
+  if (ult && !ult.querySelector('.wlista')){
+    const tmp = document.createElement('div');
+    tmp.innerHTML = hazBotones([{txt:`Más de ${h.n}`}, {txt:'Ver todas las herramientas'}]);
+    const bloque = tmp.firstElementChild;
+    ult.appendChild(bloque);
+    $$('[data-boton]', bloque).forEach((bt,i) => bt.addEventListener('click',
+      () => i === 0 ? abreHerramienta(h.id) : muestraMenu()));
+    abajo();
+  }
 }
 
 function muestraMenu(texto){
