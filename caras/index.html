@@ -1,5 +1,5 @@
 <!doctype html><html lang="es-PE"><meta charset=utf-8>
-<title>Propticante · la cara</title>
+<title>Propticante · variantes de la 3</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:Fredoka;src:url('../chat/fuentes/fredoka.woff2') format('woff2-variations');font-weight:300 700}
@@ -7,121 +7,82 @@
 *{box-sizing:border-box}
 body{margin:0;background:#080C24;font-family:Jakarta,system-ui;color:#EAF1FF;padding:30px clamp(16px,4vw,46px) 60px}
 h1{font-family:Fredoka;font-size:clamp(1.3rem,3vw,1.8rem);font-weight:600;margin:0 0 6px;letter-spacing:-.02em}
-p.s{margin:0 0 8px;color:#9CAEDC;font-size:.88rem;line-height:1.6;max-width:70ch}
+p.s{margin:0 0 6px;color:#9CAEDC;font-size:.88rem;line-height:1.6;max-width:72ch}
 h2{font-family:Fredoka;font-size:1.05rem;font-weight:600;margin:34px 0 4px}
-p.n{margin:0 0 18px;color:#9CAEDC;font-size:.79rem;line-height:1.5;max-width:70ch}
-.rej{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:20px}
+p.n{margin:0 0 18px;color:#9CAEDC;font-size:.79rem;line-height:1.5;max-width:72ch}
+.rej{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:20px}
 .c{text-align:center}
-/* se muestra SIEMPRE en círculo: es como se va a ver en WhatsApp */
 .c .m{width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#fff;
   box-shadow:0 12px 30px -14px rgba(0,0,0,.85)}
 .c svg,.c img{display:block;width:100%;height:100%;object-fit:cover}
-.c b{display:block;margin-top:9px;font-size:.82rem;font-weight:700}
-.c span{display:block;font-size:.71rem;color:#9CAEDC;line-height:1.35;margin-top:2px}
-/* la prueba de fuego: 40 px, que es el tamaño real en la cabecera del chat */
-.mini{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:12px;
+.c b{display:block;margin-top:9px;font-size:.8rem;font-weight:700}
+.c span{display:block;font-size:.7rem;color:#9CAEDC;line-height:1.35;margin-top:2px}
+.mini{display:flex;gap:13px;align-items:center;flex-wrap:wrap;margin-top:14px;
   padding:14px 16px;border:1px dashed rgba(156,174,220,.4);border-radius:14px}
 .mini i{width:40px;height:40px;border-radius:50%;overflow:hidden;display:block;flex:0 0 auto;background:#fff}
 .mini i svg,.mini i img{width:100%;height:100%;display:block;object-fit:cover}
 .mini em{font-style:normal;font-size:.72rem;color:#9CAEDC}
 </style>
-
-<h1>Propticante · la cara</h1>
-<p class="s">Todo se muestra <b>en círculo</b>, porque así se va a ver en WhatsApp. Trazos más delgados
-y ojos cerrados, que fue lo que funcionó. Abajo de todo, la prueba a 40 píxeles: el tamaño real
-en la cabecera del chat.</p>
+<h1>Variantes de la 3</h1>
+<p class="s">Los ojos quedan <b>exactamente como están</b>. Lo que cambia es todo lo de alrededor:
+el relleno, el techo de Citigram, el fondo. Todo en círculo, que es como se ve en WhatsApp.</p>
 
 <svg width="0" height="0" style="position:absolute"><defs>
-  <linearGradient id="ciq" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#A3176B"/><stop offset="1" stop-color="#5E2060"/></linearGradient>
-  <linearGradient id="torn" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#2BA8FF"/><stop offset=".4" stop-color="#4FE0D8"/>
-    <stop offset=".7" stop-color="#9BF08A"/><stop offset="1" stop-color="#FFE873"/></linearGradient>
-  <linearGradient id="cielo" x1=".2" y1="0" x2=".8" y2="1">
-    <stop offset="0" stop-color="#9FDCFF"/><stop offset=".5" stop-color="#48A2FF"/>
-    <stop offset="1" stop-color="#1746CF"/></linearGradient>
-  <radialGradient id="luz" cx=".35" cy=".22" r=".85">
-    <stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-
-  <!-- el isotipo con TRAZO DELGADO, encajado en el círculo -->
-  <g id="iso36"><path d="M132 300V180a22 22 0 0 1 9.4-18l98-65a22 22 0 0 1 21.2 0l98 65a22 22 0 0 1 9.4 18v120"
-      fill="none" stroke-width="36" stroke-linecap="round"/></g>
-  <g id="iso26"><path d="M138 300V182a20 20 0 0 1 8.6-16.4l94-62.4a20 20 0 0 1 18.8 0l94 62.4a20 20 0 0 1 8.6 16.4v118"
-      fill="none" stroke-width="26" stroke-linecap="round"/></g>
-  <!-- ojos cerrados: dos líneas curvas hacia arriba -->
-  <g id="ojos-u"><path d="M176 212q24-26 48 0M272 212q24-26 48 0" fill="none" stroke-width="18"
-      stroke-linecap="round"/></g>
-  <g id="ojos-u-fino"><path d="M180 210q20-22 40 0M276 210q20-22 40 0" fill="none" stroke-width="14"
-      stroke-linecap="round"/></g>
-  <!-- la sonrisa de la U del isotipo -->
-  <g id="sonrisa"><path d="M196 252a52 52 0 0 0 104 0" fill="none" stroke-width="26" stroke-linecap="round"/></g>
-  <g id="sonrisa-fina"><path d="M200 254a48 48 0 0 0 96 0" fill="none" stroke-width="18" stroke-linecap="round"/></g>
+<linearGradient id="ciq" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A3176B"/><stop offset="1" stop-color="#5E2060"/></linearGradient>
+<linearGradient id="torn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2BA8FF"/><stop offset=".4" stop-color="#4FE0D8"/><stop offset=".7" stop-color="#9BF08A"/><stop offset="1" stop-color="#FFE873"/></linearGradient>
+<linearGradient id="cielo" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#9FDCFF"/><stop offset=".5" stop-color="#48A2FF"/><stop offset="1" stop-color="#1746CF"/></linearGradient>
+<radialGradient id="luz" cx=".35" cy=".22" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<g id="iso"><path d="M138 300V182a20 20 0 0 1 8.6-16.4l94-62.4a20 20 0 0 1 18.8 0l94 62.4a20 20 0 0 1 8.6 16.4v118" fill="none" stroke-width="26" stroke-linecap="round"/></g>
+<g id="techo"><path d="M138 214v-32a20 20 0 0 1 8.6-16.4l94-62.4a20 20 0 0 1 18.8 0l94 62.4a20 20 0 0 1 8.6 16.4v32" fill="none" stroke-width="26" stroke-linecap="round"/></g>
+<!-- LOS OJOS: no se tocan -->
+<g id="ojos"><path d="M180 210q20-22 40 0M276 210q20-22 40 0" fill="none" stroke-width="14" stroke-linecap="round"/></g>
+<g id="boca"><path d="M200 254a48 48 0 0 0 96 0" fill="none" stroke-width="18" stroke-linecap="round"/></g>
 </defs></svg>
 
-<h2>Con el isotipo de Citigram · ojos cerrados</h2>
-<p class="n">La U del isotipo es la boca; arriba van dos líneas curvas. Sin círculos: eso fue lo que no funcionaba.</p>
+<h2>Con los ojos fijos · cambia el alrededor</h2>
+<p class="n">La cara es siempre la misma. Varía el relleno, la casa y el fondo.</p>
 <div class="rej">
+<div class="c"><div class="m"><svg viewBox="0 0 500 420"><rect width="500" height="420" fill="url(#cielo)"/><path d="M0 0h500v190C390 250 110 250 0 190Z" fill="url(#luz)"/><g transform="translate(0,34)"><use href="#iso" stroke="#fff"/><use href="#ojos" stroke="#fff"/><use href="#boca" stroke="#fff"/></g></svg></div><b>3 · La elegida</b><span>Tal cual, de referencia</span></div>
 
-<div class="c"><div class="m"><svg viewBox="40 60 416 300">
-  <use href="#iso36" stroke="url(#ciq)"/><use href="#ojos-u" stroke="url(#ciq)"/><use href="#sonrisa" stroke="url(#ciq)"/>
-</svg></div><b>1 · Citigram contento</b><span>El isotipo con ojos cerrados</span></div>
+<div class="c"><div class="m"><svg viewBox="0 0 500 420"><rect width="500" height="420" fill="url(#cielo)"/><path d="M0 0h500v190C390 250 110 250 0 190Z" fill="url(#luz)"/><g transform="translate(0,34)"><path d="M151 300V182a7 7 0 0 1 3-5.7l94-62.4a7 7 0 0 1 6.6 0l94 62.4a7 7 0 0 1 3 5.7v118Z" fill="#fff" opacity=".2"/><use href="#iso" stroke="#fff"/><use href="#ojos" stroke="#fff"/><use href="#boca" stroke="#fff"/></g></svg></div><b>3a · Casa rellena</b><span>La casa con cuerpo translúcido</span></div>
 
-<div class="c"><div class="m"><svg viewBox="40 60 416 300">
-  <use href="#iso26" stroke="url(#ciq)"/><use href="#ojos-u-fino" stroke="url(#ciq)"/><use href="#sonrisa-fina" stroke="url(#ciq)"/>
-</svg></div><b>2 · Trazo fino</b><span>Más aire, se lee mejor en chico</span></div>
+<div class="c"><div class="m"><svg viewBox="0 0 500 420"><rect width="500" height="420" fill="#fff"/><g transform="translate(0,34)"><use href="#iso" stroke="url(#ciq)"/><use href="#ojos" stroke="url(#ciq)"/><use href="#boca" stroke="url(#ciq)"/></g></svg></div><b>3b · Citigram puro</b><span>El morado de la marca sobre blanco</span></div>
 
-<div class="c"><div class="m"><svg viewBox="0 0 500 420"><rect width="500" height="420" fill="url(#cielo)"/>
-  <path d="M0 0h500v190C390 250 110 250 0 190Z" fill="url(#luz)"/>
-  <g transform="translate(0,34)"><use href="#iso26" stroke="#fff"/><use href="#ojos-u-fino" stroke="#fff"/>
-  <use href="#sonrisa-fina" stroke="#fff"/></g>
-</svg></div><b>3 · Sobre azul</b><span>Blanco sobre el cielo de la referencia</span></div>
+<div class="c"><div class="m"><svg viewBox="0 0 500 420"><rect width="500" height="420" fill="url(#ciq)"/><g transform="translate(0,34)"><use href="#iso" stroke="#fff"/><use href="#ojos" stroke="#fff"/><use href="#boca" stroke="#fff"/></g></svg></div><b>3c · Morado lleno</b><span>Invertido: fondo de marca</span></div>
 
-<div class="c"><div class="m"><svg viewBox="0 0 500 420"><rect width="500" height="420" fill="#fff"/>
-  <g transform="translate(0,34)"><use href="#iso26" stroke="url(#torn)"/><use href="#ojos-u-fino" stroke="url(#torn)"/>
-  <use href="#sonrisa-fina" stroke="url(#torn)"/></g>
-</svg></div><b>4 · Tornasol</b><span>El trazo en la paleta nueva</span></div>
+<div class="c"><div class="m"><svg viewBox="0 0 500 420"><rect width="500" height="420" fill="url(#torn)"/><g transform="translate(0,34)"><use href="#iso" stroke="#fff"/><use href="#ojos" stroke="#fff"/><use href="#boca" stroke="#fff"/></g></svg></div><b>3d · Tornasol</b><span>Con la paleta del emulador</span></div>
 
-<div class="c"><div class="m"><svg viewBox="0 0 500 420"><rect width="500" height="420" fill="url(#torn)"/>
-  <g transform="translate(0,34)"><use href="#iso26" stroke="#fff"/><use href="#ojos-u-fino" stroke="#fff"/>
-  <use href="#sonrisa-fina" stroke="#fff"/></g>
-</svg></div><b>5 · Tornasol lleno</b><span>Blanco sobre el degradado</span></div>
+<div class="c"><div class="m"><svg viewBox="0 0 500 420"><rect width="500" height="420" fill="url(#cielo)"/><path d="M0 0h500v190C390 250 110 250 0 190Z" fill="url(#luz)"/><g transform="translate(0,34)"><use href="#techo" stroke="#fff"/><use href="#ojos" stroke="#fff"/><use href="#boca" stroke="#fff"/></g></svg></div><b>3e · Solo el techo</b><span>Sin paredes: más aire, más cara</span></div>
 
-<div class="c"><div class="m"><svg viewBox="0 0 500 420"><rect width="500" height="420" fill="#1C0B2E"/>
-  <g transform="translate(0,34)"><use href="#iso26" stroke="url(#ciq)"/><use href="#ojos-u-fino" stroke="#F0A8D0"/>
-  <use href="#sonrisa-fina" stroke="#F0A8D0"/></g>
-</svg></div><b>6 · Noche</b><span>Para fondo oscuro</span></div>
+<div class="c"><div class="m"><svg viewBox="0 0 500 420"><rect width="500" height="420" fill="#fff"/><g transform="translate(0,34)"><use href="#iso" stroke="url(#ciq)"/><use href="#ojos" stroke="url(#ciq)"/><use href="#boca" stroke="#2BA8FF"/></g></svg></div><b>3f · Boca celeste</b><span>Dos colores: marca y producto</span></div>
 
-<div class="c"><div class="m"><svg viewBox="80 90 340 250">
-  <use href="#iso26" stroke="url(#ciq)" opacity=".28"/>
-  <use href="#ojos-u" stroke="url(#ciq)"/><use href="#sonrisa" stroke="url(#ciq)"/>
-</svg></div><b>7 · Cara primero</b><span>La casa se insinúa, la cara manda</span></div>
+<div class="c"><div class="m"><svg viewBox="60 70 380 300"><rect x="60" y="70" width="380" height="300" fill="url(#cielo)"/><use href="#iso" stroke="#fff" opacity=".3"/><use href="#ojos" stroke="#fff"/><use href="#boca" stroke="#fff"/></svg></div><b>3g · Cara primero</b><span>La casa se insinúa detrás</span></div>
 
-<div class="c"><div class="m"><svg viewBox="110 130 280 200"><rect x="110" y="130" width="280" height="200" fill="url(#torn)"/>
-  <use href="#ojos-u" stroke="#0B1230"/><use href="#sonrisa" stroke="#0B1230"/>
-</svg></div><b>8 · Solo la cara</b><span>Acercamiento, sin casa</span></div>
+<div class="c"><div class="m"><svg viewBox="0 0 500 420"><rect width="500" height="420" fill="#0E1436"/><g transform="translate(0,34)"><use href="#iso" stroke="url(#torn)"/><use href="#ojos" stroke="#fff"/><use href="#boca" stroke="#fff"/></g></svg></div><b>3h · Noche</b><span>Casa tornasol, cara blanca</span></div>
 
+<div class="c"><div class="m"><svg viewBox="0 0 500 420"><rect width="500" height="420" fill="url(#cielo)"/><path d="M0 0h500v190C390 250 110 250 0 190Z" fill="url(#luz)"/><g transform="translate(0,34)"><path d="M151 300V182a7 7 0 0 1 3-5.7l94-62.4a7 7 0 0 1 6.6 0l94 62.4a7 7 0 0 1 3 5.7v118Z" fill="#fff"/><use href="#ojos" stroke="#1746CF"/><use href="#boca" stroke="#1746CF"/></g></svg></div><b>3i · Casa blanca</b><span>Casa llena, cara calada en azul</span></div>
 </div>
 
-<h2>Plan B · la referencia original, recortada</h2>
-<p class="n">Los tres iconos que mandaste, tal cual, sin recrear nada. Si ninguna de arriba convence, esto entra hoy mismo.</p>
+<h2>Si te referías a los ojos de la referencia</h2>
+<p class="n">Mismo ejercicio, con el recorte original intacto y el techo de Citigram alrededor.</p>
 <div class="rej">
-  <div class="c"><div class="m"><img src="ref1.jpg" alt=""></div><b>9 · Referencia 1</b><span>El tornasol verde-amarillo</span></div>
-  <div class="c"><div class="m"><img src="ref2.jpg" alt=""></div><b>10 · Referencia 2</b><span>El de los ojos con antifaz</span></div>
-  <div class="c"><div class="m"><img src="ref3.jpg" alt=""></div><b>11 · Referencia 3</b><span>El azul de noche</span></div>
-  <div class="c"><div class="m"><img src="ref-ojos.jpg" alt=""></div><b>12 · Solo los ojos</b><span>El que está puesto hoy</span></div>
+<div class="c"><div class="m"><img src="ref-ojos.jpg" alt=""></div><b>12 · Los ojos solos</b><span>El recorte, sin tocar</span></div>
+<div class="c"><div class="m" style="position:relative"><img src="ref-ojos.jpg" alt="" style="position:absolute;inset:0"><svg viewBox="0 0 500 420" style="position:absolute;inset:0"><use href="#techo" stroke="#fff" stroke-opacity=".95" transform="translate(0,-10)"/></svg></div><b>12a · Con techo blanco</b><span>El techo de Citigram encima</span></div>
+<div class="c"><div class="m" style="position:relative"><img src="ref-ojos.jpg" alt="" style="position:absolute;inset:0"><svg viewBox="0 0 500 420" style="position:absolute;inset:0"><use href="#techo" stroke="url(#ciq)" transform="translate(0,-10)"/></svg></div><b>12b · Con techo morado</b><span>En el color de la marca</span></div>
+<div class="c"><div class="m"><img src="ref1.jpg" alt=""></div><b>9 · Referencia 1</b><span>El original, tal cual</span></div>
 </div>
 
-<h2>La prueba de verdad · 40 píxeles</h2>
-<p class="n">Así de chico se ve en la cabecera del chat. Lo que no se entiende acá, no sirve.</p>
+<h2>La prueba · 40 píxeles</h2>
+<p class="n">El tamaño real en la cabecera del chat.</p>
 <div class="mini">
-  <i><svg viewBox="40 60 416 300"><use href="#iso36" stroke="url(#ciq)"/><use href="#ojos-u" stroke="url(#ciq)"/><use href="#sonrisa" stroke="url(#ciq)"/></svg></i>
-  <i><svg viewBox="40 60 416 300"><use href="#iso26" stroke="url(#ciq)"/><use href="#ojos-u-fino" stroke="url(#ciq)"/><use href="#sonrisa-fina" stroke="url(#ciq)"/></svg></i>
-  <i><svg viewBox="0 0 500 420"><rect width="500" height="420" fill="url(#cielo)"/><g transform="translate(0,34)"><use href="#iso26" stroke="#fff"/><use href="#ojos-u-fino" stroke="#fff"/><use href="#sonrisa-fina" stroke="#fff"/></g></svg></i>
-  <i><svg viewBox="0 0 500 420"><rect width="500" height="420" fill="url(#torn)"/><g transform="translate(0,34)"><use href="#iso26" stroke="#fff"/><use href="#ojos-u-fino" stroke="#fff"/><use href="#sonrisa-fina" stroke="#fff"/></g></svg></i>
-  <i><svg viewBox="80 90 340 250"><use href="#iso26" stroke="url(#ciq)" opacity=".28"/><use href="#ojos-u" stroke="url(#ciq)"/><use href="#sonrisa" stroke="url(#ciq)"/></svg></i>
-  <i><svg viewBox="110 130 280 200"><rect x="110" y="130" width="280" height="200" fill="url(#torn)"/><use href="#ojos-u" stroke="#0B1230"/><use href="#sonrisa" stroke="#0B1230"/></svg></i>
-  <i><img src="ref1.jpg" alt=""></i><i><img src="ref2.jpg" alt=""></i><i><img src="ref3.jpg" alt=""></i>
-  <i><img src="ref-ojos.jpg" alt=""></i>
-  <em>1 · 2 · 3 · 5 · 7 · 8 · 9 · 10 · 11 · 12</em>
+<i><svg viewBox="0 0 500 420"><rect width="500" height="420" fill="url(#cielo)"/><g transform="translate(0,34)"><use href="#iso" stroke="#fff"/><use href="#ojos" stroke="#fff"/><use href="#boca" stroke="#fff"/></g></svg></i>
+<i><svg viewBox="0 0 500 420"><rect width="500" height="420" fill="#fff"/><g transform="translate(0,34)"><use href="#iso" stroke="url(#ciq)"/><use href="#ojos" stroke="url(#ciq)"/><use href="#boca" stroke="url(#ciq)"/></g></svg></i>
+<i><svg viewBox="0 0 500 420"><rect width="500" height="420" fill="url(#ciq)"/><g transform="translate(0,34)"><use href="#iso" stroke="#fff"/><use href="#ojos" stroke="#fff"/><use href="#boca" stroke="#fff"/></g></svg></i>
+<i><svg viewBox="0 0 500 420"><rect width="500" height="420" fill="url(#torn)"/><g transform="translate(0,34)"><use href="#iso" stroke="#fff"/><use href="#ojos" stroke="#fff"/><use href="#boca" stroke="#fff"/></g></svg></i>
+<i><svg viewBox="0 0 500 420"><rect width="500" height="420" fill="url(#cielo)"/><g transform="translate(0,34)"><use href="#techo" stroke="#fff"/><use href="#ojos" stroke="#fff"/><use href="#boca" stroke="#fff"/></g></svg></i>
+<i><svg viewBox="60 70 380 300"><rect x="60" y="70" width="380" height="300" fill="url(#cielo)"/><use href="#iso" stroke="#fff" opacity=".3"/><use href="#ojos" stroke="#fff"/><use href="#boca" stroke="#fff"/></svg></i>
+<i><svg viewBox="0 0 500 420"><rect width="500" height="420" fill="url(#cielo)"/><g transform="translate(0,34)"><path d="M151 300V182a7 7 0 0 1 3-5.7l94-62.4a7 7 0 0 1 6.6 0l94 62.4a7 7 0 0 1 3 5.7v118Z" fill="#fff"/><use href="#ojos" stroke="#1746CF"/><use href="#boca" stroke="#1746CF"/></g></svg></i>
+<i><img src="ref-ojos.jpg" alt=""></i>
+<em>3 · 3b · 3c · 3d · 3e · 3g · 3i · 12</em>
 </div>
 </html>
