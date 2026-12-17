@@ -18,7 +18,7 @@ const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
 const ico = (n,cls='')=>`<svg class="${cls}" viewBox="0 0 24 24"><use href="#${n}"/></svg>`;
 const dormir = ms => new Promise(r=>setTimeout(r,ms));
 const hora = ()=>{const d=new Date();return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');};
-const CARA = `<img src="propti.png?v=202612161836" alt="Propticante">`;
+const CARA = `<img src="propti.png?v=202612162040" alt="Propticante">`;
 const API = location.hostname === 'propticante.isdo.pe'
   ? '/api/chat' : 'https://propticante.isdo.pe/api/chat';
 const LETRAS = 'ABCDEFGHIJ';
@@ -420,6 +420,33 @@ async function corre(id, texto){
 /* ════════════════════ 7 · lo que la agente escribe ════════════════════ */
 const pela = s => (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').trim();
 
+/* ── PREGUNTA ≠ PEDIDO ─────────────────────────────────────────────────
+   El error más caro del asistente: alguien pregunta «¿se puede vender una
+   casa hipotecada?» y se le abre el Analista Legal, porque el texto traía
+   la palabra «hipoteca». Preguntar por el OFICIO no es pedir TRABAJO.
+
+   La distinción no es interrogación o afirmación —«¿cuánto vale?» sí es
+   trabajo— sino de QUÉ habla: de una propiedad suya, o del rubro.
+   · consulta del oficio  → contesta el modelo, no se abre nada
+   · pedido de trabajo    → se abre la herramienta
+   Nombrar la herramienta en voz alta gana siempre: es una orden directa. */
+const CONSULTA = [
+  'se puede','se pueden','puedo','podria','podre','es recomendable','recomiendas','conviene',
+  'me conviene','que pasa si','que hago si','que hago cuando','como hago','como se hace',
+  'como manejo','como le digo','como le explico','como le planteo','que le digo','que tengo que',
+  'tengo que','hay que','es legal','es obligatorio','es valido','es riesgoso','que riesgo',
+  'es mejor','es cierto','es verdad','debo','deberia','sabes si','me explicas','explicame',
+  'tiene sentido','vale la pena','que opinas','que me recomiendas','duda','pregunta'
+];
+const PEDIDO = [
+  'hazme','haz ','hazlo','armame','arma ','generame','genera ','sacame','saca ','dame','damelo',
+  'creame','crea ','necesito el','necesito la','necesito un','necesito una','quiero el','quiero la',
+  'quiero un','quiero una','mandame','preparame','prepara ','redacta','escribeme','ponme','subelo',
+  'subela','publicame','publica ','actualizame','muestrame','ensename','abreme','abre '
+];
+const esConsulta = t => CONSULTA.some(x => t.includes(x));
+const esPedido   = t => PEDIDO.some(x => t.includes(x));
+
 function rutea(texto){
   const t = pela(texto);
   if (['menu','opciones','ayuda','hola','buenas','volver','inicio','menu principal','herramientas'].includes(t))
@@ -428,7 +455,10 @@ function rutea(texto){
     const h = HERRAMIENTAS[LETRAS.indexOf(t.toUpperCase())];
     if (h) return h.id;
   }
+  // nombrar la herramienta es una orden: gana sobre cualquier otra lectura
   for (const h of HERRAMIENTAS) if (t.includes(pela(h.n))) return h.id;
+  // una consulta del oficio NO abre nada, por más que traiga una palabra clave
+  if (esConsulta(t) && !esPedido(t)) return null;
   for (const [id, palabras] of ATAJOS)
     if (palabras.some(p => t.includes(pela(p)))) return id;
   return null;
@@ -478,10 +508,13 @@ async function preguntaAlModelo(respaldo){
     .replace(/(^|\s)\*([^*\n]+?)\*(?=\s|$|[.,;:!?])/g,'$1<b>$2</b>')
     .replace(/\n/g,'<br>');
   if (limpio) pinta({de:'bot', txt:limpio, llm:!d.freno});
-  if (marca && herr(marca[1])){
+  const ultimo = pela([...historial].reverse().find(m => m.role === 'user')?.content || '');
+  if (marca && herr(marca[1]) && !(esConsulta(ultimo) && !esPedido(ultimo))){
     /* El modelo manda la propiedad pegada al id: ::abrir:precios:C006::
        Sin esto la herramienta volvia a preguntar "¿en cual trabajamos?"
-       aunque ella acabara de decir "la misma". */
+       aunque ella acabara de decir "la misma".
+       Y si lo ultimo que escribio era una CONSULTA, la marca se ignora:
+       contestar una duda del oficio nunca debe abrirle un formulario. */
     const pid = (marca[2] || '').toUpperCase();
     if (pid && ESTADO.cargadas.includes(pid)) ESTADO.activa = pid;
     await dormir(650); abreHerramienta(marca[1]);
