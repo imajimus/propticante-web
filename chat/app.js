@@ -18,7 +18,7 @@ const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
 const ico = (n,cls='')=>`<svg class="${cls}" viewBox="0 0 24 24"><use href="#${n}"/></svg>`;
 const dormir = ms => new Promise(r=>setTimeout(r,ms));
 const hora = ()=>{const d=new Date();return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');};
-const CARA = `<img src="propti.png?v=202612171820" alt="Propticante">`;
+const CARA = `<img src="propti.png?v=202612171823" alt="Propticante">`;
 const API = location.hostname === 'propticante.isdo.pe'
   ? '/api/chat' : 'https://propticante.isdo.pe/api/chat';
 const LETRAS = 'ABCDEFGHIJ';

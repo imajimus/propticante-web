@@ -366,7 +366,7 @@ const HERRAMIENTAS = [
       '<br><br><i>«Nos acompañó en todo el proceso y nunca tuvimos que correr detrás de ella por un '+
       'papel.»</i><br>— G. Benavides'},
   ]},
-  { id:'editar', n:'Cambiar algo de mi BrokerBook', d:'Precio, foto de portada, un dato, tu perfil',
+  { id:'cambiar', n:'Cambiar algo de mi BrokerBook', d:'Precio, foto de portada, un dato, tu perfil',
     pasos:() => [
     {de:'bot', teclea:1100, txt:'Dime qué cambio y lo hago desde acá. Lo más pedido:', botones:[
       {txt:'Cambiar un precio'},{txt:'Cambiar la portada'},{txt:'Bajar una propiedad'}]},
